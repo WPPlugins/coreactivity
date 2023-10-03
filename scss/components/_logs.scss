@@ -1,0 +1,206 @@
+.coreactivity-grid-logs {
+    &.striped {
+        tbody {
+            tr:nth-child(4n + 1	),
+            tr:nth-child(4n + 2	) {
+                background-color: #F2F2F2;
+            }
+
+            tr:nth-child(4n	),
+            tr:nth-child(4n -1	) {
+                background-color: #FFF;
+            }
+        }
+    }
+
+    tr {
+        th {
+            &.column-blog_id,
+            &.column-log_id {
+                width: 80px;
+            }
+
+            &.column-meta {
+                width: 48px;
+                text-align: center;
+                cursor: pointer;
+            }
+
+            &.column-method,
+            &.column-context,
+            &.column-protocol {
+                width: 100px;
+            }
+
+            &.column-user_id,
+            &.column-component,
+            &.column-event,
+            &.column-ip {
+                width: 240px;
+            }
+
+            &.column-object_type,
+            &.column-logged {
+                width: 120px;
+            }
+        }
+
+        td {
+            &.column-ip {
+                img {
+                    margin: 0 5px 0 0;
+                    width: 28px;
+                }
+            }
+
+            &.column-request {
+                word-break: break-all;
+            }
+
+            &.column-user_id {
+                i {
+                    color: #AAA;
+                }
+            }
+
+            &.column-meta {
+                text-align: center;
+                vertical-align: middle;
+
+                button {
+                    background: none;
+                    padding: 0;
+                    border: 0;
+                    margin: 0;
+                    cursor: pointer;
+                }
+            }
+        }
+
+        &.coreactivity-hidden-row {
+            &.__hidden {
+                display: none;
+            }
+
+            td {
+                padding-top: 0;
+
+                > div {
+                    padding: 0.5em 0 0;
+                    border-top: 1px dashed #DDD;
+
+                    display: flex;
+                    gap: 1em;
+                    align-items: flex-start;
+                    justify-content: flex-start;
+                    flex-wrap: nowrap;
+
+                    > ul {
+                        margin: 0;
+                        list-style: none;
+                        flex: 0 0 calc(50% - 8px);
+
+                        li {
+                            word-break: break-all;
+                            display: flex;
+
+                            strong {
+                                min-width: 150px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.coreactivity-field-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    i {
+        font-size: 1.3em;
+    }
+
+    span {
+        flex-grow: 1;
+        word-break: break-all;
+    }
+}
+
+.d4p-wrap.d4p-plugin-coreactivity.d4p-panel-logs {
+    ul.subsubsub {
+        display: inline-flex;
+        gap: 1em;
+        align-items: center;
+
+        .view {
+            font-weight: bold;
+            display: flex;
+            gap: 1em;
+
+            &.ip {
+                img {
+                    width: 23px;
+                    height: auto;
+                    vertical-align: bottom;
+                }
+            }
+
+            &.user {
+                img {
+                    width: 18px;
+                    height: auto;
+                    vertical-align: bottom;
+                }
+            }
+        }
+    }
+}
+
+.subsubsub {
+    .coreactivity-view-button {
+        padding: 2px 8px;
+        border-radius: var(--d4p-layout-main-border-radius);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        i {
+            font-size: 1.2em;
+            line-height: inherit;
+        }
+    }
+
+    span {
+        &.coreactivity-view-button {
+            font-weight: normal;
+
+            line-height: 2;
+            border: 1px solid var(--d4p-color-main-border);
+            background-color: var(--d4p-color-main-background);
+
+            i {
+                color: var(--d4p-color-layout-accent);
+            }
+
+            span:first-of-type {
+                font-weight: bold;
+                color: var(--d4p-color-layout-accent);
+            }
+        }
+    }
+
+    a {
+        &.coreactivity-view-button {
+            background: var(--d4p-color-layout-accent);
+            color: var(--d4p-color-main-background);
+
+            i {
+                vertical-align: top;
+            }
+        }
+    }
+}
