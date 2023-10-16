@@ -76,7 +76,7 @@
 .coreactivity-grid-logs tr th.column-method, .coreactivity-grid-logs tr th.column-context, .coreactivity-grid-logs tr th.column-protocol {
   width: 100px;
 }
-.coreactivity-grid-logs tr th.column-user_id, .coreactivity-grid-logs tr th.column-component, .coreactivity-grid-logs tr th.column-event, .coreactivity-grid-logs tr th.column-ip {
+.coreactivity-grid-logs tr th.column-user_id, .coreactivity-grid-logs tr th.column-component, .coreactivity-grid-logs tr th.column-event_id, .coreactivity-grid-logs tr th.column-ip {
   width: 240px;
 }
 .coreactivity-grid-logs tr th.column-object_type, .coreactivity-grid-logs tr th.column-logged {
@@ -92,6 +92,19 @@
 .coreactivity-grid-logs tr td.column-user_id i {
   color: #AAA;
 }
+.coreactivity-grid-logs tr td.column-meta_data > ul {
+  margin: 0;
+  list-style: none;
+}
+.coreactivity-grid-logs tr td.column-meta_data > ul li {
+  word-break: break-all;
+  display: flex;
+  gap: 8px;
+}
+.coreactivity-grid-logs tr td.column-meta_data > ul li strong {
+  flex-shrink: 0;
+  flex-grow: 1;
+}
 .coreactivity-grid-logs tr td.column-meta {
   text-align: center;
   vertical-align: middle;
@@ -102,6 +115,9 @@
   border: 0;
   margin: 0;
   cursor: pointer;
+}
+.coreactivity-grid-logs tr td.column-object_name i.d4p-ui-cancel {
+  float: right;
 }
 .coreactivity-grid-logs tr.coreactivity-hidden-row.__hidden {
   display: none;

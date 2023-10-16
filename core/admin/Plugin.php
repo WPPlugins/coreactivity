@@ -5,7 +5,7 @@ namespace Dev4Press\Plugin\CoreActivity\Admin;
 use Dev4Press\Plugin\CoreActivity\Basic\Plugin as CorePlugin;
 use Dev4Press\Plugin\CoreActivity\Basic\Settings as CoreSettings;
 use Dev4Press\Plugin\CoreActivity\Basic\Wizard;
-use Dev4Press\v43\Core\Admin\Network\Plugin as BasePlugin;
+use Dev4Press\v44\Core\Admin\Network\Plugin as BasePlugin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -185,6 +185,9 @@ class Plugin extends BasePlugin {
 				break;
 			case 'events-updated':
 				$msg['message'] = __( 'Events activity status has been updated.', 'coreactivity' );
+				break;
+			case 'notifications-updated':
+				$msg['message'] = __( 'Events notifications status has been updated.', 'coreactivity' );
 				break;
 		}
 

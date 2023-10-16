@@ -34,7 +34,7 @@
 
             &.column-user_id,
             &.column-component,
-            &.column-event,
+            &.column-event_id,
             &.column-ip {
                 width: 240px;
             }
@@ -63,6 +63,24 @@
                 }
             }
 
+            &.column-meta_data {
+                > ul {
+                    margin: 0;
+                    list-style: none;
+
+                    li {
+                        word-break: break-all;
+                        display: flex;
+                        gap: 8px;
+
+                        strong {
+                            flex-shrink: 0;
+                            flex-grow: 1;
+                        }
+                    }
+                }
+            }
+
             &.column-meta {
                 text-align: center;
                 vertical-align: middle;
@@ -73,6 +91,12 @@
                     border: 0;
                     margin: 0;
                     cursor: pointer;
+                }
+            }
+
+            &.column-object_name {
+                i.d4p-ui-cancel {
+                    float: right;
                 }
             }
         }

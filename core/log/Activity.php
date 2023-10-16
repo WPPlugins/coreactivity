@@ -27,8 +27,9 @@ use Dev4Press\Plugin\CoreActivity\Plugins\GravityForms;
 use Dev4Press\Plugin\CoreActivity\Plugins\Jetpack;
 use Dev4Press\Plugin\CoreActivity\Plugins\SweepPress;
 use Dev4Press\Plugin\CoreActivity\Plugins\UserSwitching;
-use Dev4Press\v43\Core\Quick\Sanitize;
-use Dev4Press\v43\Core\Quick\Str;
+use Dev4Press\Plugin\CoreActivity\Plugins\WooCommerce;
+use Dev4Press\v44\Core\Quick\Sanitize;
+use Dev4Press\v44\Core\Quick\Str;
 use stdClass;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -99,6 +100,7 @@ class Activity {
 			'theme'        => __( 'Theme', 'coreactivity' ),
 			'cron'         => __( 'Cron', 'coreactivity' ),
 			'option'       => __( 'Option', 'coreactivity' ),
+			'sitemeta'     => __( 'Site Meta', 'coreactivity' ),
 			'transient'    => __( 'Transient', 'coreactivity' ),
 			'notification' => __( 'Notification', 'coreactivity' ),
 		) );
@@ -377,7 +379,7 @@ class Activity {
 			$event = $this->events[ $event['component'] ][ $event['name'] ];
 
 			if ( isset( $event->notifications[ $notification ] ) ) {
-				$status = empty( $status ) ? ! $event->notifications[ $notification ] : ( $status == 'on' );
+				$status = empty( $status ) ? ! $event->notifications[ $notification ] : ( $status === 'on' );
 
 				$event->notifications[ $notification ] = $status;
 
@@ -391,6 +393,29 @@ class Activity {
 		}
 
 		return null;
+	}
+
+	public function events_notification_bulk_control( $instant = 'skip', $daily = 'skip', $weekly = 'skip' ) {
+		foreach ( $this->list as $event_id => $ev ) {
+			$event = $this->events[ $ev['component'] ][ $ev['name'] ];
+
+			if ( $instant !== 'skip' ) {
+				$event->notifications['instant'] = $instant === 'on';
+			}
+
+			if ( $daily !== 'skip' ) {
+				$event->notifications['daily'] = $daily === 'on';
+			}
+
+			if ( $weekly !== 'skip' ) {
+				$event->notifications['weekly'] = $weekly === 'on';
+			}
+
+			$rules                  = $event->rules;
+			$rules['notifications'] = $event->notifications;
+
+			DB::instance()->change_event_rules( $event_id, $rules );
+		}
 	}
 
 	public function register_component( string $category, string $component, array $args = array() ) {
@@ -534,5 +559,6 @@ class Activity {
 		Jetpack::instance();
 		SweepPress::instance();
 		UserSwitching::instance();
+		WooCommerce::instance();
 	}
 }

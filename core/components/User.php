@@ -3,7 +3,7 @@
 namespace Dev4Press\Plugin\CoreActivity\Components;
 
 use Dev4Press\Plugin\CoreActivity\Base\Component;
-use Dev4Press\v43\Core\Quick\Request;
+use Dev4Press\v44\Core\Quick\Request;
 use WP_Error;
 use WP_User;
 
@@ -175,6 +175,26 @@ class User extends Component {
 				'scope' => 'network',
 			),
 		);
+	}
+
+	public function logs_meta_column_keys( array $meta_column_keys ) : array {
+		$meta_column_keys[ $this->code() ] = array(
+			'-' => array(
+				'old_email',
+				'new_email',
+				'old_url',
+				'new_url',
+				'old_display_name',
+				'new_display_name',
+				'user_roles',
+			),
+			'role-changed' => array(
+				'role',
+				'previous_roles',
+			),
+		);
+
+		return $meta_column_keys;
 	}
 
 	public function init_authenticate( $user, $username, $password ) {

@@ -1,8 +1,8 @@
-=== coreActivity ===
+=== coreActivity: Activity Logging plugin for WordPress ===
 Contributors: GDragoN
 Donate link: https://buymeacoffee.com/millan
 Tags: dev4press, activity log, activity, events, audit log, event log
-Stable tag: 1.0.5
+Stable tag: 1.1
 Requires at least: 5.5
 Tested up to: 6.3
 Requires PHP: 7.3
@@ -47,6 +47,7 @@ Currently, plugin has 23 components with a total of 117 events, with direct inte
 * Jetpack (2 events)
 * SweepPress (3 event)
 * User Switching (4 events)
+* WooCommerce (3 events)
 
 = More Features =
 * Instant Notifications
@@ -96,6 +97,23 @@ Plugin creates three new database tables where all events are registered, and al
 If you have all events enabled, the plugin will add 150+ hooks into various elements of WordPress and plugins. That is not too much when compared to 3000+ hooks WordPress runs on average, so it will not have a big impact on WordPress performance. And, it is a good idea to disable events you don't need to use.
 
 == Changelog ==
+= 1.1 (2023.10.16) =
+* New: component: WooCommerce plugin, with 3 events
+* New: notifications component: support for WooCommerce `WC_Email` logging
+* New: logs panel action to stop logging some of the object type by value
+* New: logs panel metadata column as alternative to the metadata row
+* New: logs panel with added views for context and method
+* New: tool for bulk control of events notifications status
+* New: more settings related to object types exclusions
+* Edit: sitemeta component: default object type is now `sitemeta`
+* Edit: many improvements to the `Logs` class for expandability
+* Edit: few improvements to the base `Component` class
+* Edit: few improvements to the Logs table and rendering
+* Edit: Dev4Press Library 4.4
+* Fix: logs filtering in some cases not working properly
+* Fix: some events not always obeying exclusion conditions
+* Fix: few issues with the content terms relationship change event
+
 = 1.0.5 (2023.10.05) =
 * Edit: Dev4Press Library 4.3.5
 * Fix: admin pages header IP display may be broken if IP is unknown
@@ -119,6 +137,9 @@ If you have all events enabled, the plugin will add 150+ hooks into various elem
 * First official release
 
 == Upgrade Notice ==
+= 1.1 =
+New component. Various Logs panel improvements. Tweaks and bug fixes.
+
 = 1.0 =
 First official release.
 
