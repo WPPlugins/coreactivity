@@ -6,7 +6,7 @@
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
  *
- * @package Dev4Press Library
+ * @package Dev4PressLibrary
  *
  * == Copyright ==
  * Copyright 2008 - 2023 Milan Petrovic (email: support@dev4press.com)
@@ -28,7 +28,7 @@
 namespace Dev4Press\v44\Service\GEOIP;
 
 use Dev4Press\v44\Core\Helpers\Data;
-use Dev4Press\v44\Library;
+use Dev4Press\v44\Core\Quick\Misc;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -80,26 +80,30 @@ class Location {
 		return $location;
 	}
 
-	public function flag( $not_found = 'image' ) : string {
-		$_base = Library::instance()->url() . 'resources/vendor/flags/img/flag_placeholder.png';
-
-		if ( $this->status == 'active' ) {
-			if ( $this->country_code != '' ) {
-				return '<img src="' . $_base . '" class="flag flag-' . strtolower( $this->country_code ) . '" title="' . $this->location() . '" alt="' . $this->location() . '" />';
-			}
-		} else if ( $this->status == 'private' ) {
-			return '<img src="' . $_base . '" class="flag" title="' . __( 'Localhost or Private IP', 'd4plib' ) . '" alt="' . __( 'Localhost or Private IP', 'd4plib' ) . '" />';
-		}
-
-		if ( $not_found == 'image' ) {
-			return '<img src="' . $_base . '" class="flag" title="' . __( 'IP can\'t be located.', 'd4plib' ) . '" alt="' . __( 'IP can\'t be located.', 'd4plib' ) . '" />';
-		} else {
-			return '';
-		}
+	public function flag( string $not_found = 'image' ) : string {
+		return Misc::flag_from_country_code( $this->country_code, $this->location(), $this->status, $not_found );
 	}
 
-	public function serialize() {
-		return json_encode( (array) $this );
+	public function serialize( string $format = 'json' ) {
+		return $format == 'json' ? json_encode( $this->data() ) : maybe_serialize( $this->data() );
+	}
+
+	public function data() : array {
+		$data = (array) $this;
+
+		return array_filter( $data );
+	}
+
+	public function meta() : array {
+		$data = $this->data();
+
+		foreach ( array( 'status', 'ip', 'country_code', 'country_name' ) as $key ) {
+			if ( isset( $data[ $key ] ) ) {
+				unset( $data[ $key ] );
+			}
+		}
+
+		return $data;
 	}
 
 	public function continent() {

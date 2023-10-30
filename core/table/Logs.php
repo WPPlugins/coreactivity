@@ -6,10 +6,10 @@ use Dev4Press\Plugin\CoreActivity\Basic\DB;
 use Dev4Press\Plugin\CoreActivity\Log\Core;
 use Dev4Press\Plugin\CoreActivity\Log\Display;
 use Dev4Press\Plugin\CoreActivity\Log\Activity;
+use Dev4Press\Plugin\CoreActivity\Log\GEO;
 use Dev4Press\v44\Core\Plugins\DBLite;
 use Dev4Press\v44\Core\Quick\Sanitize;
 use Dev4Press\v44\Core\UI\Elements;
-use Dev4Press\v44\Service\GEOIP\GEOJSIO;
 use Dev4Press\v44\WordPress\Admin\Table;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -113,7 +113,7 @@ class Logs extends Table {
 			}
 
 			if ( ! empty( $this->_items_ips ) ) {
-				GEOJSIO::instance()->bulk( $this->_items_ips );
+				GEO::instance()->bulk( $this->_items_ips );
 			}
 		}
 	}
@@ -270,9 +270,9 @@ class Logs extends Table {
 				$sel['event_id'] = $this->i()->get_event_id( $sel['component'], $this->_filter_lock['event_id'] );
 			}
 		} else {
-			if ( ! empty( $this->_limit_lock['components'] ) ) {
-				$_locked = array_keys( $this->_limit_lock['components'] );
+			$_locked = $this->locked_components();
 
+			if ( ! empty( $_locked ) ) {
 				$sel['component'] = in_array( $sel['component'], $_locked ) ? $sel['component'] : $_locked;
 			}
 		}
@@ -356,16 +356,8 @@ class Logs extends Table {
 	protected function get_select_events() : array {
 		$component = $this->_filter_lock['component'] ?? '';
 
-		if ( empty( $component ) && ! empty( $this->_limit_lock['components'] ) ) {
-			if ( isset( $this->_limit_lock['components'][0]['values'] ) ) {
-				$component = array();
-
-				foreach ( $this->_limit_lock['components'] as $group ) {
-					$component = array_merge( $component, array_keys( $group['values'] ) );
-				}
-			} else {
-				$component = array_keys( $this->_limit_lock['components'] );
-			}
+		if ( empty( $component ) ) {
+			$component = $this->locked_components();
 		}
 
 		$events = $this->i()->get_select_events( $this->_display_columns_simplified, empty( $component ) ? array() : (array) $component );
@@ -601,8 +593,7 @@ class Logs extends Table {
 					$current_view = '<span class="coreactivity-view-button"><i class="d4p-icon d4p-ui-cloud d4p-icon-fw"></i> <span>' . esc_html__( 'IP', 'coreactivity' ) . '</span>';
 
 					if ( $this->_display_ip_country_flag ) {
-						$ip           = GEOJSIO::instance()->locate( $this->_filter_lock['ip'] );
-						$current_view .= '<span>' . esc_html( $this->_filter_lock['ip'] ) . '</span> ' . $ip->flag();
+						$current_view .= '<span>' . esc_html( $this->_filter_lock['ip'] ) . '</span> ' . GEO::instance()->flag( $this->_filter_lock['ip'] );
 					} else {
 						$current_view .= $this->_filter_lock['ip'];
 					}
@@ -654,9 +645,10 @@ class Logs extends Table {
 	protected function single_hidden_row( $item ) {
 		list( $columns, $hidden, $sortable, $primary ) = $this->get_column_info();
 
-		$total = count( $columns ) - count( $hidden );
-		$metas = array( 'referer', 'user_agent', 'ajax_action' );
-		$skip  = apply_filters( $this->_filter_key . '_meta_row_skip', $this->get_meta_column_keys( $item->component, $item->event ), $item, $this );
+		$total  = count( $columns ) - count( $hidden );
+		$metas  = array( 'referer', 'user_agent', 'ajax_action' );
+		$skip   = apply_filters( $this->_filter_key . '_meta_row_skip', $this->get_meta_column_keys( $item->component, $item->event ), $item, $this );
+		$skip[] = 'geo_location';
 
 		$left  = array();
 		$right = array();
@@ -738,8 +730,11 @@ class Logs extends Table {
 		);
 
 		if ( $this->_display_ip_country_flag ) {
-			$ip     = GEOJSIO::instance()->locate( $item->ip );
-			$render = $ip->flag() . ' ' . $render;
+			if ( ! empty( $item->country_code ) ) {
+				$render = GEO::instance()->flag_from_country( $item->country_code ) . ' ' . $render;
+			} else {
+				$render = GEO::instance()->flag( $item->ip ) . ' ' . $render;
+			}
 		}
 
 		if ( $item->ip == $this->_server_ip ) {
@@ -929,6 +924,22 @@ class Logs extends Table {
 		$actions = apply_filters( 'coreactivity_logs_field_actions_meta', $actions, $item, $this );
 
 		return $render . $this->row_actions( $actions );
+	}
+
+	private function locked_components() : array {
+		$component = array();
+
+		if ( ! empty( $this->_limit_lock['components'] ) ) {
+			if ( isset( $this->_limit_lock['components'][0]['values'] ) ) {
+				foreach ( $this->_limit_lock['components'] as $group ) {
+					$component = array_merge( $component, array_keys( $group['values'] ) );
+				}
+			} else {
+				$component = array_keys( $this->_limit_lock['components'] );
+			}
+		}
+
+		return $component;
 	}
 
 	private function print_array( $input ) : string {
