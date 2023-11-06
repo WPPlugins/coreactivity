@@ -2,9 +2,9 @@
 Contributors: GDragoN
 Donate link: https://buymeacoffee.com/millan
 Tags: dev4press, activity log, activity, events, audit log, event log
-Stable tag: 1.2
+Stable tag: 1.3
 Requires at least: 5.5
-Tested up to: 6.3
+Tested up to: 6.4
 Requires PHP: 7.3
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -15,7 +15,7 @@ Monitor and log all kinds of activity happening on the WordPress website, with f
 
 CoreActivity is a free plugin for monitoring and logging various activities of the WordPress powered website. The plugin is highly modular, with events registered and controlled by multiple Components.
 
-Currently, plugin has 23 components with a total of 117 events, with direct integration with 9 popular plugins.
+Currently, plugin has 24 components with a total of 122 events, with direct integration with 9 popular plugins.
 
 = WordPress Core Components =
 * Attachments (3 events)
@@ -41,7 +41,7 @@ Currently, plugin has 23 components with a total of 117 events, with direct inte
 * bbPress (3 events)
 * BuddyPress (4 events)
 * Contact Form 7 (3 events)
-* DebugPress (7 event)
+* DebugPress (9 event)
 * Duplicate Post (1 event)
 * Gravity Forms (6 events)
 * Jetpack (2 events)
@@ -50,12 +50,13 @@ Currently, plugin has 23 components with a total of 117 events, with direct inte
 * WooCommerce (3 events) / v1.1
 
 = Geo Location of IPs =
-The plugin can locate where the IP making the request is coming from. There are currently two methods available, with more coming in the future:
+The plugin can locate where the IP making the request is coming from. There are currently three methods available, with more coming in the future:
 
-* Online via GEOJS.io website
+* Online via GeoJS.io website
 * IP2Location Local Database
+* MaxMind GeoLite2 Local Database
 
-To use IP2Location, you need to have account on IP2Location, to get the download token, and getting the Lite versions of the database is free. Plugin supports use of all Lite databases, and using the provided token it can keep the database updated on a weekly basis.
+To use IP2Location, you need to have account on IP2Location, to get the download token, and getting the Lite versions of the database is free. To use MaxMind GeoLite2, you need to have MaxMind account, and the license for downloading the files, it is free for the GeoLite2 database files. Plugin supports use of all Lite databases for both providers, and using the provided token it can keep the database updated on a weekly basis.
 
 = More Features =
 * Instant Notifications
@@ -110,6 +111,21 @@ Yes. But, since cache plugins are bypassing WordPress to serve cached response, 
 If the database for GEO location is regularly updated, locating the IP to the country is most likely close to 100% precise. When it comes to more detailed location within the country, that is not always precise, and it depends on the country.
 
 == Changelog ==
+= 1.3 (2023.11.06) =
+* New: geolocation with the use of `MaxMind GeoLite2` database
+* New: `MaxMind GeoLite2` support for weekly downloading of Lite database
+* New: option to hide the `Object` column from the Logs
+* New: plugin dashboard widget for the GEO Location information
+* New: component `DebugPress` expanded with two new events
+* New: logs panel option to filter by country based on geolocation
+* New: logs panel popup dialog with overview of all event data split in tabs
+* Edit: changes in the order for some columns on the log panel
+* Edit: expanded `SweepPress` sweeping job logged data
+* Edit: various improvements to the Logs panel styling
+* Edit: improved method for running the GEO Location database update
+* Edit: Dev4Press Library 4.4 Beta
+* Fix: initial GEO Location database update is not triggered properly
+
 = 1.2 (2023.10.30) =
 * New: database: logs table has new `country_code` column
 * New: logging: options for logging country code and other location information
@@ -162,6 +178,9 @@ If the database for GEO location is regularly updated, locating the IP to the co
 * First official release
 
 == Upgrade Notice ==
+= 1.3 =
+MaxMind GeoLite2 support. Many improvements and fixes.
+
 = 1.2 =
 IP2Location support. Many improvements and fixes.
 

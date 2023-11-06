@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Plugin Name:       coreActivity: Activity Logging plugin for WordPress
  * Plugin URI:        https://plugins.dev4press.com/coreactivity/
@@ -7,9 +6,9 @@
  * Author:            Milan Petrovic
  * Author URI:        https://www.dev4press.com/
  * Text Domain:       coreactivity
- * Version:           1.2
+ * Version:           1.3
  * Requires at least: 5.5
- * Tested up to:      6.3
+ * Tested up to:      6.4
  * Requires PHP:      7.3
  * Network:           true
  * License:           GPLv3 or later
@@ -39,7 +38,7 @@ use Dev4Press\v44\WordPress;
 $coreactivity_dirname_basic = dirname( __FILE__ ) . '/';
 $coreactivity_urlname_basic = plugins_url( '/', __FILE__ );
 
-const COREACTIVITY_VERSION = '1.1';
+const COREACTIVITY_VERSION = '1.3';
 const COREACTIVITY_FILE    = __FILE__;
 
 define( 'COREACTIVITY_PATH', $coreactivity_dirname_basic );

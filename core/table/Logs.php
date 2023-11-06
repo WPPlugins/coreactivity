@@ -25,14 +25,15 @@ class Logs extends Table {
 	public $_rows_per_page_default = 25;
 	public $_views_separator = '';
 	public $_current_view = '';
+	public $_current_ip = '';
+	public $_server_ip = '';
 
-	protected $_current_ip = '';
-	protected $_server_ip = '';
 	protected $_display_columns_simplified;
 	protected $_display_ip_country_flag;
 	protected $_display_user_avatar;
 	protected $_display_request_column;
 	protected $_display_protocol_column;
+	protected $_display_object_type_column;
 	protected $_display_meta_column;
 	protected $_filter_key = 'coreactivity';
 	protected $_logs_instance = 'coreactivity';
@@ -59,6 +60,7 @@ class Logs extends Table {
 		$this->_display_user_avatar        = coreactivity_settings()->get( 'display_user_avatar' );
 		$this->_display_request_column     = coreactivity_settings()->get( 'display_request_column' );
 		$this->_display_protocol_column    = coreactivity_settings()->get( 'display_protocol_column' );
+		$this->_display_object_type_column = coreactivity_settings()->get( 'display_object_type_column' );
 
 		if ( ! $this->_display_meta_column ) {
 			$this->_display_meta_column = coreactivity_settings()->get( 'display_meta_column' );
@@ -129,11 +131,11 @@ class Logs extends Table {
 			'context'     => __( 'Context', 'coreactivity' ),
 			'method'      => __( 'Method', 'coreactivity' ),
 			'protocol'    => __( 'Protocol', 'coreactivity' ),
-			'ip'          => __( 'IP', 'coreactivity' ),
 			'request'     => __( 'Request', 'coreactivity' ),
 			'object_type' => __( 'Object Type', 'coreactivity' ),
 			'object_name' => __( 'Object', 'coreactivity' ),
 			'meta_data'   => __( 'Meta', 'coreactivity' ),
+			'ip'          => __( 'IP', 'coreactivity' ),
 			'logged'      => __( 'Logged', 'coreactivity' ),
 			'meta'        => '<i class="vers d4p-icon d4p-ui-chevron-square-down d4p-icon-lg" title="' . esc_attr__( 'Toggle Meta', 'coreactivity' ) . '"></i><span class="screen-reader-text">' . esc_html__( 'Toggle Meta', 'coreactivity' ) . '</span>',
 		);
@@ -148,6 +150,10 @@ class Logs extends Table {
 
 		if ( ! $this->_display_meta_column ) {
 			unset( $columns['meta_data'] );
+		}
+
+		if ( ! $this->_display_object_type_column ) {
+			unset( $columns['object_type'] );
 		}
 
 		foreach ( array_keys( $this->_filter_lock ) as $column ) {
@@ -188,21 +194,23 @@ class Logs extends Table {
 
 	protected function process_request_args() {
 		$this->_request_args = array(
-			'filter-blog_id'     => Sanitize::_get_absint( 'filter-blog_id' ),
-			'filter-user_id'     => Sanitize::_get_absint( 'filter-user_id' ),
-			'filter-event_id'    => Sanitize::_get_absint( 'filter-event_id' ),
-			'filter-ip'          => Sanitize::_get_basic( 'filter-ip' ),
-			'filter-component'   => Sanitize::_get_basic( 'filter-component' ),
-			'filter-context'     => Sanitize::_get_basic( 'filter-context' ),
-			'filter-method'      => Sanitize::_get_basic( 'filter-method' ),
-			'filter-object_type' => Sanitize::_get_basic( 'filter-object_type' ),
-			'view'               => $this->_get_field( 'view' ),
-			'search'             => $this->_get_field( 's' ),
-			'period'             => $this->_get_field( 'period' ),
-			'orderby'            => $this->_get_field( 'orderby', 'l.log_id' ),
-			'order'              => $this->_get_field( 'order', 'DESC' ),
-			'paged'              => $this->_get_field( 'paged' ),
-			'min_id'             => 0,
+			'filter-blog_id'      => Sanitize::_get_absint( 'filter-blog_id' ),
+			'filter-user_id'      => Sanitize::_get_absint( 'filter-user_id' ),
+			'filter-event_id'     => Sanitize::_get_absint( 'filter-event_id' ),
+			'filter-ip'           => Sanitize::_get_basic( 'filter-ip' ),
+			'filter-component'    => Sanitize::_get_basic( 'filter-component' ),
+			'filter-country_code' => strtoupper( Sanitize::_get_slug( 'filter-country_code' ) ),
+			'filter-context'      => strtoupper( Sanitize::_get_slug( 'filter-context' ) ),
+			'filter-method'       => strtoupper( Sanitize::_get_slug( 'filter-method' ) ),
+			'filter-object_type'  => Sanitize::_get_slug( 'filter-object_type' ),
+			'filter-object'       => Sanitize::_get_basic( 'filter-object' ),
+			'view'                => $this->_get_field( 'view' ),
+			'search'              => $this->_get_field( 's' ),
+			'period'              => $this->_get_field( 'period' ),
+			'orderby'             => $this->_get_field( 'orderby', 'l.log_id' ),
+			'order'               => $this->_get_field( 'order', 'DESC' ),
+			'paged'               => $this->_get_field( 'paged' ),
+			'min_id'              => 0,
 		);
 
 		if ( ! empty( $this->_request_args['filter-component'] ) && ! $this->i()->is_component_valid( $this->_request_args['filter-component'] ) ) {
@@ -234,17 +242,19 @@ class Logs extends Table {
 
 	protected function prepare_query_settings() : array {
 		$sel = array(
-			'search'      => $this->get_request_arg( 'search' ),
-			'period'      => $this->get_request_arg( 'period' ),
-			'blog_id'     => $this->get_request_arg( 'filter-blog_id' ),
-			'user_id'     => $this->get_request_arg( 'filter-user_id' ),
-			'event_id'    => $this->get_request_arg( 'filter-event_id' ),
-			'ip'          => $this->get_request_arg( 'filter-ip' ),
-			'component'   => $this->get_request_arg( 'filter-component' ),
-			'context'     => $this->get_request_arg( 'filter-context' ),
-			'method'      => $this->get_request_arg( 'filter-method' ),
-			'object_type' => $this->get_request_arg( 'filter-object_type' ),
-			'min_id'      => $this->get_request_arg( 'min_id' ),
+			'search'       => $this->get_request_arg( 'search' ),
+			'period'       => $this->get_request_arg( 'period' ),
+			'blog_id'      => $this->get_request_arg( 'filter-blog_id' ),
+			'user_id'      => $this->get_request_arg( 'filter-user_id' ),
+			'event_id'     => $this->get_request_arg( 'filter-event_id' ),
+			'country_code' => $this->get_request_arg( 'filter-country_code' ),
+			'ip'           => $this->get_request_arg( 'filter-ip' ),
+			'component'    => $this->get_request_arg( 'filter-component' ),
+			'context'      => $this->get_request_arg( 'filter-context' ),
+			'method'       => $this->get_request_arg( 'filter-method' ),
+			'object_type'  => $this->get_request_arg( 'filter-object_type' ),
+			'object_name'  => $this->get_request_arg( 'filter-object_name' ),
+			'min_id'       => $this->get_request_arg( 'min_id' ),
 		);
 
 		if ( isset( $this->_filter_lock['blog_id'] ) ) {
@@ -257,6 +267,10 @@ class Logs extends Table {
 
 		if ( isset( $this->_filter_lock['ip'] ) ) {
 			$sel['ip'] = $this->_filter_lock['ip'];
+		}
+
+		if ( isset( $this->_filter_lock['country_code'] ) ) {
+			$sel['country_code'] = $this->_filter_lock['country_code'];
 		}
 
 		if ( isset( $this->_filter_lock['object_type'] ) ) {
@@ -328,6 +342,10 @@ class Logs extends Table {
 			$sql['where'][] = $this->db()->prepare( 'l.`ip` = %s', $sel['ip'] );
 		}
 
+		if ( ! empty( $sel['country_code'] ) ) {
+			$sql['where'][] = $this->db()->prepare( 'l.`country_code` = %s', $sel['country_code'] );
+		}
+
 		if ( ! empty( $sel['object_type'] ) ) {
 			$sql['where'][] = $this->db()->prepare( 'l.`object_type` = %s', $sel['object_type'] );
 		}
@@ -385,7 +403,7 @@ class Logs extends Table {
 	}
 
 	protected function prepare_the_view() {
-		if ( in_array( $this->_request_args['view'], array( 'user_id', 'blog_id', 'event_id', 'ip', 'object_type', 'component', 'context', 'method' ) ) ) {
+		if ( in_array( $this->_request_args['view'], array( 'user_id', 'blog_id', 'event_id', 'ip', 'object_type', 'country_code', 'component', 'context', 'method' ) ) ) {
 			$this->_current_view = $this->_request_args['view'];
 
 			switch ( $this->_current_view ) {
@@ -434,6 +452,13 @@ class Logs extends Table {
 				case 'blog_id':
 					if ( ! isset( $this->_filter_lock['blog_id'] ) && ! empty( $this->_request_args['filter-blog_id'] ) ) {
 						$this->_filter_lock['blog_id'] = $this->_request_args['filter-blog_id'];
+					} else {
+						$this->_current_view = '';
+					}
+					break;
+				case 'country_code':
+					if ( ! isset( $this->_filter_lock['country_code'] ) && ! empty( $this->_request_args['filter-country_code'] ) ) {
+						$this->_filter_lock['country_code'] = $this->_request_args['filter-country_code'];
 					} else {
 						$this->_current_view = '';
 					}
@@ -488,6 +513,12 @@ class Logs extends Table {
 			) );
 		}
 
+		Elements::instance()->select_grouped( $this->get_country_codes(), array(
+			'empty'    => __( 'All Countries', 'coreactivity' ),
+			'selected' => $this->get_request_arg( 'filter-country_code' ),
+			'name'     => 'filter-country_code',
+		) );
+
 		if ( ! isset( $this->_filter_lock['method'] ) ) {
 			$_methods = array(
 				'' => __( 'All Methods', 'coreactivity' ),
@@ -522,6 +553,36 @@ class Logs extends Table {
 
 		submit_button( __( 'Filter', 'coreactivity' ), 'button', false, false, array( 'id' => 'coreactivity-events-submit' ) );
 		echo '</div>';
+	}
+
+	protected function get_country_codes() : array {
+		$sql = "SELECT DISTINCT `country_code` FROM " . $this->db()->logs . " WHERE `country_code` IS NOT NULL ORDER BY `country_code`";
+		$raw = $this->db()->get_results( $sql );
+
+		$list = array(
+			'XX' => __( 'Localhost or Private', 'coreactivity' ),
+		);
+
+		$has_localhost = false;
+		foreach ( $raw as $row ) {
+			$code = $row->country_code;
+
+			if ( empty( $code ) ) {
+				continue;
+			}
+
+			if ( $code == 'XX' ) {
+				$has_localhost = true;
+			} else {
+				$list[ $code ] = trim( '[' . $code . '] ' . GEO::instance()->country( $code ) );
+			}
+		}
+
+		if ( ! $has_localhost ) {
+			unset( $list['XX'] );
+		}
+
+		return $list;
 	}
 
 	protected function get_views() : array {
@@ -598,6 +659,12 @@ class Logs extends Table {
 						$current_view .= $this->_filter_lock['ip'];
 					}
 
+					$current_view .= '</span>';
+					$current_key  .= 'ip';
+					break;
+				case 'country_code':
+					$current_view = '<span class="coreactivity-view-button"><i class="d4p-icon d4p-ui-globe d4p-icon-fw"></i> <span>' . esc_html__( 'Country', 'coreactivity' ) . '</span>';
+					$current_view .= '<span>[' . $this->_filter_lock['country_code'] . '] ' . GEO::instance()->country( $this->_filter_lock['country_code'] ) . '</span>' . GEO::instance()->flag_from_country( $this->_filter_lock['country_code'] );
 					$current_view .= '</span>';
 					$current_key  .= 'ip';
 					break;
@@ -710,6 +777,19 @@ class Logs extends Table {
 		return $render . $this->row_actions( $actions );
 	}
 
+	protected function column_log_id( $item ) : string {
+		$render = $item->log_id;
+
+		$actions = array(
+			'popup' => '<a href="#" class="coreactivity-show-view-popup" data-log="' . $item->log_id . '">' . __( "View" ) . '</a>',
+		);
+
+		$render  = apply_filters( 'coreactivity_logs_field_render_id', $render, $item, $this );
+		$actions = apply_filters( 'coreactivity_logs_field_actions_id', $actions, $item, $this );
+
+		return $render . $this->row_actions( $actions );
+	}
+
 	protected function column_component( $item ) : string {
 		$render = $this->_display_columns_simplified ? $this->i()->get_component_label( $item->component ) : $item->component;
 
@@ -726,8 +806,12 @@ class Logs extends Table {
 	protected function column_ip( $item ) : string {
 		$render  = '<span>' . $item->ip . '</span>';
 		$actions = array(
-			'view' => '<a href="' . $this->_view( 'ip', 'filter-ip=' . $item->ip ) . '">' . __( 'Logs', 'coreactivity' ) . '</a>',
+			'view' => '<a href="' . $this->_view( 'ip', 'filter-ip=' . $item->ip ) . '">' . __( 'IP Logs', 'coreactivity' ) . '</a>',
 		);
+
+		if ( ! empty( $item->country_code ) ) {
+			$actions['view-country'] = '<a href="' . $this->_view( 'country_code', 'filter-country_code=' . $item->country_code ) . '">' . __( 'Country Logs', 'coreactivity' ) . '</a>';
+		}
 
 		if ( $this->_display_ip_country_flag ) {
 			if ( ! empty( $item->country_code ) ) {
@@ -745,12 +829,10 @@ class Logs extends Table {
 			$render .= '<i class="d4p-icon d4p-ui-user-square" title="' . esc_attr__( 'Current Request IP', 'coreactivity' ) . '"></i>';
 		}
 
-		$render = '<div class="coreactivity-field-wrapper">' . $render . '</div>';
-
 		$render  = apply_filters( 'coreactivity_logs_field_render_ip', $render, $item, $this );
 		$actions = apply_filters( 'coreactivity_logs_field_actions_ip', $actions, $item, $this );
 
-		return $render . $this->row_actions( $actions );
+		return '<div class="coreactivity-field-wrapper">' . $render . '</div>' . $this->row_actions( $actions );
 	}
 
 	protected function column_user_id( $item ) : string {
@@ -829,6 +911,12 @@ class Logs extends Table {
 
 		$actions = array();
 
+		if ( ! $this->_display_object_type_column && ! empty( $item->object_type ) ) {
+			$actions['view-type'] = '<a href="' . $this->_view( 'object_type', 'filter-object_type=' . $item->object_type ) . '">' . __( 'Type Logs', 'coreactivity' ) . '</a>';
+		}
+
+		$actions['view'] = '<a href="#">' . __( 'Object Logs', 'coreactivity' ) . '</a>';
+
 		if ( in_array( $item->object_type, array( 'plugin', 'theme', 'option', 'cron', 'sitemeta', 'notification' ) ) ) {
 			if ( ! coreactivity_settings()->is_in_exception_list( $item->object_type, $item->object_name ) ) {
 				$actions['exclude'] = '<a href="' . $this->_self( 'single-action=do-not-log&object-type=' . urlencode( $item->object_type ) . '&object-name=' . urlencode( $item->object_name ), true, wp_create_nonce( 'coreactivity-do-not-log-' . $item->object_name ) ) . '">' . __( 'Do Not Log', 'coreactivity' ) . '</a>';
@@ -842,6 +930,14 @@ class Logs extends Table {
 
 		if ( $exception ) {
 			$render = '<i title="' . __( 'on exception list', 'coreactivity' ) . '" class="d4p-icon d4p-ui-cancel"></i>' . $render;
+		}
+
+		if ( ! $this->_display_object_type_column && ! empty( $item->object_type ) ) {
+			$render = '<div class="coreactivity-object-type">' . $this->i()->get_object_type_label( $item->object_type ) . '</div>' . $render;
+		}
+
+		if ( $render == '/' ) {
+			unset( $actions['view'] );
 		}
 
 		return $this->kses( $render ) . $this->row_actions( $actions );
@@ -942,7 +1038,7 @@ class Logs extends Table {
 		return $component;
 	}
 
-	private function print_array( $input ) : string {
+	public function print_array( $input ) : string {
 		$render = array();
 
 		foreach ( $input as $key => $value ) {
@@ -954,10 +1050,18 @@ class Logs extends Table {
 
 	private function kses( $render ) : string {
 		$allowed_tags = array(
-			'a'      => array( 'href' => true ),
-			'i'      => array( 'title' => true, 'class' => true ),
+			'a'      => array(
+				'href' => true,
+			),
+			'i'      => array(
+				'title' => true,
+				'class' => true,
+			),
 			'br'     => array(),
 			'strong' => array(),
+			'div'    => array(
+				'class' => true,
+			),
 		);
 
 		return wp_kses( $render, $allowed_tags );

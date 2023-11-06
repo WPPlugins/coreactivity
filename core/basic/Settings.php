@@ -22,6 +22,12 @@ class Settings extends BaseSettings {
 			'instant_datetime'      => '',
 			'ip2location_timestamp' => 0,
 			'ip2location_db'        => '',
+			'ip2location_attempt'   => 0,
+			'ip2location_error'     => '',
+			'geoip2_timestamp'      => 0,
+			'geoip2_db'             => '',
+			'geoip2_attempt'        => 0,
+			'geoip2_error'          => '',
 		),
 		'settings'      => array(
 			'show_setup_wizard'                       => true,
@@ -37,12 +43,15 @@ class Settings extends BaseSettings {
 			'geolocation_method'                      => 'online',
 			'geolocation_ip2location_token'           => '',
 			'geolocation_ip2location_db'              => 'DB3LITEBINIPV6',
+			'geolocation_geoip2_license'              => '',
+			'geolocation_geoip2_db'                   => 'GeoLite2-City',
 			'logs_live_updates'                       => true,
 			'display_columns_simplified'              => false,
 			'display_ip_country_flag'                 => false,
 			'display_user_avatar'                     => false,
 			'display_request_column'                  => false,
 			'display_protocol_column'                 => false,
+			'display_object_type_column'              => false,
 			'display_meta_column'                     => false,
 			'auto_cleanup_active'                     => true,
 			'auto_cleanup_period'                     => 24,
@@ -79,6 +88,7 @@ class Settings extends BaseSettings {
 		$this->info = new Information();
 
 		add_action( 'coreactivity_load_settings', array( $this, 'init' ), 2 );
+		add_action( 'coreactivity_settings_value_changed', array( $this, 'settings_has_changed' ), 10, 4 );
 	}
 
 	protected function _install_db() {
@@ -90,5 +100,13 @@ class Settings extends BaseSettings {
 		$values = $this->get( $option );
 
 		return in_array( $value, $values );
+	}
+
+	public function settings_has_changed( $name, $group, $old, $value ) {
+		if ( $group == 'settings' ) {
+			if ( ( $name == 'geolocation_method' && $value != 'online' ) || $name == 'geolocation_ip2location_db' || $name == 'geolocation_geoip2_db' ) {
+				coreactivity()->schedule_geo_db_update();
+			}
+		}
 	}
 }

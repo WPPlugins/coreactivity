@@ -34,7 +34,7 @@ class Settings extends BaseSettings {
 						'name'     => '',
 						'class'    => '',
 						'settings' => array(
-							$this->i( 'tools-cleanup', 'period', __( 'Log entries age', 'coreactivity' ), '', Type::SELECT )->data( 'array', $this->get_period_list() ),
+							$this->i( 'tools-cleanup', 'period', __( 'Log entries age', 'coreactivity' ), '', Type::SELECT )->data( 'array', Data::get_period_list() ),
 						),
 					),
 				),
@@ -230,17 +230,17 @@ class Settings extends BaseSettings {
 							'name'     => '',
 							'class'    => '',
 							'settings' => array(
-								$this->i( 'settings', 'geolocation_method', __( 'Method', 'coreactivity' ), __( 'Online geolocation is usually slower, it does make a call to the online service for geo-locating the IP.', 'coreactivity' ), Type::SELECT )->data( 'array', $this->get_geo_location_methods() )->more(
+								$this->i( 'settings', 'geolocation_method', __( 'Method', 'coreactivity' ), __( 'Online geolocation is usually slower, it does make a call to the online service for geo-locating the IP.', 'coreactivity' ), Type::SELECT )->data( 'array', Data::get_geo_location_methods() )->more(
 									array(
 										__( 'Online geolocation can be slower, since it depends on the external services to work. It can also happen for the request to timeout or fail.', 'coreactivity' ),
 										__( 'Database approach is the best solution since the database is on your server, and it is much faster to get the location, without having any issues that online services can have.', 'coreactivity' ),
+										__( 'If the selected database method is not working (database file is missing), plugin will fallback to use Online method.', 'coreactivity' ),
 									)
 								)->switch( array(
 									'role' => 'control',
 									'type' => 'section',
 									'name' => 'coreactivity-switch-method-geo',
 								) ),
-
 							),
 						),
 						array(
@@ -272,9 +272,45 @@ class Settings extends BaseSettings {
 										),
 									)
 								),
-								$this->i( 'settings', 'geolocation_ip2location_db', __( 'Database', 'coreactivity' ), __( 'Depending on the database you choose, you will get additional information for each IP.', 'coreactivity' ), Type::SELECT )->data( 'array', $this->get_ip2location_db() )->more(
+								$this->i( 'settings', 'geolocation_ip2location_db', __( 'Database', 'coreactivity' ), __( 'Depending on the database you choose, you will get additional information for each IP.', 'coreactivity' ), Type::SELECT )->data( 'array', Data::get_ip2location_db() )->more(
 									array(
 										__( 'Country database is about 9MB in size, other databases can be up to 200MB in size.', 'coreactivity' ),
+										__( 'If you choose Country only database, you will be able to log in only IP country code.', 'coreactivity' ),
+									)
+								),
+							),
+						),
+						array(
+							'label'    => __( 'GEOIP2 Database', 'coreactivity' ),
+							'name'     => '',
+							'class'    => '',
+							'switch'   => array(
+								'role'  => 'value',
+								'name'  => 'coreactivity-switch-method-geo',
+								'value' => 'geoip2',
+								'ref'   => $this->value( 'geolocation_method', 'settings', 'online' ),
+							),
+							'settings' => array(
+								$this->i( 'settings', 'geolocation_geoip2_license', __( 'License', 'coreactivity' ), __( 'License is required to download and updated database file.', 'coreactivity' ), Type::TEXT )->more(
+									array(
+										__( 'GEOIP2 has free and premium services and databases. For this plugin purposes, Lite database is quite sufficient.', 'coreactivity' ),
+										__( 'To get the download license, register on the GEOIP2 website, and once you are logged in there, generate new license.', 'coreactivity' ),
+										__( 'Plugin will attempt to download database file once a week during regular weekly maintenance.', 'coreactivity' ),
+									)
+								)->buttons(
+									array(
+										array(
+											'type'   => 'a',
+											'rel'    => 'noopener',
+											'target' => '_blank',
+											'link'   => 'https://www.maxmind.com/en/account/login',
+											'class'  => 'button-secondary',
+											'title'  => __( 'Register and Get token on GeoIP2', 'coreactivity' ),
+										),
+									)
+								),
+								$this->i( 'settings', 'geolocation_geoip2_db', __( 'Database', 'coreactivity' ), __( 'Depending on the database you choose, you will get additional information for each IP.', 'coreactivity' ), Type::SELECT )->data( 'array', Data::get_geoip2_db() )->more(
+									array(
 										__( 'If you choose Country only database, you will be able to log in only IP country code.', 'coreactivity' ),
 									)
 								),
@@ -309,6 +345,7 @@ class Settings extends BaseSettings {
 							'settings' => array(
 								$this->i( 'settings', 'display_request_column', __( 'Request as Column', 'coreactivity' ), __( 'Request value can be quite long, and it can cause layout issues if displayed as column. If this option is displayed, Request will be displayed as Meta value in the hidden Meta row.', 'coreactivity' ), Type::BOOLEAN ),
 								$this->i( 'settings', 'display_protocol_column', __( 'Protocol as Column', 'coreactivity' ), __( 'Protocol value would most likely be the same for each request, especially if your webserver is behind some sort of proxy setup. If this option is displayed, Protocol will be displayed as Meta value in the hidden Meta row.', 'coreactivity' ), Type::BOOLEAN ),
+								$this->i( 'settings', 'display_object_type_column', __( 'Object Type Column', 'coreactivity' ), __( 'If enabled, Object Type will have own column, if disabled, it will be displayed as a part of the Object column.', 'coreactivity' ), Type::BOOLEAN ),
 							),
 						),
 						array(
@@ -430,7 +467,7 @@ class Settings extends BaseSettings {
 							'name'     => '',
 							'class'    => '',
 							'settings' => array(
-								$this->i( 'notifications', 'weekly_day', __( 'Day', 'coreactivity' ), __( 'This is day of the week when the daily digest is created.', 'coreactivity' ), Type::SELECT )->data( 'array', $this->get_week_days() ),
+								$this->i( 'notifications', 'weekly_day', __( 'Day', 'coreactivity' ), __( 'This is day of the week when the daily digest is created.', 'coreactivity' ), Type::SELECT )->data( 'array', Data::get_week_days() ),
 								$this->i( 'notifications', 'weekly_hour', __( 'Hour', 'coreactivity' ), __( 'This is the hour of the day when the daily digest is created.', 'coreactivity' ), Type::ABSINT )->args( array(
 									'label_unit' => __( 'Hour', 'coreactivity' ),
 									'min'        => 0,
@@ -502,52 +539,6 @@ class Settings extends BaseSettings {
 					),
 				),
 			),
-		);
-	}
-
-	protected function get_period_list() : array {
-		return array(
-			''     => __( 'Select the data age', 'coreactivity' ),
-			'd000' => __( 'All logged data', 'coreactivity' ),
-			'd001' => __( 'Logged data older than 1 day', 'coreactivity' ),
-			'd003' => __( 'Logged data older than 3 days', 'coreactivity' ),
-			'd007' => __( 'Logged data older than 7 days', 'coreactivity' ),
-			'd014' => __( 'Logged data older than 14 days', 'coreactivity' ),
-			'd030' => __( 'Logged data older than 30 days', 'coreactivity' ),
-			'd060' => __( 'Logged data older than 60 days', 'coreactivity' ),
-			'd090' => __( 'Logged data older than 90 days', 'coreactivity' ),
-			'd180' => __( 'Logged data older than 180 days', 'coreactivity' ),
-			'm012' => __( 'Logged data older than 1 year', 'coreactivity' ),
-			'm024' => __( 'Logged data older than 2 years', 'coreactivity' ),
-		);
-	}
-
-	protected function get_week_days() : array {
-		global $wp_locale;
-
-		$list = array();
-
-		for ( $day_index = 0; $day_index <= 6; $day_index ++ ) {
-			$list[ 'D' . $day_index ] = $wp_locale->get_weekday( $day_index );
-		}
-
-		return $list;
-	}
-
-	protected function get_geo_location_methods() : array {
-		return array(
-			'online'      => __( 'Online', 'coreactivity' ),
-			'ip2location' => __( 'IP2Location Database', 'coreactivity' ),
-		);
-	}
-
-	protected function get_ip2location_db() : array {
-		return array(
-			'DB1LITEBINIPV6'  => __( 'Lite: Country', 'coreactivity' ),
-			'DB3LITEBINIPV6'  => __( 'Lite: Country, Region, City', 'coreactivity' ),
-			'DB5LITEBINIPV6'  => __( 'Lite: Country, Region, City, Location', 'coreactivity' ),
-			'DB9LITEBINIPV6'  => __( 'Lite: Country, Region, City, Location, ZIP', 'coreactivity' ),
-			'DB11LITEBINIPV6' => __( 'Lite: Country, Region, City, Location, ZIP, Timezone', 'coreactivity' ),
 		);
 	}
 }
