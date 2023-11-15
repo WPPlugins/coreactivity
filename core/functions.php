@@ -42,3 +42,30 @@ function coreactivity_change_event_status( string $component, string $event, str
 
 	return true;
 }
+
+function coreactivity_print_array( $input ) : string {
+	$render = array();
+
+	foreach ( $input as $key => $value ) {
+		$render[] = $key . ': ' . esc_html( is_scalar( $value ) ? $value : json_encode( $value ) );
+	}
+
+	return join( '<br/>', $render );
+}
+
+function coreactivity_view_dialog_tabs() : array {
+	return apply_filters( 'coreactivity_log_dialog_tabs', array(
+		'info'     => array(
+			'label' => __( 'Data', 'coreactivity' ),
+			'icon'  => 'ui-calendar-pen',
+		),
+		'meta'     => array(
+			'label' => __( 'Meta', 'coreactivity' ),
+			'icon'  => 'ui-newspaper',
+		),
+		'location' => array(
+			'label' => __( 'Location', 'coreactivity' ),
+			'icon'  => 'ui-location-map',
+		),
+	) );
+}

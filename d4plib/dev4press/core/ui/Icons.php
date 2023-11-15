@@ -95,6 +95,7 @@ class Icons {
 		'plugin-debugpress',
 		'plugin-demopress',
 		'plugin-dev4press-updater',
+		'plugin-forummod-for-bbpress',
 		'plugin-gd-bbpress-attachments',
 		'plugin-gd-bbpress-toolbox',
 		'plugin-gd-bbpress-tools',
@@ -391,7 +392,7 @@ class Icons {
 		return $this->icons;
 	}
 
-	public function icon_class( $name, $args = array() ) {
+	public function icon_class( $name, $args = array() ) : array {
 		$defaults = array(
 			'size'   => false,
 			'pull'   => false,
@@ -425,7 +426,7 @@ class Icons {
 		return $classes;
 	}
 
-	public function icon( $name, $tag = 'i', $args = array(), $attr = array() ) {
+	public function icon( $name, $tag = 'i', $args = array(), $attr = array() ) : string {
 		$render     = '';
 		$properties = array();
 		$classes    = $this->icon_class( $name, $args );
@@ -458,7 +459,7 @@ class Icons {
 		return $render;
 	}
 
-	public function icons( $list = false, $tag = 'i', $args = array(), $attr = array() ) {
+	public function icons( $list = false, $tag = 'i', $args = array(), $attr = array() ) : array {
 		$out  = array();
 		$list = $list === false ? $this->icons : $list;
 

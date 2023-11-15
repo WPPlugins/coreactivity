@@ -2,12 +2,12 @@
 Contributors: GDragoN
 Donate link: https://buymeacoffee.com/millan
 Tags: dev4press, activity log, activity, events, audit log, event log
-Stable tag: 1.3
+Stable tag: 1.4
 Requires at least: 5.5
 Tested up to: 6.4
-Requires PHP: 7.3
+Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Monitor and log all kinds of activity happening on the WordPress website, with fine control over events to log, detailed log and events panels, and more.
 
@@ -15,7 +15,7 @@ Monitor and log all kinds of activity happening on the WordPress website, with f
 
 CoreActivity is a free plugin for monitoring and logging various activities of the WordPress powered website. The plugin is highly modular, with events registered and controlled by multiple Components.
 
-Currently, plugin has 24 components with a total of 122 events, with direct integration with 9 popular plugins.
+Currently, plugin has 26 components with a total of 127 events, with direct integration with 12 popular plugins.
 
 = WordPress Core Components =
 * Attachments (3 events)
@@ -43,6 +43,8 @@ Currently, plugin has 24 components with a total of 122 events, with direct inte
 * Contact Form 7 (3 events)
 * DebugPress (9 event)
 * Duplicate Post (1 event)
+* Forminator (1 event) / v1.4
+* GD Forum Manager (4 event) / v1.4
 * Gravity Forms (6 events)
 * Jetpack (2 events)
 * SweepPress (3 event)
@@ -111,6 +113,20 @@ Yes. But, since cache plugins are bypassing WordPress to serve cached response, 
 If the database for GEO location is regularly updated, locating the IP to the country is most likely close to 100% precise. When it comes to more detailed location within the country, that is not always precise, and it depends on the country.
 
 == Changelog ==
+= 1.4 (2023.11.15) =
+* New: component: `GD Forum Manager` plugin, with 4 events
+* New: component: `Forminator` plugin, with 1 event
+* New: logs panel view support for the object by ID or name
+* New: store statistics for each event on the daily base
+* New: filter events by the plugin it originated from
+* Edit: optimized logs panel views processing and matching
+* Edit: log item dialog view updated rendering for expandability
+* Edit: improved `Event` view display for the Logs panel 
+* Edit: Dev4Press Library 4.4 Beta
+* Fix: several small issues with the `Live` Logs updates
+* Fix: object filtering for logs panel was unfinished
+* Fix: notifications property not found for new events
+
 = 1.3 (2023.11.06) =
 * New: geolocation with the use of `MaxMind GeoLite2` database
 * New: `MaxMind GeoLite2` support for weekly downloading of Lite database
@@ -178,6 +194,9 @@ If the database for GEO location is regularly updated, locating the IP to the co
 * First official release
 
 == Upgrade Notice ==
+= 1.4 =
+New components. Many tweaks, improvements and fixes.
+
 = 1.3 =
 MaxMind GeoLite2 support. Many improvements and fixes.
 
