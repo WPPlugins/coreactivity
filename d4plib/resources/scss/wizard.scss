@@ -134,7 +134,7 @@
                             border-top: 0;
                         }
 
-                        p {
+                        > p {
                             margin: 0 0 12px;
                             font-weight: bold;
                             line-height: 1.7;
@@ -145,6 +145,13 @@
                             display: block;
                             margin: 0 0 10px;
                             line-height: 1.7;
+                        }
+
+                        ul {
+                            list-style: disc;
+                            font-size: 14px;
+                            line-height: 1.7;
+                            margin: 10px 0 10px 20px;
                         }
 
                         > div {
@@ -176,6 +183,7 @@
                             }
                         }
 
+                        &.d4p-wizard-block-input,
                         &.d4p-wizard-block-select {
                             span {
                                 label {

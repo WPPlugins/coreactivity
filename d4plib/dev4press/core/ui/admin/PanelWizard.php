@@ -1,6 +1,6 @@
 <?php
 
-namespace Dev4Press\v44\Core\UI\Admin;
+namespace Dev4Press\v45\Core\UI\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -13,6 +13,14 @@ abstract class PanelWizard extends Panel {
 		parent::__construct( $admin );
 
 		$this->init_default_subpanels();
+	}
+
+	protected function init_default_subpanels() {
+		$this->subpanels = array();
+
+		foreach ( $this->a()->wizard()->panels as $panel => $obj ) {
+			$this->subpanels[ $panel ] = array( 'title' => $obj['label'] );
+		}
 	}
 
 	public function show() {

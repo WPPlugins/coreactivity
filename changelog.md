@@ -2,6 +2,17 @@
 
 ## Changelog
 
+### Version: 1.5 / December 11 2023
+
+* **new** method in `Statistics` class to get component statistics
+* **new** expanded setup `Wizard` with a geolocation panel
+* **edit** various small updates and tweaks to admin interface
+* **edit** GeoIP2 Library 1.11.1
+* **edit** IP2Location Library 9.7.2
+* **edit** Dev4Press Library 4.5
+* **fix** multiple jobs scheduling when running in multisite
+* **fix** few notices with display of meta-data in the logs
+
 ### Version: 1.4 / November 15 2023
 
 * **new** component: `GD Forum Manager` plugin, with 4 events

@@ -1,7 +1,7 @@
 @font-face {
   font-family: "dev4press";
-  src: url("fonts/dev4press.eot?4.4.0");
-  src: url("fonts/dev4press.eot?4.4.0#iefix") format("embedded-opentype"), url("fonts/dev4press.woff2?4.4.0") format("woff2"), url("fonts/dev4press.woff?4.4.0") format("woff");
+  src: url("fonts/dev4press.eot?4.5.0");
+  src: url("fonts/dev4press.eot?4.5.0#iefix") format("embedded-opentype"), url("fonts/dev4press.woff2?4.5.0") format("woff2"), url("fonts/dev4press.woff?4.5.0") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: auto;
@@ -2997,6 +2997,12 @@ a > .d4p-icon {
   font-size: 15px;
   line-height: 1.7;
 }
+.d4p-group .d4p-group-inner h4.d4p-bar-title {
+  margin: 0 0 1em;
+  padding: 0.2em 0.8em;
+  font-size: 1.2em;
+  background: #E4E4E4;
+}
 .d4p-group .d4p-group-inner p {
   font-size: 1em;
   line-height: 1.7;
@@ -3029,6 +3035,70 @@ a > .d4p-icon {
   background-color: #FFE5E5;
   color: #4B0000;
 }
+.d4p-group .d4p-group-inner .d4p-card-badge {
+  border-radius: var(--d4p-layout-badge-border-radius);
+  color: #FFF;
+  padding: 1px 10px 3px 8px;
+  line-height: 1.5;
+}
+.d4p-group .d4p-group-inner .d4p-card-badge .d4p-icon {
+  font-size: 90%;
+  vertical-align: top;
+  margin: 6px 6px 0 0;
+}
+.d4p-group .d4p-group-inner .d4p-card-badge.d4p-badge-green, .d4p-group .d4p-group-inner .d4p-card-badge.d4p-badge-ok {
+  background: #090;
+}
+.d4p-group .d4p-group-inner .d4p-card-badge.d4p-badge-red, .d4p-group .d4p-group-inner .d4p-card-badge.d4p-badge-error {
+  background: #900;
+}
+.d4p-group .d4p-group-inner .d4p-card-badge.d4p-badge-purple, .d4p-group .d4p-group-inner .d4p-card-badge.d4p-badge-maintenance {
+  background: #813E99;
+}
+.d4p-group .d4p-group-inner .d4p-card-badge.d4p-badge-blue, .d4p-group .d4p-group-inner .d4p-card-badge.d4p-badge-upgrade {
+  background: #0A63A5;
+}
+.d4p-group .d4p-group-inner .d4p-card-badge.d4p-badge-orange, .d4p-group .d4p-group-inner .d4p-card-badge.d4p-badge-notice {
+  background: #FC0;
+  color: #900;
+}
+.d4p-group .d4p-group-inner .d4p-group-elements {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.75em;
+  margin: 0 -1.5em 1.5em;
+}
+.d4p-group .d4p-group-inner .d4p-group-elements > div {
+  flex-basis: 50%;
+  padding: 0 1.5em;
+  display: flex;
+  justify-content: space-between;
+}
+.d4p-group .d4p-group-inner .d4p-group-elements > div.d4p-group-element-full {
+  flex-basis: 100%;
+  border-bottom: 1px solid #DDD;
+  padding-bottom: 0.75em;
+}
+.d4p-group .d4p-group-inner .d4p-group-elements > div.d4p-group-element-wide {
+  flex-basis: 100%;
+}
+.d4p-group .d4p-group-inner .d4p-group-elements > div.d4p-group-element-last {
+  flex-basis: 100%;
+  border-top: 1px solid #DDD;
+  padding-top: 0.75em;
+}
+@media screen and (max-width: 768px) {
+  .d4p-group .d4p-group-inner .d4p-group-elements > div {
+    flex-basis: 100%;
+  }
+}
+.d4p-group .d4p-group-inner .d4p-group-elements:last-child {
+  margin-bottom: 0;
+}
+.d4p-group .d4p-group-inner .d4p-group-elements.d4p-elements-next {
+  border-top: 1px solid #DDD;
+  padding-top: 1em;
+}
 .d4p-group.d4p-group-with-toggle .d4p-group-inner .d4p-settings-off {
   display: none;
   padding: 1.5em;
@@ -3054,6 +3124,37 @@ a > .d4p-icon {
 }
 .d4p-group:not(.d4p-group-with-settings) .d4p-group-inner > *:last-child {
   margin-bottom: 0;
+}
+.d4p-group.d4p-group-with-tabs .d4p-header-tabs {
+  margin: 0;
+  background: #E4E4E4;
+  color: #000;
+  border-bottom: 1px solid #BBB;
+  padding: 0.4em 1em 0.4em;
+  text-align: left;
+  line-height: 1.6;
+  font-size: 1.4em;
+  font-weight: 400;
+  border-radius: var(--d4p-layout-main-border-radius) var(--d4p-layout-main-border-radius) 0 0;
+  box-sizing: border-box;
+}
+.d4p-group.d4p-group-with-tabs .d4p-header-tabs div[role=tablist] button[role=tab] {
+  padding: 0.3em 1em 0.4em;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--d4p-layout-main-border-radius);
+}
+.d4p-group.d4p-group-with-tabs .d4p-header-tabs div[role=tablist] button[role=tab][aria-selected=true] {
+  border: 1px solid var(--d4p-color-main-border);
+  background-color: #FFF;
+}
+.d4p-group.d4p-group-with-tabs .d4p-group-inner .wp-tab-panel {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background-color: transparent;
 }
 
 .d4p-group-error {
@@ -3232,32 +3333,8 @@ a > .d4p-icon {
   width: 100%;
   border-radius: 0 0 var(--d4p-layout-main-border-radius) var(--d4p-layout-main-border-radius);
 }
-.d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge {
-  border-radius: var(--d4p-layout-badge-border-radius);
-  color: #FFF;
-  padding: 1px 10px 3px 8px;
-  line-height: 1.5;
-}
-.d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge .d4p-icon {
-  font-size: 90%;
-  vertical-align: top;
-  margin: 6px 6px 0 0;
-}
-.d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge.d4p-badge-green, .d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge.d4p-badge-ok {
-  background: #090;
-}
-.d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge.d4p-badge-red, .d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge.d4p-badge-error {
-  background: #900;
-}
-.d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge.d4p-badge-purple, .d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge.d4p-badge-maintenance {
-  background: #813E99;
-}
-.d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge.d4p-badge-blue, .d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge.d4p-badge-upgrade {
-  background: #0A63A5;
-}
-.d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge.d4p-badge-orange, .d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-card-badge.d4p-badge-notice {
-  background: #FC0;
-  color: #900;
+.d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-group-footer a {
+  margin-right: 0.5em;
 }
 .d4p-wrap.d4p-panel-dashboard .d4p-content .d4p-group.d4p-dashboard-card .d4p-group-header {
   border-bottom: 1px solid #DDD;
@@ -4324,4 +4401,50 @@ details.d4p-section-details > div .form-table code {
   .d4p-setting-checkboxes.d4p-columns-two .d4p-inside-wrapper, .d4p-setting-checkboxes.d4p-columns-three .d4p-inside-wrapper, .d4p-setting-checkboxes.d4p-columns-four .d4p-inside-wrapper, .d4p-setting-checkboxes.d4p-columns-five .d4p-inside-wrapper {
     column-count: 1;
   }
+}
+
+.d4p-background-job-messages-wrapper .d4p-background-job-messages {
+  font-family: monospace;
+  font-size: 0.9em;
+  max-height: 415px;
+  overflow: auto;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message {
+  display: flex;
+  padding: 0.25em 0.5em;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: flex-start;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message > span {
+  display: block;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message .__icon {
+  background: #FFF;
+  border-radius: 5px;
+  padding: 0.1em 0.3em;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message.__message-info {
+  background-color: #EBFFEF;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message.__message-activity {
+  background-color: #DFE7FF;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message.__message-warning {
+  background-color: #FFF1DD;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message.__message-error {
+  background-color: #FFEBEB;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message.__message-system {
+  background-color: #F8FFD2;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-loader {
+  padding: 1em 0 0;
+  display: none;
 }

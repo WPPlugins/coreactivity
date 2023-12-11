@@ -81,6 +81,13 @@
         font-size: 15px;
         line-height: 1.7;
 
+        h4.d4p-bar-title {
+            margin: 0 0 1em;
+            padding: .2em .8em;
+            font-size: 1.2em;
+            background: #{$color-header-background};
+        }
+
         p {
             font-size: 1em;
             line-height: 1.7;
@@ -117,6 +124,89 @@
             &.d4p-notice-warning {
                 background-color: #FFE5E5;
                 color: #4B0000;
+            }
+        }
+
+        .d4p-card-badge {
+            border-radius: var(--d4p-layout-badge-border-radius);
+            color: #FFF;
+            padding: 1px 10px 3px 8px;
+            line-height: 1.5;
+
+            .d4p-icon {
+                font-size: 90%;
+                vertical-align: top;
+                margin: 6px 6px 0 0;
+            }
+
+            &.d4p-badge-green,
+            &.d4p-badge-ok {
+                background: #090;
+            }
+
+            &.d4p-badge-red,
+            &.d4p-badge-error {
+                background: #900;
+            }
+
+            &.d4p-badge-purple,
+            &.d4p-badge-maintenance {
+                background: #813E99;
+            }
+
+            &.d4p-badge-blue,
+            &.d4p-badge-upgrade {
+                background: #0A63A5;
+            }
+
+            &.d4p-badge-orange,
+            &.d4p-badge-notice {
+                background: #FC0;
+                color: #900;
+            }
+        }
+
+        .d4p-group-elements {
+            display: flex;
+            flex-wrap: wrap;
+            row-gap: .75em;
+            margin: 0 -1.5em 1.5em;
+
+            > div {
+                flex-basis: 50%;
+                padding: 0 1.5em;
+
+                &.d4p-group-element-full {
+                    flex-basis: 100%;
+                    border-bottom: 1px solid #DDD;
+                    padding-bottom: 0.75em;
+                }
+
+                &.d4p-group-element-wide {
+                    flex-basis: 100%;
+                }
+
+                &.d4p-group-element-last {
+                    flex-basis: 100%;
+                    border-top: 1px solid #DDD;
+                    padding-top: 0.75em;
+                }
+
+                display: flex;
+                justify-content: space-between;
+
+                @media screen and (max-width: 768px) {
+                    flex-basis: 100%;
+                }
+            }
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            &.d4p-elements-next {
+                border-top: 1px solid #DDD;
+                padding-top: 1em;
             }
         }
     }
@@ -163,6 +253,47 @@
 
             > *:last-child {
                 margin-bottom: 0;
+            }
+        }
+    }
+
+    &.d4p-group-with-tabs {
+        .d4p-header-tabs {
+            margin: 0;
+            background: #{$color-header-background};
+            color: #{$color-header-text};
+            border-bottom: 1px solid #{$color-main-border};
+            padding: .4em 1em .4em;
+            text-align: left;
+            line-height: 1.6;
+            font-size: 1.4em;
+            font-weight: 400;
+            border-radius: var(--d4p-layout-main-border-radius) var(--d4p-layout-main-border-radius) 0 0;
+            box-sizing: border-box;
+
+            div[role="tablist"] {
+                button[role="tab"] {
+                    padding: .3em 1em .4em;
+                    margin: 0;
+                    border: 0;
+                    background: transparent;
+                    cursor: pointer;
+                    border-radius: var(--d4p-layout-main-border-radius);
+                }
+
+                button[role="tab"][aria-selected="true"] {
+                    border: 1px solid var(--d4p-color-main-border);
+                    background-color: #{$color-ctrl-tabs-background};
+                }
+            }
+        }
+
+        .d4p-group-inner {
+            .wp-tab-panel {
+                padding: 0;
+                margin: 0;
+                border: 0;
+                background-color: transparent;
             }
         }
     }

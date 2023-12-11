@@ -56,6 +56,52 @@
   }
 }
 
+.d4p-background-job-messages-wrapper .d4p-background-job-messages {
+  font-family: monospace;
+  font-size: 0.9em;
+  max-height: 415px;
+  overflow: auto;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message {
+  display: flex;
+  padding: 0.25em 0.5em;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: flex-start;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message > span {
+  display: block;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message .__icon {
+  background: #FFF;
+  border-radius: 5px;
+  padding: 0.1em 0.3em;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message.__message-info {
+  background-color: #EBFFEF;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message.__message-activity {
+  background-color: #DFE7FF;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message.__message-warning {
+  background-color: #FFF1DD;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message.__message-error {
+  background-color: #FFEBEB;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-messages ul li.__message.__message-system {
+  background-color: #F8FFD2;
+}
+.d4p-background-job-messages-wrapper .d4p-background-job-loader {
+  padding: 1em 0 0;
+  display: none;
+}
+
 .d4p-wrap-wizard {
   margin: 60px 40px 20px 20px;
   display: flex;
@@ -170,7 +216,7 @@
   padding: 0;
   border-top: 0;
 }
-.d4p-wrap-wizard .d4p-setup-wizard .d4p-wizard-panel .d4p-wizard-panel-inner .d4p-wizard-panel-content .d4p-wizard-option-block p {
+.d4p-wrap-wizard .d4p-setup-wizard .d4p-wizard-panel .d4p-wizard-panel-inner .d4p-wizard-panel-content .d4p-wizard-option-block > p {
   margin: 0 0 12px;
   font-weight: bold;
   line-height: 1.7;
@@ -180,6 +226,12 @@
   display: block;
   margin: 0 0 10px;
   line-height: 1.7;
+}
+.d4p-wrap-wizard .d4p-setup-wizard .d4p-wizard-panel .d4p-wizard-panel-inner .d4p-wizard-panel-content .d4p-wizard-option-block ul {
+  list-style: disc;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 10px 0 10px 20px;
 }
 .d4p-wrap-wizard .d4p-setup-wizard .d4p-wizard-panel .d4p-wizard-panel-inner .d4p-wizard-panel-content .d4p-wizard-option-block > div {
   padding: 6px 0 6px 12px;
@@ -199,7 +251,7 @@
   display: flex;
   flex-direction: column;
 }
-.d4p-wrap-wizard .d4p-setup-wizard .d4p-wizard-panel .d4p-wizard-panel-inner .d4p-wizard-panel-content .d4p-wizard-option-block.d4p-wizard-block-select span label {
+.d4p-wrap-wizard .d4p-setup-wizard .d4p-wizard-panel .d4p-wizard-panel-inner .d4p-wizard-panel-content .d4p-wizard-option-block.d4p-wizard-block-input span label, .d4p-wrap-wizard .d4p-setup-wizard .d4p-wizard-panel .d4p-wizard-panel-inner .d4p-wizard-panel-content .d4p-wizard-option-block.d4p-wizard-block-select span label {
   display: block;
   margin-bottom: 4px;
 }

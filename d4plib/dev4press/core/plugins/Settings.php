@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v44\Core\Plugins\Settings
- * Version: v4.4
+ * Name:    Dev4Press\v45\Core\Plugins\Settings
+ * Version: v4.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,10 +25,11 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v44\Core\Plugins;
+namespace Dev4Press\v45\Core\Plugins;
 
-use Dev4Press\v44\Core\DateTime;
-use Dev4Press\v44\Core\Helpers\DB;
+use Dev4Press\v45\Core\DateTime;
+use Dev4Press\v45\Core\Helpers\DB;
+use Dev4Press\v45\Core\Quick\WPR;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -36,6 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 abstract class Settings {
 	public $base = 'd4p';
+	public $plugin = '';
 
 	public $info;
 	public $scope = 'blog';
@@ -51,6 +53,16 @@ abstract class Settings {
 
 	public function __construct() {
 		$this->constructor();
+
+		if ( $this->info->is_pro() ) {
+			$this->settings['license'] = array(
+				'code'   => '',
+				'info'   => array(),
+				'last'   => array(),
+				'check'  => 0,
+				'record' => 'empty',
+			);
+		}
 	}
 
 	/** @return static */
@@ -190,12 +202,12 @@ abstract class Settings {
 		return apply_filters( $this->base . '_' . $this->scope . '_settings_get', $this->raw_get( $name, $group, $default ), $name, $group );
 	}
 
-	public function set( $name, $value, $group = 'settings', $save = false ) {
+	public function set( $name, $value, $group = 'settings', $save = false, $silent = false ) {
 		$old = $this->current[ $group ][ $name ] ?? null;
 
 		$this->current[ $group ][ $name ] = $value;
 
-		if ( $old != $value ) {
+		if ( ! $silent && $old != $value ) {
 			do_action( $this->base . '_settings_value_changed', $name, $group, $old, $value );
 
 			if ( ! isset( $this->changed[ $group ] ) ) {
@@ -209,14 +221,30 @@ abstract class Settings {
 		}
 
 		if ( $save ) {
-			$this->save( $group );
+			$this->save( $group, $silent );
 		}
 	}
 
-	public function save( $group ) {
+	public function bulk( $values, $group = 'settings', $save = false, $silent = false ) {
+		foreach ( $values as $name => $value ) {
+			$this->set( $name, $value, $group, false, true );
+		}
+
+		if ( $save ) {
+			$this->save( $group, $silent );
+		}
+	}
+
+	public function save( $group, $silent = false ) {
 		$this->_settings_update( $group, $this->current[ $group ] );
 
-		do_action( $this->base . '_settings_saved_to_db_' . $group, $this->changed[ $group ] ?? array() );
+		if ( ! $silent ) {
+			do_action( $this->base . '_settings_saved_to_db_' . $group, $this->changed[ $group ] ?? array() );
+
+			if ( $group == 'license' ) {
+				$this->_license_control();
+			}
+		}
 	}
 
 	public function is_install() : bool {
@@ -331,7 +359,7 @@ abstract class Settings {
 		return 'v' . $this->i()->version . '_b' . $this->i()->build;
 	}
 
-	public function reset_feature( $name ) : bool {
+	public function reset_feature( string $name, bool $save = true ) : bool {
 		$defaults = $this->feature_get( $name, true );
 
 		if ( ! empty( $defaults ) ) {
@@ -339,7 +367,9 @@ abstract class Settings {
 				$this->set( $name . '__' . $key, $value, 'features' );
 			}
 
-			$this->save( 'features' );
+			if ( $save ) {
+				$this->save( 'features' );
+			}
 
 			return true;
 		}
@@ -555,6 +585,24 @@ abstract class Settings {
 		}
 
 		return $data;
+	}
+
+	protected function _license_control() {
+		if ( isset( $this->changed['license']['code'] ) ) {
+			if ( empty( $this->changed['license']['code']['new'] ) ) {
+				$this->bulk( array(
+					'info'   => array(),
+					'check'  => time(),
+					'record' => 'empty',
+				), 'license', true, true );
+			} else {
+				if ( ! WPR::is_scheduled_single( $this->plugin . '-license-validation' ) ) {
+					$this->set( 'record', 'in-progress', 'license', true, true );
+
+					wp_schedule_single_event( time() + 5, $this->plugin . '-license-validation' );
+				}
+			}
+		}
 	}
 
 	abstract protected function constructor();

@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v44\Core\Options\Settings
- * Version: v4.4
+ * Name:    Dev4Press\v45\Core\Options\Settings
+ * Version: v4.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,7 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v44\Core\Options;
+namespace Dev4Press\v45\Core\Options;
+
+use Dev4Press\v45\Core\DateTime;
+use Dev4Press\v45\Core\Quick\Str;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -109,6 +112,89 @@ abstract class Settings {
 		}
 
 		return $list;
+	}
+
+	protected function settings_license() : array {
+		$code = $this->value( 'code', 'license' );
+		$info = $this->value( 'info', 'license' );
+		$time = $this->value( 'check', 'license' );
+		$last = $this->value( 'last', 'license' );
+
+		if ( empty( $code ) ) {
+			$items = array(
+				'<strong>' . __( 'License Code is not set.', 'd4plib' ) . '</strong>',
+			);
+		} else if ( $time == 0 || empty( $info ) ) {
+			$items = array(
+				'<strong>' . __( 'License Code has not been checked yet.', 'd4plib' ) . '</strong>',
+			);
+		} else {
+			$valid  = $info['valid'] ?? '';
+			$status = $info['status'] ?? '';
+			$domain = $info['domain'] ?? '';
+
+			$items = array(
+				'<span>' . __( 'Last Checked', 'd4plib' ) . '</span>: <strong>' . DateTime::instance()->mysql_date( true, $time ) . '</strong>',
+				'<hr/>',
+				'<span>' . __( 'Valid', 'd4plib' ) . '</span>: <strong>' . ( $valid === 'yes' ? esc_html__( 'Yes', 'd4plib' ) : esc_html__( 'No', 'd4plib' ) ) . '</strong><br/>',
+				'<span>' . __( 'Status', 'd4plib' ) . '</span>: <strong>' . esc_html( Str::slug_to_name( $status, '-' ) ) . '</strong><br/>',
+				'<span>' . __( 'Domain', 'd4plib' ) . '</span>: <strong>' . esc_html( $domain ) . '</strong>',
+			);
+		}
+
+		$settings = array(
+			'license-code' => array(
+				'name'     => __( 'Dev4Press License', 'd4plib' ),
+				'sections' => array(
+					array(
+						'label'    => __( 'License Code', 'd4plib' ),
+						'name'     => '',
+						'class'    => '',
+						'settings' => array(
+							$this->i( 'license', 'code', __( 'Code', 'd4plib' ), __( 'You can find your license code in the Dev4Press Dashboard.', 'd4plib' ), Type::LICENSE )->more( array(
+								__( 'Make sure to enter the license code exactly as it is listed on the Dev4Press Dashboard.', 'd4plib' ),
+								__( 'License code is case sensitive, and all letters must be uppercase.', 'd4plib' ),
+								__( 'License code is valid even after the subscription period has expired, as long it was not refunded or terminated.', 'd4plib' ),
+							) )->buttons(
+								array(
+									array(
+										'type'   => 'a',
+										'target' => '_blank',
+										'link'   => 'https://my.dev4press.com/products/',
+										'class'  => 'button-secondary',
+										'title'  => __( 'Dev4Press Dashboard Licenses', 'd4plib' ),
+									),
+								)
+							),
+						),
+					),
+					array(
+						'label'    => __( 'License Information', 'd4plib' ),
+						'name'     => '',
+						'class'    => '',
+						'settings' => array(
+							$this->info( __( 'Status', 'd4plib' ), join( '', $items ) ),
+						),
+					),
+				),
+			),
+		);
+
+		if (!empty($last)) {
+			$error = $last['error'] ?? '';
+			$message = $last['message'] ?? '';
+
+			$settings['license-code']['sections'][] = array(
+				'label'    => __( 'Verification Error', 'd4plib' ),
+				'name'     => '',
+				'class'    => '',
+				'settings' => array(
+					$this->info( __( 'Status', 'd4plib' ), '<strong>' . $error . '</strong><br/>'.$message ),
+				),
+			);
+		}
+
+		return $settings;
 	}
 
 	abstract protected function init();

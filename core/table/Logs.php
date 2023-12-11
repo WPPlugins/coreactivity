@@ -7,10 +7,10 @@ use Dev4Press\Plugin\CoreActivity\Log\Core;
 use Dev4Press\Plugin\CoreActivity\Log\Display;
 use Dev4Press\Plugin\CoreActivity\Log\Activity;
 use Dev4Press\Plugin\CoreActivity\Log\GEO;
-use Dev4Press\v44\Core\Plugins\DBLite;
-use Dev4Press\v44\Core\Quick\Sanitize;
-use Dev4Press\v44\Core\UI\Elements;
-use Dev4Press\v44\WordPress\Admin\Table;
+use Dev4Press\v45\Core\Plugins\DBLite;
+use Dev4Press\v45\Core\Quick\Sanitize;
+use Dev4Press\v45\Core\UI\Elements;
+use Dev4Press\v45\WordPress\Admin\Table;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -227,7 +227,7 @@ class Logs extends Table {
 			$data['settings'][ $key ] = $this->$key;
 		}
 
-		wp_localize_script( 'd4plib3-coreactivity-admin', 'coreactivity_live', $data );
+		wp_localize_script( coresecurity_admin()->e()->prefix() . '-coreactivity-admin', 'coreactivity_live', $data );
 	}
 
 	protected function process_request_args() {
@@ -779,8 +779,10 @@ class Logs extends Table {
 
 		if ( empty( $left ) ) {
 			$_chunk_size = ceil( count( $right ) / 2 );
+			$_chunks     = array_chunk( $right, $_chunk_size );
 
-			list( $left, $right ) = array_chunk( $right, $_chunk_size );
+			$left  = $_chunks[0];
+			$right = $_chunks[1] ?? array();
 		}
 
 		$description = apply_filters( 'coreactivity_logs_log_item_descriptions', '', $item, $this );

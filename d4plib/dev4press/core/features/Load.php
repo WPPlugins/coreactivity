@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v44\Core\Features\Load
- * Version: v4.4
+ * Name:    Dev4Press\v45\Core\Features\Load
+ * Version: v4.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,9 +25,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v44\Core\Features;
+namespace Dev4Press\v45\Core\Features;
 
-use Dev4Press\v44\Core\Scope;
+use Dev4Press\v45\Core\Scope;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -75,6 +75,10 @@ abstract class Load {
 		return $this->is_network_enabled() && is_multisite();
 	}
 
+	public function feature( string $feature ) {
+		return $this->_list[ $feature ] ?? null;
+	}
+
 	public function list() : array {
 		return array_keys( $this->_list );
 	}
@@ -99,6 +103,36 @@ abstract class Load {
 				$this->_list[ $feature ]['admin']::instance();
 			}
 		}
+	}
+
+	public function filter_by_attributes( array $attr = array() ) : array {
+		$list = array();
+
+		foreach ( $this->_list as $code => $feature ) {
+			$add = true;
+
+			foreach ( $attr as $name => $value ) {
+				if ( $name == 'is_enabled' ) {
+					$v = $this->is_enabled( $code );
+				} else if ( $name == 'is_active' ) {
+					$v = $this->is_active( $code );
+				} else {
+					$v = $feature['attributes'][ $name ] ?? null;
+				}
+
+				$add = ! is_null( $v ) && $v === $value;
+
+				if ( ! $add ) {
+					break;
+				}
+			}
+
+			if ( $add ) {
+				$list[ $code ] = $feature;
+			}
+		}
+
+		return $list;
 	}
 
 	public function attribute( string $attr, string $feature, $default = null ) {
@@ -193,6 +227,10 @@ abstract class Load {
 		return (bool) $this->attribute( 'is_early', $feature );
 	}
 
+	public function hidden_reason( string $feature ) : string {
+		return (string) $this->attribute( 'hidden_reason', $feature );
+	}
+
 	public function has_settings( string $feature ) : bool {
 		return (bool) $this->attribute( 'has_settings', $feature );
 	}
@@ -216,16 +254,18 @@ abstract class Load {
 	public function panels( array $panels ) : array {
 		foreach ( $this->_list as $feature => $obj ) {
 			$f = array(
-				'title'     => $obj['label'],
-				'icon'      => $obj['icon'],
-				'info'      => $obj['description'],
-				'scope'     => $this->get_scope( $feature ),
-				'settings'  => $this->has_settings( $feature ),
-				'panel'     => $this->has_menu( $feature ),
-				'beta'      => $this->is_beta( $feature ),
-				'hidden'    => $this->is_hidden( $feature ),
-				'active'    => $this->is_enabled( $feature ),
-				'always_on' => $this->is_always_on( $feature ),
+				'title'         => $obj['label'],
+				'icon'          => $obj['icon'],
+				'info'          => $obj['description'],
+				'kb'            => $obj['kb'] ?? array(),
+				'scope'         => $this->get_scope( $feature ),
+				'settings'      => $this->has_settings( $feature ),
+				'panel'         => $this->has_menu( $feature ),
+				'beta'          => $this->is_beta( $feature ),
+				'hidden'        => $this->is_hidden( $feature ),
+				'active'        => $this->is_enabled( $feature ),
+				'always_on'     => $this->is_always_on( $feature ),
+				'hidden_reason' => $this->hidden_reason( $feature ),
 			);
 
 			$include = true;

@@ -3,9 +3,9 @@
 namespace Dev4Press\Plugin\CoreActivity\Log;
 
 use Dev4Press\Plugin\CoreActivity\Basic\DB;
-use Dev4Press\v44\Core\DateTime;
-use Dev4Press\v44\Core\Quick\Str;
-use Dev4Press\v44\Core\Quick\WPR;
+use Dev4Press\v45\Core\DateTime;
+use Dev4Press\v45\Core\Quick\Str;
+use Dev4Press\v45\Core\Quick\WPR;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -49,6 +49,10 @@ class Notifications {
 	}
 
 	public function schedule_digests() {
+		if ( is_multisite() && ! is_main_site() ) {
+			return;
+		}
+
 		if ( $this->s( 'daily' ) ) {
 			if ( ! wp_next_scheduled( 'coreactivity_daily_digest' ) ) {
 				$cron_time = strtotime( 'tomorrow' ) + HOUR_IN_SECONDS * $this->s( 'daily_hour' );
