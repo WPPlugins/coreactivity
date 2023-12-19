@@ -1,9 +1,9 @@
 # Dev4Press Library
 ## About
 
-* Version: v4.5
-* Build:   4500
-* Release: 2023.12.12.
+* Version: v4.5.2
+* Build:   4520
+* Release: 2023.12.19.
 * Author:  Milan Petrovic
 * Email:   support@dev4press.com
 * Website: https://www.dev4press.com/

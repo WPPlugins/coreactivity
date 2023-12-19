@@ -1,6 +1,18 @@
 # Dev4Press Library
 ## Changelog
 
+### Version 4.5.2 - 2023.12.19
+
+* Edit: function `json_encode` replaced with `wp_json_encode`
+* Edit: improved `IP` class method for getting visitor IP
+* Edit: various validation changes and function use changes
+* Fix: potential vulnerability related to visitor IP method
+
+### Version 4.5.1 - 2023.12.18
+
+* Edit: few minor tweaks in the Customizer `Manager` class
+* Fix: few escaping issues with rendering some settings
+
 ### Version 4.5 - 2023.12.12
 
 * New: licensing support for settings and validation

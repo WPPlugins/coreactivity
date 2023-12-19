@@ -35,11 +35,11 @@ class Library {
 	/**
 	 * @var string
 	 */
-	private $_version = '4.5';
+	private $_version = '4.5.2';
 	/**
 	 * @var string
 	 */
-	private $_build = '4500';
+	private $_build = '4520';
 	/**
 	 * @var string
 	 */
