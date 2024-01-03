@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v45\Core\Quick\Display
- * Version: v4.5
+ * Name:    Dev4Press\v46\Core\Quick\Display
+ * Version: v4.6
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v45\Core\Quick;
+namespace Dev4Press\v46\Core\Quick;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -154,6 +154,9 @@ class KSES {
 					'type'  => true,
 					'class' => true,
 				),
+				'span' => array(
+					'class' => true,
+				),
 			)
 		);
 	}
@@ -188,17 +191,26 @@ class KSES {
 			$render,
 			array(
 				'input' => array(
-					'class'       => true,
-					'style'       => true,
-					'title'       => true,
-					'type'        => true,
-					'checked'     => true,
-					'readonly'    => true,
-					'id'          => true,
-					'name'        => true,
-					'placeholder' => true,
-					'value'       => true,
-					'data-*'      => true,
+					'class'        => true,
+					'style'        => true,
+					'title'        => true,
+					'type'         => true,
+					'checked'      => true,
+					'readonly'     => true,
+					'id'           => true,
+					'name'         => true,
+					'placeholder'  => true,
+					'value'        => true,
+					'min'          => true,
+					'max'          => true,
+					'step'         => true,
+					'size'         => true,
+					'maxlength'    => true,
+					'multiple'     => true,
+					'pattern'      => true,
+					'required'     => true,
+					'autocomplete' => true,
+					'data-*'       => true,
 				),
 			)
 		);

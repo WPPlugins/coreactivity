@@ -1,7 +1,7 @@
 <?php
 /**
  * Name:    Dev4Press Core Loader
- * Version: v4.5.2
+ * Version: v4.6
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,8 +25,8 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-use Dev4Press\v45\Library;
-use Dev4Press\v45\WordPress;
+use Dev4Press\v46\Library;
+use Dev4Press\v46\WordPress;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -38,12 +38,12 @@ if ( ! defined( 'DEV4PRESS_TAB' ) ) {
 	define( 'DEV4PRESS_TAB', "\t" );
 }
 
-if ( ! defined( 'DEV4PRESS_V45_PATH' ) ) {
-	define( 'DEV4PRESS_V45_PATH', $_library_path );
+if ( ! defined( 'DEV4PRESS_v46_PATH' ) ) {
+	define( 'DEV4PRESS_v46_PATH', $_library_path );
 }
 
-require DEV4PRESS_V45_PATH . 'autoload.php';
-require DEV4PRESS_V45_PATH . 'functions/Bridge.php';
+require DEV4PRESS_v46_PATH . 'autoload.php';
+require DEV4PRESS_v46_PATH . 'functions/Bridge.php';
 
 WordPress::instance();
 Library::instance();
