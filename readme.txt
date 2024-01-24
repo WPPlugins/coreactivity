@@ -2,7 +2,7 @@
 Contributors: GDragoN
 Donate link: https://buymeacoffee.com/millan
 Tags: dev4press, activity log, activity, events, audit log, event log
-Stable tag: 1.7
+Stable tag: 1.8.1
 Requires at least: 5.8
 Tested up to: 6.4
 Requires PHP: 7.4
@@ -15,7 +15,7 @@ Monitor and log all kinds of activity happening on the WordPress website, with f
 
 CoreActivity is a free plugin for monitoring and logging various activities of the WordPress powered website. The plugin is highly modular, with events registered and controlled by multiple Components.
 
-Currently, plugin has 26 components with a total of 127 events, with direct integration with 12 popular plugins.
+Currently, plugin has 27 components with a total of 140 events, with direct integration with 12 popular plugins.
 
 = WordPress Core Components =
 * Attachments (3 events)
@@ -25,10 +25,11 @@ Currently, plugin has 26 components with a total of 127 events, with direct inte
 * Options (7 events)
 * Plugins (5 events)
 * Posts (3 events)
+* Privacy (10 events) / v1.8
 * Terms (3 events)
 * Themes (2 events)
 * Users (18 events)
-* WordPress (5 events)
+* WordPress (8 events)
 
 = WordPress Network Only Components =
 * Multisite Network (15 events)
@@ -58,12 +59,14 @@ The plugin can locate where the IP making the request is coming from. There are 
 * IP2Location Local Database
 * MaxMind GeoLite2 Local Database
 
-To use IP2Location, you need to have account on IP2Location, to get the download token, and getting the Lite versions of the database is free. To use MaxMind GeoLite2, you need to have MaxMind account, and the license for downloading the files, it is free for the GeoLite2 database files. Plugin supports use of all Lite databases for both providers, and using the provided token it can keep the database updated on a weekly basis.
+To use IP2Location, you need to have an account on IP2Location, to get the download token, and getting the Lite versions of the database is free. To use MaxMind GeoLite2, you need to have MaxMind account, and the license for downloading the files, it is free for the GeoLite2 database files. Plugin supports use of all Lite databases for both providers, and using the provided token it can keep the database updated on a weekly basis.
 
 = More Features =
 * Instant Notifications
 * Daily Digest Notifications
 * Weekly Digest Notifications
+* IP WhoIs Information / v1.8
+* Request Device Detection / v1.6
 * Log Cleanup Tools
 * Auto Log Cleanup
 * Log Live Updates
@@ -113,6 +116,22 @@ Yes. But since cache plugins are bypassing WordPress to serve cached response, s
 If the database for GEO location is regularly updated, locating the IP to the country is most likely close to 100% precise. When it comes to more detailed location within the country, that is not always precise, and it depends on the country.
 
 == Changelog ==
+= 1.8.1 (2024.01.24) =
+* Edit: various small updated to some of the components
+* Fix: log dialog data not all properly escaped on display
+* Fix: potential unauthenticated stored XSS vulnerability
+
+= 1.8 (2024.01.11) =
+* New: component: `Privacy` with 10 events
+* New: component `WordPress` expanded with 3 new events
+* New: action for `Logs` to display WhoIs for IP
+* New: library `WhoIs` for getting IP WhoIs information
+* Edit: various improvements for the popup view data display
+* Edit: Device Detector Library 6.2.1
+* Fix: new events in the `Events` panel can trigger fatal error
+* Fix: errors with the display of some object information
+* Fix: few issues with displaying Bot detection information
+
 = 1.7 (2024.01.07) =
 * New:  show blog information in the `Logs` popup view
 * New:  show view for Blog in the `Logs` for multisite network mode
@@ -253,6 +272,9 @@ If the database for GEO location is regularly updated, locating the IP to the co
 * First official release
 
 == Upgrade Notice ==
+= 1.8 =
+New components and events. IP WhoIs. Few improvements and fixes.
+
 = 1.7 =
 Many improvements and fixes.
 
@@ -261,9 +283,6 @@ Library Updated. Device Detection support. Many improvements and fixes.
 
 = 1.5 =
 Library Updated. Minor updates and improvements.
-
-= 1.4 =
-New components. Many tweaks, improvements, and fixes.
 
 == Screenshots ==
 * Plugin Dashboard

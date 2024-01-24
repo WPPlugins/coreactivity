@@ -6,7 +6,7 @@
  * Author:            Milan Petrovic
  * Author URI:        https://www.dev4press.com/
  * Text Domain:       coreactivity
- * Version:           1.7
+ * Version:           1.8.1
  * Requires at least: 5.8
  * Tested up to:      6.4
  * Requires PHP:      7.4
@@ -35,7 +35,7 @@
 
 use Dev4Press\v46\WordPress;
 
-const COREACTIVITY_VERSION = '1.7';
+const COREACTIVITY_VERSION = '1.8.1';
 const COREACTIVITY_FILE    = __FILE__;
 
 $coreactivity_dirname_basic = dirname( COREACTIVITY_FILE ) . '/';
@@ -46,11 +46,11 @@ define( 'COREACTIVITY_URL', $coreactivity_urlname_basic );
 define( 'COREACTIVITY_D4PLIB_PATH', $coreactivity_dirname_basic . 'd4plib/' );
 define( 'COREACTIVITY_D4PLIB_URL', $coreactivity_urlname_basic . 'd4plib/' );
 
-require_once( COREACTIVITY_D4PLIB_PATH . 'core.php' );
+require_once COREACTIVITY_D4PLIB_PATH . 'core.php';
 
-require_once( COREACTIVITY_PATH . 'core/autoload.php' );
-require_once( COREACTIVITY_PATH . 'core/bridge.php' );
-require_once( COREACTIVITY_PATH . 'core/functions.php' );
+require_once COREACTIVITY_PATH . 'core/autoload.php';
+require_once COREACTIVITY_PATH . 'core/bridge.php';
+require_once COREACTIVITY_PATH . 'core/functions.php';
 
 coreactivity();
 coreactivity_settings();

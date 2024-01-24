@@ -197,8 +197,13 @@ class Display {
 				$render .= '<span>' . esc_html__( 'Theme', 'coreactivity' ) . ': <strong>' . $item->meta['theme_name'] . '</strong></span><br/>';
 			}
 			$render .= '<span>' . esc_html__( 'Directory', 'coreactivity' ) . ': <strong>' . $item->object_name . '</span>';
+
 			if ( isset( $item->meta['theme_version'] ) ) {
 				$render .= '<br/><span>' . esc_html__( 'Version', 'coreactivity' ) . ': <strong>' . $item->meta['theme_version'] . '</strong></span>';
+			}
+
+			if ( isset( $item->meta['new_version'] ) ) {
+				$render .= '<br/><span>' . esc_html__( 'New Version', 'coreactivity' ) . ': <strong>' . $item->meta['new_version'] . '</strong></span>';
 			}
 		}
 
@@ -214,8 +219,13 @@ class Display {
 			$plugin = $item->meta['plugin_title'] ?? '';
 			$render .= '<span>' . esc_html__( 'Plugin', 'coreactivity' ) . ': <strong>' . $plugin . '</strong></span>';
 			$render .= '<br/><span>' . esc_html__( 'File', 'coreactivity' ) . ': <strong>' . $item->object_name . '</strong></span>';
+
 			if ( isset( $item->meta['plugin_version'] ) ) {
 				$render .= '<br/><span>' . esc_html__( 'Version', 'coreactivity' ) . ': <strong>' . $item->meta['plugin_version'] . '</strong></span>';
+			}
+
+			if ( isset( $item->meta['new_version'] ) ) {
+				$render .= '<br/><span>' . esc_html__( 'New Version', 'coreactivity' ) . ': <strong>' . $item->meta['new_version'] . '</strong></span>';
 			}
 		}
 
@@ -275,7 +285,7 @@ class Display {
 	private function _display_post( stdClass $item ) : string {
 		$render = '';
 
-		switch_to_blog( $item->blog_id );
+		$this->switch_to_blog( $item->blog_id );
 
 		$post = get_post( $item->object_id );
 
@@ -286,7 +296,7 @@ class Display {
 			$render .= __( 'MISSING', 'coreactivity' ) . ': <strong>' . $item->object_id . '</strong>';
 		}
 
-		restore_current_blog();
+		$this->restore_current_blog();
 
 		return $render;
 	}
@@ -294,7 +304,7 @@ class Display {
 	private function _display_comment( stdClass $item ) : string {
 		$render = '';
 
-		switch_to_blog( $item->blog_id );
+		$this->switch_to_blog( $item->blog_id );
 
 		$comment = get_comment( $item->object_id );
 
@@ -312,7 +322,7 @@ class Display {
 			$render .= __( 'MISSING', 'coreactivity' ) . ': <strong>' . $item->object_id . '</strong>';
 		}
 
-		restore_current_blog();
+		$this->restore_current_blog();
 
 		return $render;
 	}
@@ -320,7 +330,7 @@ class Display {
 	private function _display_attachment( stdClass $item ) : string {
 		$render = '';
 
-		switch_to_blog( $item->blog_id );
+		$this->switch_to_blog( $item->blog_id );
 
 		$post = get_post( $item->object_id );
 
@@ -331,7 +341,7 @@ class Display {
 			$render .= __( 'MISSING', 'coreactivity' ) . ': <strong>' . $item->object_id . '</strong>';
 		}
 
-		restore_current_blog();
+		$this->restore_current_blog();
 
 		return $render;
 	}
@@ -383,7 +393,7 @@ class Display {
 				$form = GFAPI::get_form( $form_id );
 				$url  = get_admin_url( $item->blog_id, '/admin.php?page=gf_entries&view=entry&lid=' . $item->object_id . '&id=' . $form_id );
 
-				return __( 'ID', 'coreactivity' ) . ': <strong><a href="'.$url.'">' . $item->object_id . '</a></strong>';
+				return __( 'ID', 'coreactivity' ) . ': <strong><a href="' . $url . '">' . $item->object_id . '</a></strong>';
 			}
 		}
 
@@ -423,7 +433,7 @@ class Display {
 	private function _display_term( stdClass $item ) : string {
 		$render = '';
 
-		switch_to_blog( $item->blog_id );
+		$this->switch_to_blog( $item->blog_id );
 
 		$term = get_term( $item->object_id );
 
@@ -434,7 +444,7 @@ class Display {
 			$render .= __( 'MISSING', 'coreactivity' ) . ': <strong>' . $item->object_id . '</strong>';
 		}
 
-		restore_current_blog();
+		$this->restore_current_blog();
 
 		return $render;
 	}
@@ -500,7 +510,9 @@ class Display {
 	private function _brief_post( stdClass $item ) : string {
 		$render = '';
 
-		switch_to_blog( $item->blog_id );
+		if ( is_multisite() ) {
+			$this->switch_to_blog( $item->blog_id );
+		}
 
 		$post = get_post( $item->object_id );
 
@@ -511,7 +523,7 @@ class Display {
 			$render .= __( 'MISSING', 'coreactivity' ) . ': ' . $item->object_id;
 		}
 
-		restore_current_blog();
+		$this->restore_current_blog();
 
 		return $render;
 	}
@@ -519,7 +531,7 @@ class Display {
 	private function _brief_comment( stdClass $item ) : string {
 		$render = '';
 
-		switch_to_blog( $item->blog_id );
+		$this->switch_to_blog( $item->blog_id );
 
 		$comment = get_comment( $item->object_id );
 
@@ -537,7 +549,7 @@ class Display {
 			$render .= __( 'MISSING', 'coreactivity' ) . ': ' . $item->object_id;
 		}
 
-		restore_current_blog();
+		$this->restore_current_blog();
 
 		return $render;
 	}
@@ -545,7 +557,7 @@ class Display {
 	private function _brief_attachment( stdClass $item ) : string {
 		$render = '';
 
-		switch_to_blog( $item->blog_id );
+		$this->switch_to_blog( $item->blog_id );
 
 		$post = get_post( $item->object_id );
 
@@ -556,7 +568,7 @@ class Display {
 			$render .= __( 'MISSING', 'coreactivity' ) . ': ' . $item->object_id;
 		}
 
-		restore_current_blog();
+		$this->restore_current_blog();
 
 		return $render;
 	}
@@ -636,7 +648,7 @@ class Display {
 	private function _brief_term( stdClass $item ) : string {
 		$render = '';
 
-		switch_to_blog( $item->blog_id );
+		$this->switch_to_blog( $item->blog_id );
 
 		$term = get_term( $item->object_id );
 
@@ -647,8 +659,20 @@ class Display {
 			$render .= __( 'MISSING', 'coreactivity' ) . ': ' . $item->object_id;
 		}
 
-		restore_current_blog();
+		$this->restore_current_blog();
 
 		return $render;
+	}
+
+	private function switch_to_blog( $blog_id ) {
+		if ( is_multisite() ) {
+			switch_to_blog( $blog_id );
+		}
+	}
+
+	private function restore_current_blog() {
+		if ( is_multisite() ) {
+			restore_current_blog();
+		}
 	}
 }
