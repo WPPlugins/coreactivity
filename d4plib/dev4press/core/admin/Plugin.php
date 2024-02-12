@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v46\Core\Admin\Plugin
- * Version: v4.6
+ * Name:    Dev4Press\v47\Core\Admin\Plugin
+ * Version: v4.7
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,11 +25,11 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v46\Core\Admin;
+namespace Dev4Press\v47\Core\Admin;
 
-use Dev4Press\v46\Core\Quick\Sanitize;
-use Dev4Press\v46\Core\UI\Enqueue;
-use Dev4Press\v46\WordPress;
+use Dev4Press\v47\Core\Quick\Sanitize;
+use Dev4Press\v47\Core\UI\Enqueue;
+use Dev4Press\v47\WordPress;
 use WP_Screen;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -68,10 +68,10 @@ abstract class Plugin {
 	public $screen_id = '';
 	public $per_page_options = array();
 
-	/** @var \Dev4Press\v46\Core\UI\Admin\Panel */
+	/** @var \Dev4Press\v47\Core\UI\Admin\Panel */
 	public $object = null;
 
-	/** @var \Dev4Press\v46\Core\UI\Enqueue */
+	/** @var \Dev4Press\v47\Core\UI\Enqueue */
 	public $enqueue = null;
 
 	public $enqueue_packed = true;
@@ -420,6 +420,24 @@ abstract class Plugin {
 		return $this->setup_items + $this->menu_items;
 	}
 
+	public function action_url( $action, $nonce, $args = '', $panel = '', $subpanel = '', $network = null ) : string {
+		$base = empty( $panel ) ? $this->current_url() : $this->panel_url( $panel, $subpanel, '', $network );
+		$base = add_query_arg(
+			array(
+				$this->v()      => 'getback',
+				'single-action' => $action,
+				'_wpnonce'      => wp_create_nonce( $nonce ),
+			),
+			$base
+		);
+
+		if ( ! empty( $args ) ) {
+			$base .= '&' . trim( $args, '&' );
+		}
+
+		return $base;
+	}
+
 	public function message_process( $code, $msg ) {
 		return $msg;
 	}
@@ -476,6 +494,44 @@ abstract class Plugin {
 		return true;
 	}
 
+	public function features_definitions( $feature ) {
+
+	}
+
+	public function screen_options_save( $status, $option, $value ) {
+		if ( in_array( $option, $this->per_page_options ) ) {
+			return absint( $value );
+		}
+
+		return $status;
+	}
+
+	public function is_save_destination_primary() : bool {
+		if ( $this->plugin_network && $this->is_multisite ) {
+			return is_network_admin();
+		}
+
+		return true;
+	}
+
+	public function get_menu_item_network_url_flag( $name ) : ?bool {
+		if ( ! $this->is_multisite ) {
+			return null;
+		}
+
+		$scope = $this->menu_items[ $name ]['scope'] ?? array();
+
+		if ( empty( $scope ) ) {
+			return null;
+		}
+
+		if ( in_array( 'network', $scope ) && ! in_array( 'blog', $scope ) ) {
+			return true;
+		}
+
+		return null;
+	}
+
 	protected function screen_setup() {
 		$this->install_or_update();
 		$this->load_post_get_back();
@@ -523,24 +579,6 @@ abstract class Plugin {
 	protected function extra_enqueue_scripts_final( $hook ) {
 	}
 
-	public function action_url( $action, $nonce, $args = '', $panel = '', $subpanel = '', $network = null ) : string {
-		$base = empty( $panel ) ? $this->current_url() : $this->panel_url( $panel, $subpanel, $network );
-		$base = add_query_arg(
-			array(
-				$this->v()      => 'getback',
-				'single-action' => $action,
-				'_wpnonce'      => wp_create_nonce( $nonce ),
-			),
-			$base
-		);
-
-		if ( ! empty( $args ) ) {
-			$base .= '&' . trim( $args, '&' );
-		}
-
-		return $base;
-	}
-
 	abstract public function main_url() : string;
 
 	abstract public function current_url( $with_subpanel = true ) : string;
@@ -559,56 +597,18 @@ abstract class Plugin {
 
 	abstract public function run_postback();
 
-	/** @return \Dev4Press\v46\Core\Plugins\Wizard */
+	/** @return \Dev4Press\v47\Core\Plugins\Wizard */
 	abstract public function wizard();
 
-	/** @return \Dev4Press\v46\Core\Plugins\Core */
+	/** @return \Dev4Press\v47\Core\Plugins\Core */
 	abstract public function plugin();
 
-	/** @return \Dev4Press\v46\Core\Plugins\Settings */
+	/** @return \Dev4Press\v47\Core\Plugins\Settings */
 	abstract public function settings();
 
-	/** @return \Dev4Press\v46\Core\Options\Settings */
+	/** @return \Dev4Press\v47\Core\Options\Settings */
 	abstract public function settings_definitions();
 
-	/** @return \Dev4Press\v46\Core\Plugins\Settings */
+	/** @return \Dev4Press\v47\Core\Plugins\Settings */
 	abstract public function settings_blog();
-
-	public function features_definitions( $feature ) {
-
-	}
-
-	public function screen_options_save( $status, $option, $value ) {
-		if ( in_array( $option, $this->per_page_options ) ) {
-			return absint( $value );
-		}
-
-		return $status;
-	}
-
-	public function is_save_destination_primary() : bool {
-		if ( $this->plugin_network && $this->is_multisite ) {
-			return is_network_admin();
-		}
-
-		return true;
-	}
-
-	public function get_menu_item_network_url_flag( $name ) : ?bool {
-		if ( ! $this->is_multisite ) {
-			return null;
-		}
-
-		$scope = $this->menu_items[ $name ]['scope'] ?? array();
-
-		if ( empty( $scope ) ) {
-			return null;
-		}
-
-		if ( in_array( 'network', $scope ) && ! in_array( 'blog', $scope ) ) {
-			return true;
-		}
-
-		return null;
-	}
 }

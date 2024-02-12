@@ -3,8 +3,8 @@
 namespace Dev4Press\Plugin\CoreActivity\Components;
 
 use Dev4Press\Plugin\CoreActivity\Base\Component;
-use Dev4Press\v46\Core\Helpers\Source;
-use Dev4Press\v46\WordPress as LibWordPress;
+use Dev4Press\v47\Core\Helpers\Source;
+use Dev4Press\v47\WordPress as LibWordPress;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -72,19 +72,25 @@ class WordPress extends Component {
 				'scope' => 'network',
 			),
 			'available-update-core'   => array(
-				'label' => __( 'Available WordPress Update', 'coreactivity' ),
-				'scope' => 'network',
-				'version' => '1.8',
+				'label'                   => __( 'Available WordPress Update', 'coreactivity' ),
+				'scope'                   => 'network',
+				'skip_duplicates'         => true,
+				'skip_duplicates_request' => true,
+				'version'                 => '1.8',
 			),
 			'available-update-plugin' => array(
-				'label' => __( 'Available Plugin Updates', 'coreactivity' ),
-				'scope' => 'network',
-				'version' => '1.8',
+				'label'                   => __( 'Available Plugin Updates', 'coreactivity' ),
+				'scope'                   => 'network',
+				'skip_duplicates'         => true,
+				'skip_duplicates_request' => true,
+				'version'                 => '1.8',
 			),
 			'available-update-theme'  => array(
-				'label' => __( 'Available Theme Updates', 'coreactivity' ),
-				'scope' => 'network',
-				'version' => '1.8',
+				'label'                   => __( 'Available Theme Updates', 'coreactivity' ),
+				'scope'                   => 'network',
+				'skip_duplicates'         => true,
+				'skip_duplicates_request' => true,
+				'version'                 => '1.8',
 			),
 			'cron-schedule'           => array(
 				'label' => __( 'CRON Event Scheduled', 'coreactivity' ),

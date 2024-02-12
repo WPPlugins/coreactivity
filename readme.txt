@@ -2,7 +2,7 @@
 Contributors: GDragoN
 Donate link: https://buymeacoffee.com/millan
 Tags: dev4press, activity log, activity, events, audit log, event log
-Stable tag: 1.8.2
+Stable tag: 2.0
 Requires at least: 5.8
 Tested up to: 6.4
 Requires PHP: 7.4
@@ -15,20 +15,20 @@ Monitor and log all kinds of activity happening on the WordPress website, with f
 
 CoreActivity is a free plugin for monitoring and logging various activities of the WordPress powered website. The plugin is highly modular, with events registered and controlled by multiple Components.
 
-Currently, plugin has 27 components with a total of 140 events, with direct integration with 12 popular plugins.
+Currently, plugin has 27 components with a total of 166 events, with direct integration with 12 popular plugins.
 
 = WordPress Core Components =
 * Attachments (3 events)
-* Comments (2 events)
+* Comments (5 events)
 * Errors (6 events)
 * Notifications (4 events)
 * Options (7 events)
-* Plugins (5 events)
-* Posts (3 events)
-* Privacy (10 events) / v1.8
-* Terms (3 events)
-* Themes (2 events)
-* Users (18 events)
+* Plugins (9 events)
+* Posts (6 events)
+* Privacy (10 events)
+* Terms (6 events)
+* Themes (6 events)
+* Users (21 events)
 * WordPress (8 events)
 
 = WordPress Network Only Components =
@@ -39,18 +39,18 @@ Currently, plugin has 27 components with a total of 140 events, with direct inte
 * Internal (4 events)
 
 = Third-party Plugins Components =
-* bbPress (3 events)
+* bbPress (6 events)
 * BuddyPress (4 events)
 * Contact Form 7 (3 events)
 * DebugPress (9 event)
 * Duplicate Post (1 event)
-* Forminator (1 event) / v1.4
-* GD Forum Manager (4 event) / v1.4
+* Forminator (1 event)
+* GD Forum Manager (4 event)
 * Gravity Forms (6 events)
 * Jetpack (2 events)
 * SweepPress (3 event)
 * User Switching (4 events)
-* WooCommerce (3 events) / v1.1
+* WooCommerce (6 events)
 
 = Geo Location of IPs =
 The plugin can locate where the IP making the request is coming from. There are currently three methods available, with more coming in the future:
@@ -67,13 +67,15 @@ To use IP2Location, you need to have an account on IP2Location, to get the downl
 * Weekly Digest Notifications
 * IP WhoIs Information / v1.8
 * Request Device Detection / v1.6
+* Users login, logout, online tracking / v2.0
 * Log Cleanup Tools
 * Auto Log Cleanup
 * Log Live Updates
 * Define Exceptions
 
-= Home and GitHub =
+= Home, Documentation and GitHub =
 * Learn more about the plugin: [CoreActivity Website](https://plugins.dev4press.com/coreactivity/)
+* Plugin Knowledge Base: [CoreActivity Support](https://support.dev4press.com/kb/coreactivity/)
 * Contribute to plugin development: [CoreActivity on GitHub](https://github.com/dev4press/coreactivity)
 
 == Installation ==
@@ -116,6 +118,33 @@ Yes. But since cache plugins are bypassing WordPress to serve cached response, s
 If the database for GEO location is regularly updated, locating the IP to the country is most likely close to 100% precise. When it comes to more detailed location within the country, that is not always precise, and it depends on the country.
 
 == Changelog ==
+= 2.0 (2024.02.12) =
+* New: dedicated `Users` login, logout and online tracking
+* New: metadata events: for posts, woocommerce and bbpress
+* New: metadata events: for terms, comments and users
+* New: plugins component: installed and updated events
+* New: plugins component: error install and update events
+* New: themes component: installed and updated events
+* New: themes component: error install and update events
+* New: expand Users panels with status and activity columns
+* New: expand Users panels with a link to activity logs for each user
+* New: option to allow for skipping duplicated event entries
+* New: some components and events have the `skip_duplicates` flag
+* New: logs panel shows the live updates countdown to new update
+* New: option to control the visibility of the IPv4 address in the log
+* New: settings for metadata exceptions with some default values
+* New: show number of new logged entries in the admin bar menu 
+* Edit: logs live updates time is now set to 10 seconds
+* Edit: blog dashboard in multisite network updated and improved
+* Edit: various updates and improvements to the logs and live updates
+* Edit: improvements to the page header current IPs integration
+* Edit: improvements to the admin bar menu display
+* Edit: reorganized scheduled jobs code into own class `Jobs`
+* Edit: Dev4Press Library 4.7
+* Fix: logs panel bulk removal of selected entries not working
+* Fix: issue with the wrong URLs for actions in the live log items
+* Fix: few issues related to the PHP 8.3
+
 = 1.8.2 (2024.01.26) =
 * Edit: updated process for getting visitor IP
 * Edit: Dev4Press Library 4.6.1
@@ -276,17 +305,14 @@ If the database for GEO location is regularly updated, locating the IP to the co
 * First official release
 
 == Upgrade Notice ==
+= 2.0 =
+New events and features. Library Updated. Many improvements and fixes.
+
 = 1.8 =
 New components and events. IP WhoIs. Few improvements and fixes.
 
 = 1.7 =
 Many improvements and fixes.
-
-= 1.6 =
-Library Updated. Device Detection support. Many improvements and fixes.
-
-= 1.5 =
-Library Updated. Minor updates and improvements.
 
 == Screenshots ==
 * Plugin Dashboard

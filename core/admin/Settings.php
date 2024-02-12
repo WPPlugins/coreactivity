@@ -3,8 +3,8 @@
 namespace Dev4Press\Plugin\CoreActivity\Admin;
 
 use Dev4Press\Plugin\CoreActivity\Log\Activity;
-use Dev4Press\v46\Core\Options\Settings as BaseSettings;
-use Dev4Press\v46\Core\Options\Type;
+use Dev4Press\v47\Core\Options\Settings as BaseSettings;
+use Dev4Press\v47\Core\Options\Type;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -135,6 +135,22 @@ class Settings extends BaseSettings {
 				),
 			),
 			'exceptions'    => array(
+				'exceptions-metadata'     => array(
+					'name'     => __( 'Meta Data', 'coreactivity' ),
+					'sections' => array(
+						array(
+							'label'    => '',
+							'name'     => '',
+							'class'    => '',
+							'settings' => array(
+								$this->i( 'settings', 'exceptions_post-meta_list', __( 'Post Meta', 'coreactivity' ), __( 'Add one or more options (exact meta key name) to skip from logging.', 'coreactivity' ), Type::EXPANDABLE_TEXT ),
+								$this->i( 'settings', 'exceptions_user-meta_list', __( 'User Meta', 'coreactivity' ), __( 'Add one or more options (exact meta key name) to skip from logging.', 'coreactivity' ), Type::EXPANDABLE_TEXT ),
+								$this->i( 'settings', 'exceptions_term-meta_list', __( 'Term Meta', 'coreactivity' ), __( 'Add one or more options (exact meta key name) to skip from logging.', 'coreactivity' ), Type::EXPANDABLE_TEXT ),
+								$this->i( 'settings', 'exceptions_comment-meta_list', __( 'Comment Meta', 'coreactivity' ), __( 'Add one or more options (exact meta key name) to skip from logging.', 'coreactivity' ), Type::EXPANDABLE_TEXT ),
+							),
+						),
+					),
+				),
 				'exceptions-option'       => array(
 					'name'     => __( 'Component: Options', 'coreactivity' ),
 					'sections' => array(
@@ -334,16 +350,41 @@ class Settings extends BaseSettings {
 				),
 			),
 			'logs'          => array(
-				'logs-content' => array(
-					'name'     => __( 'Content Display', 'coreactivity' ),
+				'logs-logging' => array(
+					'name'     => __( 'Logging Process', 'coreactivity' ),
 					'sections' => array(
 						array(
 							'label'    => '',
 							'name'     => '',
 							'class'    => '',
 							'settings' => array(
-								$this->i( 'settings', 'display_columns_simplified', __( 'Simplified values', 'coreactivity' ), __( 'Values for columns Component and Event will be displayed using labels.', 'coreactivity' ), Type::BOOLEAN ),
+								$this->i( 'settings', 'skip_duplicated', __( 'Skip Duplicates', 'coreactivity' ), __( 'Plugin can hold of logging duplicated events for a period of 24 hours by detecting duplicated events.', 'coreactivity' ), Type::BOOLEAN )->more( array(
+									__( 'Duplication skipping affects only some components and events that can produce exactly the same event entry over and over again.', 'coreactivity' ),
+									__( 'Duplication is tracked over the period of 24 hours, allowing for repeated duplicated events to be logged only once a day.', 'coreactivity' ),
+									__( 'IP, user ID, logged date and time, and user agent are not taken into account when determining if the event is duplicate.', 'coreactivity' ),
+								) ),
+							),
+						),
+					),
+				),
+				'logs-content' => array(
+					'name'     => __( 'Content Display', 'coreactivity' ),
+					'sections' => array(
+						array(
+							'label'    => __('IP'),
+							'name'     => '',
+							'class'    => '',
+							'settings' => array(
 								$this->i( 'settings', 'display_ip_country_flag', __( 'IP GEO location flag', 'coreactivity' ), __( 'Show country for the logged IP.', 'coreactivity' ), Type::BOOLEAN ),
+								$this->i( 'settings', 'log_ipv4_display', __( 'IPv4 Display', 'coreactivity' ), __( 'You can hide parts of the IP address when displayed. This will work for IPv4 address only, and it doesn\'t affect use of IP in URLs for filtering.', 'coreactivity' ), Type::SELECT )->data('array', Data::get_ip_display_method()),
+							),
+						),
+						array(
+							'label'    => __('Other Information'),
+							'name'     => '',
+							'class'    => '',
+							'settings' => array(
+								$this->i( 'settings', 'display_columns_simplified', __( 'Simplified values', 'coreactivity' ), __( 'Values for columns Component and Event will be displayed using labels.', 'coreactivity' ), Type::BOOLEAN ),
 								$this->i( 'settings', 'display_user_avatar', __( 'User avatar', 'coreactivity' ), __( 'Show user avatar for logs that are related to the user.', 'coreactivity' ), Type::BOOLEAN ),
 								$this->i( 'settings', 'display_blog_column_linked', __( 'Linked Blog ID', 'coreactivity' ), __( 'In the multisite network mode, link the Blog ID to the Blog URL', 'coreactivity' ), Type::BOOLEAN ),
 							),
@@ -382,7 +423,29 @@ class Settings extends BaseSettings {
 							'name'     => '',
 							'class'    => '',
 							'settings' => array(
-								$this->i( 'settings', 'logs_live_updates', __( 'Live Updates', 'coreactivity' ), __( 'Live AJAX requests every 15 seconds to get the latest logged events. The live functionality with take into account the Log panel current filters and view settings.', 'coreactivity' ), Type::BOOLEAN ),
+								$this->i( 'settings', 'logs_live_updates', __( 'Live Updates', 'coreactivity' ), __( 'Live AJAX requests every 10 seconds to get the latest logged events. The live functionality with take into account the Log panel current filters and view settings.', 'coreactivity' ), Type::BOOLEAN ),
+							),
+						),
+					),
+				),
+			),
+			'tracking'      => array(
+				'tracking-users' => array(
+					'name'     => __( 'Users Online Status', 'coreactivity' ),
+					'sections' => array(
+						array(
+							'label'    => '',
+							'name'     => '',
+							'class'    => '',
+							'settings' => array(
+								$this->i( 'settings', 'users_online_window', __( 'Online Window', 'coreactivity' ), __( 'Knowing if the user is online or not is not easy to achieve without session tracking, which is not advisable in WordPress powered websites. The closest online status is the last activity with some added time for approximation.', 'coreactivity' ), Type::ABSINT )->more( array(
+									__( 'Do not set this value too high, 5 to 10 minutes (in seconds) is more than enough.', 'coreactivity' ),
+								) )->args( array(
+									'label_unit' => __( 'seconds', 'coreactivity' ),
+									'min'        => 30,
+									'step'       => 1,
+									'max'        => 3600,
+								) ),
 							),
 						),
 					),
@@ -537,6 +600,7 @@ class Settings extends BaseSettings {
 							'class'    => '',
 							'settings' => array(
 								$this->i( 'settings', 'admin_bar_integration', __( 'Add Menu', 'coreactivity' ), __( 'Simple menu will be added to the WordPress admin bar, on both admin side and front end, only available to website administrators with quick links to the plugin panels.', 'coreactivity' ), Type::BOOLEAN ),
+								$this->i( 'settings', 'admin_bar_indicator', __( 'New log entries counter', 'coreactivity' ), __( 'Show number with the new logged entries since the last time you visited the Logs panel.', 'coreactivity' ), Type::BOOLEAN ),
 							),
 						),
 					),

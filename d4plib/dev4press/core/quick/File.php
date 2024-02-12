@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v46\Core\Quick\File
- * Version: v4.6
+ * Name:    Dev4Press\v47\Core\Quick\File
+ * Version: v4.7
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v46\Core\Quick;
+namespace Dev4Press\v47\Core\Quick;
 
 use PharData;
 use WP_Error;
@@ -67,12 +67,24 @@ class File {
 		global $wp_filesystem;
 
 		if ( empty( $wp_filesystem ) ) {
-			require_once( ABSPATH . '/wp-admin/includes/file.php' );
+			require_once ABSPATH . '/wp-admin/includes/file.php';
 
 			WP_Filesystem();
 		}
 
 		return $wp_filesystem->get_contents( $path );
+	}
+
+	public static function put_contents( $path, $content ) {
+		global $wp_filesystem;
+
+		if ( empty( $wp_filesystem ) ) {
+			require_once ABSPATH . '/wp-admin/includes/file.php';
+
+			WP_Filesystem();
+		}
+
+		return $wp_filesystem->put_contents( $path, $content );
 	}
 
 	public static function gzip_uncompressed_size( $file_path ) {

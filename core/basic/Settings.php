@@ -2,7 +2,7 @@
 
 namespace Dev4Press\Plugin\CoreActivity\Basic;
 
-use Dev4Press\v46\Core\Plugins\Settings as BaseSettings;
+use Dev4Press\v47\Core\Plugins\Settings as BaseSettings;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -30,14 +30,19 @@ class Settings extends BaseSettings {
 			'geoip2_error'          => '',
 		),
 		'storage'       => array(
+			'users_logged_in'   => array(),
 			'statistics'        => '',
 			'statistics_latest' => '',
 		),
 		'settings'      => array(
 			'show_setup_wizard'                       => true,
+			'skip_duplicated'                         => true,
+			'users_online_window'                     => 300,
 			'admin_bar_integration'                   => true,
+			'admin_bar_indicator'                     => true,
 			'main_events_log_switch'                  => true,
 			'notice_if_logging_is_disabled'           => false,
+			'log_ipv4_display'                        => 'full',
 			'log_transient_value'                     => false,
 			'log_if_available_user_agent'             => true,
 			'log_device_detection_data'               => false,
@@ -69,6 +74,17 @@ class Settings extends BaseSettings {
 			'exceptions_cron_list'                    => array(),
 			'exceptions_notification_list'            => array(),
 			'exceptions_option_list'                  => array(),
+			'exceptions_post-meta_list'               => array(
+				'_edit_lock',
+			),
+			'exceptions_user-meta_list'               => array(
+				'coreactivity_last_activity',
+				'coreactivity_last_login',
+				'coreactivity_last_log_visit',
+				'coreactivity_last_logout',
+			),
+			'exceptions_term-meta_list'               => array(),
+			'exceptions_comment-meta_list'            => array(),
 			'exceptions_sitemeta_list'                => array(),
 			'exceptions_error_file_regex_list'        => array(
 				'js\.map$',

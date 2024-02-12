@@ -3,16 +3,18 @@
 namespace Dev4Press\Plugin\CoreActivity\Table;
 
 use Dev4Press\Plugin\CoreActivity\Basic\DB;
+use Dev4Press\Plugin\CoreActivity\Basic\Render;
 use Dev4Press\Plugin\CoreActivity\Log\Core;
 use Dev4Press\Plugin\CoreActivity\Log\Device;
 use Dev4Press\Plugin\CoreActivity\Log\Display;
 use Dev4Press\Plugin\CoreActivity\Log\Activity;
 use Dev4Press\Plugin\CoreActivity\Log\GEO;
-use Dev4Press\v46\Core\Helpers\IP;
-use Dev4Press\v46\Core\Plugins\DBLite;
-use Dev4Press\v46\Core\Quick\Sanitize;
-use Dev4Press\v46\Core\UI\Elements;
-use Dev4Press\v46\WordPress\Admin\Table;
+use Dev4Press\Plugin\CoreActivity\Log\Users;
+use Dev4Press\v47\Core\Helpers\IP;
+use Dev4Press\v47\Core\Plugins\DBLite;
+use Dev4Press\v47\Core\Quick\Sanitize;
+use Dev4Press\v47\Core\UI\Elements;
+use Dev4Press\v47\WordPress\Admin\Table;
 use WP_Site;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -31,6 +33,7 @@ class Logs extends Table {
 	public $_current_ip = '';
 	public $_server_ip = '';
 
+	protected $_is_live_instance = false;
 	protected $_display_blog_column_linked;
 	protected $_display_columns_simplified;
 	protected $_display_ip_country_flag;
@@ -42,6 +45,7 @@ class Logs extends Table {
 	protected $_display_meta_column = null;
 	protected $_filter_key = 'coreactivity';
 	protected $_logs_instance = 'coreactivity';
+	protected $_url_page_name = '';
 	protected $_limit_lock = array();
 	protected $_filter_lock = array();
 	protected $_filter_remove = array();
@@ -128,6 +132,12 @@ class Logs extends Table {
 	}
 
 	public function prepare_items() {
+		if ( $this->_logs_instance == 'coreactivity' ) {
+			Users::instance()->update_last_user_log_visit();
+		}
+
+		do_action( $this->_filter_key . '_prepare_items_start', $this );
+
 		$this->prepare_column_headers();
 
 		$sql = $this->prepare_query_arguments();
@@ -162,6 +172,8 @@ class Logs extends Table {
 		if ( ! empty( $this->_items_ips ) ) {
 			GEO::instance()->bulk( $this->_items_ips );
 		}
+
+		do_action( $this->_filter_key . '_prepare_items_finish', $this );
 	}
 
 	public function get_columns() : array {
@@ -215,16 +227,6 @@ class Logs extends Table {
 			unset( $columns['component'] );
 		}
 
-		if ( $this->_current_view == 'event_id' ) {
-			if ( ! Activity::instance()->is_event_object_linked( $this->_filter_lock['event_id'] ) ) {
-				unset( $columns['object_name'] );
-
-				if ( isset( $columns['object_type'] ) ) {
-					unset( $columns['object_type'] );
-				}
-			}
-		}
-
 		return apply_filters( $this->_filter_key . '_logs_columns', $columns, $this );
 	}
 
@@ -247,6 +249,7 @@ class Logs extends Table {
 			'settings' => array(),
 			'id'       => DB::instance()->get_last_log_id(),
 			'nonce'    => wp_create_nonce( 'coreactivity-live-update' ),
+			'page'     => isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '',
 		);
 
 		foreach ( $this->_allowed_override_settings as $key ) {
@@ -455,6 +458,14 @@ class Logs extends Table {
 		$events = $this->i()->get_select_events( $this->_display_columns_simplified, empty( $component ) ? array() : (array) $component );
 
 		return apply_filters( $this->_filter_key . '_select_events', $events, $this );
+	}
+
+	protected function _url() : string {
+		if ( ! empty( $this->_url_page_name ) ) {
+			return admin_url( 'admin.php?page=' . $this->_url_page_name );
+		}
+
+		return parent::_url();
 	}
 
 	protected function _view( string $view, string $args ) : string {
@@ -729,7 +740,7 @@ class Logs extends Table {
 					$current_view = '<span class="coreactivity-view-button"><i class="d4p-icon d4p-ui-cloud d4p-icon-fw"></i> <span>' . esc_html__( 'IP', 'coreactivity' ) . '</span>';
 
 					if ( $this->_display_ip_country_flag ) {
-						$current_view .= '<span>' . esc_html( $this->_filter_lock['ip'] ) . '</span> ' . GEO::instance()->flag( $this->_filter_lock['ip'] );
+						$current_view .= '<span class="coreactivity-ip">' . esc_html( Render::ip_masked( $this->_filter_lock['ip'] ) ) . '</span> ' . GEO::instance()->flag( $this->_filter_lock['ip'] );
 					} else {
 						$current_view .= $this->_filter_lock['ip'];
 					}
@@ -760,6 +771,10 @@ class Logs extends Table {
 			}
 
 			$views[ $current_key ] = $current_view;
+		}
+
+		if ( coreactivity_settings()->get( 'logs_live_updates' ) ) {
+			$views['view live-loader'] = '<span class="coreactivity-live-button"><i class="d4p-icon d4p-ui-radar d4p-icon-fw"></i> <span>' . esc_html__( 'Live Refresh', 'coreactivity' ) . ': </span><strong>10</strong></span>';
 		}
 
 		return $views;
@@ -857,6 +872,10 @@ class Logs extends Table {
 	protected function column_log_id( $item ) : string {
 		$render = $item->log_id;
 
+		if ( $this->_is_live_instance ) {
+			return $render;
+		}
+
 		$actions = array(
 			'popup' => '<a href="#" class="coreactivity-show-view-popup" data-log="' . $item->log_id . '">' . __( 'View', 'coreactivity' ) . '</a>',
 		);
@@ -902,7 +921,7 @@ class Logs extends Table {
 	}
 
 	protected function column_ip( $item ) : string {
-		$render  = '<span>' . $item->ip . '</span>';
+		$render  = '<span class="coreactivity-ip">' . Render::ip_masked( $item->ip ) . '</span>';
 		$actions = array(
 			'view' => '<a href="' . $this->_view( 'ip', 'filter-ip=' . $item->ip ) . '">' . __( 'IP Logs', 'coreactivity' ) . '</a>',
 		);
@@ -921,6 +940,10 @@ class Logs extends Table {
 			} else {
 				$render = GEO::instance()->flag( $item->ip ) . ' ' . $render;
 			}
+		}
+
+		if ( isset( $item->device['bot'] ) ) {
+			$render .= '<i class="d4p-icon d4p-ui-robot" title="' . esc_attr__( 'Bot', 'coreactivity' ) . '"></i>';
 		}
 
 		if ( $item->ip == $this->_server_ip ) {
@@ -1029,7 +1052,7 @@ class Logs extends Table {
 			$actions['view'] = '<a href="' . $this->_view( 'object', $_args ) . '">' . __( 'Object Logs', 'coreactivity' ) . '</a>';
 		}
 
-		if ( in_array( $item->object_type, array( 'plugin', 'theme', 'option', 'cron', 'sitemeta', 'notification' ) ) ) {
+		if ( in_array( $item->object_type, array( 'plugin', 'theme', 'option', 'cron', 'sitemeta', 'notification', 'post-meta', 'user-meta', 'term-meta', 'comment-meta' ) ) ) {
 			if ( ! coreactivity_settings()->is_in_exception_list( $item->object_type, $item->object_name ) ) {
 				$actions['exclude'] = '<a href="' . $this->_self( 'single-action=do-not-log&object-type=' . urlencode( $item->object_type ) . '&object-name=' . urlencode( $item->object_name ), true, wp_create_nonce( 'coreactivity-do-not-log-' . $item->object_name ) ) . '">' . __( 'Do Not Log', 'coreactivity' ) . '</a>';
 			} else {
@@ -1121,7 +1144,7 @@ class Logs extends Table {
 			$items[] = trim( ( $item->device['client']['name'] ?? '' ) . ' ' . ( $item->device['client']['version'] ?? '' ) );
 
 			if ( ! empty( $item->device['brand'] ) ) {
-				$items[] = trim( $item->device['brand'] . ' ' . $item->device['model'] );
+				$items[] = trim( $item->device['brand'] . ' ' . ( $item->device['model'] ?? '' ) );
 			}
 		}
 

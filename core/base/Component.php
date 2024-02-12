@@ -4,7 +4,7 @@ namespace Dev4Press\Plugin\CoreActivity\Base;
 
 use Dev4Press\Plugin\CoreActivity\Log\Core;
 use Dev4Press\Plugin\CoreActivity\Log\Activity;
-use Dev4Press\v46\Core\Quick\WPR;
+use Dev4Press\v47\Core\Quick\WPR;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -44,6 +44,8 @@ abstract class Component {
 	protected $registered = array();
 	protected $is_security = false;
 	protected $is_malicious = false;
+	protected $skip_duplicates = false;
+	protected $skip_duplicates_request = false;
 	protected $plugin_file = '';
 
 	public function __construct() {
@@ -87,14 +89,16 @@ abstract class Component {
 		foreach ( $this->events() as $event => $data ) {
 			$event  = strtolower( $event );
 			$status = $init->register_event( $this->code(), $event, array(
-				'label'        => $data['label'],
-				'status'       => $data['status'] ?? 'active',
-				'scope'        => $data['scope'] ?? $this->scope,
-				'object_type'  => $data['object_type'] ?? $this->object_type,
-				'is_security'  => $data['is_security'] ?? $this->is_security,
-				'is_malicious' => $data['is_malicious'] ?? $this->is_malicious,
-				'version'      => $data['version'] ?? $this->version,
-				'level'        => $data['level'] ?? 0,
+				'label'                   => $data['label'],
+				'status'                  => $data['status'] ?? 'active',
+				'scope'                   => $data['scope'] ?? $this->scope,
+				'object_type'             => $data['object_type'] ?? $this->object_type,
+				'is_security'             => $data['is_security'] ?? $this->is_security,
+				'is_malicious'            => $data['is_malicious'] ?? $this->is_malicious,
+				'skip_duplicates'         => $data['skip_duplicates'] ?? $this->skip_duplicates,
+				'skip_duplicates_request' => $data['skip_duplicates_request'] ?? $this->skip_duplicates_request,
+				'version'                 => $data['version'] ?? $this->version,
+				'level'                   => $data['level'] ?? 0,
 			), $data['rules'] ?? array() );
 
 			if ( $status ) {

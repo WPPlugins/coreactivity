@@ -2,13 +2,15 @@
 
 namespace Dev4Press\Plugin\CoreActivity\Admin\Panel;
 
-use Dev4Press\v46\Core\UI\Admin\PanelAbout;
+use Dev4Press\v47\Core\UI\Admin\PanelAbout;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class About extends PanelAbout {
+	protected $history = true;
+
 	protected function init_default_subpanels() {
 		parent::init_default_subpanels();
 

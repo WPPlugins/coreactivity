@@ -1,12 +1,12 @@
 <?php
 
-use function Dev4Press\v46\Functions\panel;
+use function Dev4Press\v47\Functions\panel;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-include COREACTIVITY_PATH . 'forms/content-about-minor.php';
+// include COREACTIVITY_PATH . 'forms/content-about-minor.php';
 
 ?>
 
@@ -16,10 +16,10 @@ include COREACTIVITY_PATH . 'forms/content-about-minor.php';
             <div class="d4p-layout-unit whole align-center">
                 <h2>WordPress Activity Logging</h2>
                 <p class="lead-description">
-                    CoreActivity is a new free plugin that can monitor your website
+                    coreActivity now has over 150 events to monitor your website
                 </p>
                 <p>
-                    Version 1.0 brings support for a huge number of different events it can log, it logs a lot of details, it has a powerful Logs panel to find and filter events and much more.
+                    Since the version 1.0 is released, the coreActivity plugin has seen extensive updates, and the Version 2.0 again expands the list of events, integrates into Users panel and more.
                 </p>
 
 				<?php if ( isset( $_GET['install'] ) && sanitize_key( $_GET['install'] ) === 'on' ) { // phpcs:ignore WordPress.Security.NonceVerification ?>
@@ -28,7 +28,7 @@ include COREACTIVITY_PATH . 'forms/content-about-minor.php';
 
                 <div class="coreactivity-about-counters">
                     <div><i class="d4p-icon d4p-ui-folder d4p-icon-fw"></i> <strong>27</strong> Components</div>
-                    <div><i class="d4p-icon d4p-ui-radar d4p-icon-fw"></i> <strong>140</strong> Events</div>
+                    <div><i class="d4p-icon d4p-ui-radar d4p-icon-fw"></i> <strong>166</strong> Events</div>
                     <div><i class="d4p-icon d4p-ui-plug d4p-icon-fw"></i> <strong>12</strong> Plugins</div>
                 </div>
             </div>
@@ -79,7 +79,7 @@ include COREACTIVITY_PATH . 'forms/content-about-minor.php';
                     Plugin can run geolocation for each logged IP and display the flag of country (if possible). And, each IP in the log will be marked with the comparison with current server and current visitor IPs.
                 </p>
                 <p>
-                    Logs panel has live update feature, and every 15 seconds will make the AJAX call to get the latest events based on the current Log filters, allowing you to monitor events logged in real time.
+                    Logs panel has live update feature, and every 10 seconds will make the AJAX call to get the latest events based on the current Log filters, allowing you to monitor events logged in real time.
                 </p>
             </div>
         </div>

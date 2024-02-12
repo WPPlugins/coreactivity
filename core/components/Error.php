@@ -13,6 +13,7 @@ class Error extends Component {
 	protected $plugin = 'coreactivity';
 	protected $name = 'error';
 	protected $icon = 'ui-warning-octagon';
+	protected $skip_duplicates = true;
 
 	private $_files_php = array( 'php', 'php3', 'php4', 'php5', 'phtml', 'phps' );
 	private $_files_media = array( 'jpg', 'jpeg', 'bmp', 'png', 'gif', 'webp', 'avi', 'mov', 'mp4', 'mp3' );
@@ -64,7 +65,8 @@ class Error extends Component {
 		if ( is_404() ) {
 			$url = Core::instance()->get( 'request' );
 
-			$query = trim( wp_parse_url( $url, PHP_URL_QUERY ) );
+			$query = wp_parse_url( $url, PHP_URL_QUERY );
+			$query = ! empty( $query ) ? trim( $query ) : '';
 			$path  = wp_parse_url( $url, PHP_URL_PATH );
 			$ext   = trim( strtolower( pathinfo( $path, PATHINFO_EXTENSION ) ) );
 

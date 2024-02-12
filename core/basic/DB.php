@@ -2,7 +2,8 @@
 
 namespace Dev4Press\Plugin\CoreActivity\Basic;
 
-use Dev4Press\v46\Core\Plugins\DB as BaseDB;
+use Dev4Press\Plugin\CoreActivity\Log\Users;
+use Dev4Press\v47\Core\Plugins\DB as BaseDB;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -150,6 +151,19 @@ class DB extends BaseDB {
 		$raw = $this->get_results( $sql );
 
 		return empty( $raw ) ? array() : $this->pluck( $raw, 'logs', 'event_id' );
+	}
+
+	public function delete_log_entries( array $ids ) : int {
+		if ( empty( $ids ) ) {
+			return 0;
+		}
+
+		$sql = "DELETE i, im FROM " . $this->logs . " i 
+                LEFT JOIN " . $this->logmeta . " im ON i.log_id = im.log_id 
+                WHERE i.log_id in (" . join( ', ', $ids ) . ")";
+		$this->query( $sql );
+
+		return $this->rows_affected();
 	}
 
 	public function statistics_components_log( int $days = 30, int $blog_id = - 1 ) : array {
@@ -320,5 +334,26 @@ class DB extends BaseDB {
 		}
 
 		return $statistics;
+	}
+
+	public function get_users_without_activity_keys() : array {
+		$sql = "SELECT `ID` FROM " . $this->users . " WHERE `ID` NOT IN (SELECT `user_id` FROM " . $this->usermeta . " WHERE `meta_key` = 'coreactivity_last_activity') LIMIT 500";
+		$raw = $this->get_results( $sql );
+
+		return $this->pluck( $raw, 'ID' );
+	}
+
+	public function get_new_log_entries_since_last_log_visit() : int {
+		$timestamp = Users::instance()->get_user_last_log_visit();
+
+		if ( $timestamp > 0 ) {
+			$datetime = coresecurity()->datetime()->mysql_date( true, $timestamp );
+
+			$sql = $this->prepare( "SELECT COUNT(*) FROM " . $this->logs . " WHERE `logged` > %s", $datetime );
+
+			return absint( $this->get_var( $sql ) );
+		}
+
+		return 0;
 	}
 }

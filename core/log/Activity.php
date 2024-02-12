@@ -31,7 +31,7 @@ use Dev4Press\Plugin\CoreActivity\Plugins\Jetpack;
 use Dev4Press\Plugin\CoreActivity\Plugins\SweepPress;
 use Dev4Press\Plugin\CoreActivity\Plugins\UserSwitching;
 use Dev4Press\Plugin\CoreActivity\Plugins\WooCommerce;
-use Dev4Press\v46\Core\Quick\Str;
+use Dev4Press\v47\Core\Quick\Str;
 use stdClass;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -82,6 +82,8 @@ class Activity {
 			'plugin'    => __( 'Plugin', 'coreactivity' ),
 		);
 
+		Upgrader::instance();
+
 		$this->_init_events();
 		$this->_init_components();
 		$this->_init_plugins();
@@ -95,10 +97,14 @@ class Activity {
 
 		$this->object_types = apply_filters( 'coreactivity_registered_object_types', array(
 			'post'         => __( 'Post', 'coreactivity' ),
+			'post-meta'    => __( 'Post Meta', 'coreactivity' ),
 			'attachment'   => __( 'Attachment', 'coreactivity' ),
 			'term'         => __( 'Term', 'coreactivity' ),
+			'term-meta'    => __( 'Term Meta', 'coreactivity' ),
 			'comment'      => __( 'Comment', 'coreactivity' ),
+			'comment-meta' => __( 'Comment Meta', 'coreactivity' ),
 			'user'         => __( 'User', 'coreactivity' ),
+			'user-meta'    => __( 'User Meta', 'coreactivity' ),
 			'plugin'       => __( 'Plugin', 'coreactivity' ),
 			'theme'        => __( 'Theme', 'coreactivity' ),
 			'cron'         => __( 'Cron', 'coreactivity' ),
@@ -363,6 +369,18 @@ class Activity {
 		return false;
 	}
 
+	public function can_event_skip_duplicates( int $event_id ) {
+		$event = $this->get_event_by_id( $event_id );
+
+		return $event ? $event->skip_duplicates : false;
+	}
+
+	public function get_event_skip_duplicates_request( int $event_id ) {
+		$event = $this->get_event_by_id( $event_id );
+
+		return $event ? $event->skip_duplicates_request : false;
+	}
+
 	public function is_event_object_linked( int $event_id = 0, string $component = '', string $event = '' ) : bool {
 		if ( $event_id > 0 ) {
 			$e = $this->list[ $event_id ] ?? array();
@@ -465,18 +483,20 @@ class Activity {
 
 	public function register_event( string $component, string $event, array $args = array(), array $rules = array() ) : bool {
 		$obj = (object) array(
-			'event_id'     => 0,
-			'component'    => $component,
-			'event'        => $event,
-			'rules'        => $rules,
-			'version'      => $args['version'] ?? '1.0',
-			'status'       => $args['status'] ?? 'active',
-			'scope'        => $args['scope'] ?? '',
-			'label'        => $args['label'] ?? Str::slug_to_name( $event, '-' ),
-			'object_type'  => $args['object_type'] ?? '',
-			'is_security'  => $args['is_security'] ?? false,
-			'is_malicious' => $args['is_malicious'] ?? false,
-			'level'        => $args['level'] ?? 0,
+			'event_id'                => 0,
+			'component'               => $component,
+			'event'                   => $event,
+			'rules'                   => $rules,
+			'version'                 => $args['version'] ?? '1.0',
+			'status'                  => $args['status'] ?? 'active',
+			'scope'                   => $args['scope'] ?? '',
+			'label'                   => $args['label'] ?? Str::slug_to_name( $event, '-' ),
+			'object_type'             => $args['object_type'] ?? '',
+			'is_security'             => $args['is_security'] ?? false,
+			'is_malicious'            => $args['is_malicious'] ?? false,
+			'skip_duplicates'         => $args['skip_duplicates'] ?? false,
+			'skip_duplicates_request' => $args['skip_duplicates_request'] ?? false,
+			'level'                   => $args['level'] ?? 0,
 		);
 
 		if ( isset( $this->events[ $component ][ $event ] ) ) {
