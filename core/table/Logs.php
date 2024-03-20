@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Logs extends Table {
-	public $_sanitize_orderby_fields = array( 'l.log_id', 'e.component', 'e.event' );
+	public $_sanitize_orderby_fields = array( 'l.log_id', 'l.ip', 'e.component', 'e.event' );
 	public $_table_class_name = 'coreactivity-grid-logs';
 	public $_checkbox_field = 'log_id';
 	public $_self_nonce_key = 'coreactivity-table-logs';
@@ -249,7 +249,7 @@ class Logs extends Table {
 			'settings' => array(),
 			'id'       => DB::instance()->get_last_log_id(),
 			'nonce'    => wp_create_nonce( 'coreactivity-live-update' ),
-			'page'     => isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '',
+			'page'     => isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
 		);
 
 		foreach ( $this->_allowed_override_settings as $key ) {
