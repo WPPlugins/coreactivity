@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Core\Admin\Table
- * Version: v4.7
+ * Name:    Dev4Press\v48\Core\Admin\Table
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,30 +25,28 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\WordPress\Admin;
+namespace Dev4Press\v48\WordPress\Admin;
 
-use Dev4Press\v47\Core\Helpers\DB;
-use Dev4Press\v47\Core\Plugins\DBLite;
-use Dev4Press\v47\Core\Quick\Sanitize;
+use Dev4Press\v48\Core\Helpers\DB;
+use Dev4Press\v48\Core\Plugins\DBLite;
+use Dev4Press\v48\Core\Quick\Sanitize;
 use WP_List_Table;
-use function Dev4Press\v47\Functions\panel;
+use function Dev4Press\v48\Functions\panel;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 abstract class Table extends WP_List_Table {
-	public $total = 0;
-
-	public $_request_args = array();
-	public $_sanitize_orderby_fields = array();
-	public $_checkbox_field = '';
-	public $_table_class_name = '';
-	public $_self_nonce_key = '';
-	public $_table_primary_column = '';
-	public $_views_separator = ' |';
-	public $_rows_per_page_key = '';
-	public $_rows_per_page_default = 25;
+	public array $_request_args = array();
+	public array $_sanitize_orderby_fields = array();
+	public string $_checkbox_field = '';
+	public string $_table_class_name = '';
+	public string $_self_nonce_key = '';
+	public string $_table_primary_column = '';
+	public string $_views_separator = ' |';
+	public string $_rows_per_page_key = '';
+	public int $_rows_per_page_default = 25;
 
 	public function __construct( $args = array() ) {
 		parent::__construct( $args );
@@ -292,7 +290,7 @@ abstract class Table extends WP_List_Table {
 
 		switch ( $name ) {
 			case 'orderby':
-				$value = Sanitize::basic( $value );
+				$value = Sanitize::text( $value );
 
 				if ( ! in_array( $value, $this->_sanitize_orderby_fields ) ) {
 					$value = $default;
@@ -309,7 +307,7 @@ abstract class Table extends WP_List_Table {
 				$value = absint( $value );
 				break;
 			case 's':
-				$value = Sanitize::basic( $value );
+				$value = Sanitize::text( $value );
 				break;
 			case 'period':
 			case 'view':
@@ -377,7 +375,7 @@ abstract class Table extends WP_List_Table {
 		if ( $getback ) {
 			$url .= '&' . $this->_admin()->v() . '=getback';
 			$url .= '&_wpnonce=' . ( $nonce ?? wp_create_nonce( $this->_self_nonce_key ) );
-			$url .= '&_wp_http_referer=' . esc_url( remove_query_arg( array( '_wpnonce', '_wp_http_referer' ), wp_get_referer() ) );
+			$url .= '&_wp_http_referer=' . urlencode( remove_query_arg( array( '_wpnonce', '_wp_http_referer' ), wp_get_referer() ) );
 		}
 
 		return $url;

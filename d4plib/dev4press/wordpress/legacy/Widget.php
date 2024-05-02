@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\WordPress\Legacy\Widget
- * Version: v4.7
+ * Name:    Dev4Press\v48\WordPress\Legacy\Widget
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\WordPress\Legacy;
+namespace Dev4Press\v48\WordPress\Legacy;
 
-use Dev4Press\v47\Core\Quick\Sanitize;
-use Dev4Press\v47\Core\Quick\WPR;
+use Dev4Press\v48\Core\Quick\Sanitize;
+use Dev4Press\v48\Core\Quick\WPR;
 use WP_Widget;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -75,7 +75,7 @@ abstract class Widget extends WP_Widget {
 	protected $cache_time = 0;
 	protected $cache_key = '';
 
-	/** @var \Dev4Press\v47\Core\UI\Widgets */
+	/** @var \Dev4Press\v48\Core\UI\Widgets */
 	protected $widgets_render;
 
 	public function __construct( $id_base = false, $name = '', $widget_options = array(), $control_options = array() ) {
@@ -162,7 +162,7 @@ abstract class Widget extends WP_Widget {
 	}
 
 	protected function get_valid_list_value( $name, $value, $list ) {
-		$value = Sanitize::basic( $value );
+		$value = Sanitize::text( $value );
 
 		if ( in_array( $value, $list ) ) {
 			return $value;
@@ -174,9 +174,9 @@ abstract class Widget extends WP_Widget {
 	protected function shared_update( array $new_instance, array $old_instance ) : array {
 		$instance = $old_instance;
 
-		$instance['title'] = Sanitize::basic( ( $new_instance['title'] ?? '' ) );
+		$instance['title'] = Sanitize::text( ( $new_instance['title'] ?? '' ) );
 
-		$instance['_class'] = Sanitize::basic( ( $new_instance['_class'] ?? '' ) );
+		$instance['_class'] = Sanitize::text( ( $new_instance['_class'] ?? '' ) );
 		$instance['_tab']   = Sanitize::key( ( $new_instance['_tab'] ?? '' ) );
 		$instance['_hook']  = Sanitize::key( ( $new_instance['_hook'] ?? '' ) );
 		$instance['_devid'] = Sanitize::key( ( $new_instance['_devid'] ?? '' ) );
@@ -184,7 +184,7 @@ abstract class Widget extends WP_Widget {
 		$instance['_users'] = $this->get_valid_list_value( '_users', $new_instance['_users'] ?? 'all', array_keys( $this->get_list_user_visibility() ) );
 
 		if ( isset( $new_instance['_capabilities'] ) ) {
-			$_capabilities = Sanitize::basic( $new_instance['_capabilities'] );
+			$_capabilities = Sanitize::text( $new_instance['_capabilities'] );
 			$_capabilities = explode( ',', $_capabilities );
 			$_capabilities = array_map( 'trim', $_capabilities );
 			$_capabilities = array_unique( $_capabilities );
@@ -198,7 +198,7 @@ abstract class Widget extends WP_Widget {
 		$instance['_roles'] = array();
 
 		if ( isset( $new_instance['_roles'] ) ) {
-			$_roles      = array_map( '\Dev4Press\v47\Core\Quick\Sanitize::basic', $new_instance['_roles'] );
+			$_roles      = array_map( '\Dev4Press\v48\Core\Quick\Sanitize::text', $new_instance['_roles'] );
 			$valid_roles = WPR::list_user_roles();
 
 			foreach ( $_roles as $role ) {

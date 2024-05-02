@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Core\Plugins\Settings
- * Version: v4.7
+ * Name:    Dev4Press\v48\Core\Plugins\Settings
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,11 +25,11 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\Core\Plugins;
+namespace Dev4Press\v48\Core\Plugins;
 
-use Dev4Press\v47\Core\DateTime;
-use Dev4Press\v47\Core\Helpers\DB;
-use Dev4Press\v47\Core\Quick\WPR;
+use Dev4Press\v48\Core\DateTime;
+use Dev4Press\v48\Core\Helpers\DB;
+use Dev4Press\v48\Core\Quick\WPR;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -50,17 +50,20 @@ abstract class Settings {
 	public $changed = array();
 
 	public $skip_update = array();
+	public $skip_export = array();
+	public $network_groups = array();
 
 	public function __construct() {
 		$this->constructor();
 
 		if ( $this->info->is_pro() ) {
 			$this->settings['license'] = array(
-				'code'   => '',
-				'info'   => array(),
-				'last'   => array(),
-				'check'  => 0,
-				'record' => 'empty',
+				'code'      => '',
+				'info'      => array(),
+				'last'      => array(),
+				'check'     => 0,
+				'record'    => 'empty',
+				'dashboard' => 0,
 			);
 		}
 	}
@@ -115,6 +118,12 @@ abstract class Settings {
 
 				foreach ( $groups as $key ) {
 					$this->current[ $key ] = $this->_settings_get( $key );
+
+					if ( in_array( $key, $this->network_groups ) && ! is_array( $this->current[ $key ] ) ) {
+						$this->current[ $key ] = $this->_settings_get( $key, 'blog' );
+
+						$this->_settings_update( $key, $this->current[ $key ] );
+					}
 
 					if ( ! is_array( $this->current[ $key ] ) ) {
 						$data = $this->group( $key );
@@ -303,7 +312,7 @@ abstract class Settings {
 		}
 	}
 
-	public function import_from_secure_json( $import ) : bool {
+	public function import_from_secure_json( $import, $list = array() ) : bool {
 		$name = $import['name'] ?? false;
 		$ctrl = $import['ctrl'] ?? false;
 		$raw  = $import['data'] ?? false;
@@ -317,7 +326,7 @@ abstract class Settings {
 
 			if ( $ctrl_import === $ctrl ) {
 				$data = json_decode( $data, true );
-				$this->import_from_object( $data );
+				$this->import_from_object( $data, $list );
 
 				return true;
 			}
@@ -385,8 +394,8 @@ abstract class Settings {
 		$this->set( 'db_version', $version, 'core', true );
 	}
 
-	protected function _name( $name ) : string {
-		return 'd4p_' . $this->scope . '_' . $this->info->code . '_' . $name;
+	protected function _name( $name, $force_scope = '' ) : string {
+		return 'd4p_' . $this->_group_scope( $name, $force_scope ) . '_' . $this->info->code . '_' . $name;
 	}
 
 	protected function _install() {
@@ -547,33 +556,43 @@ abstract class Settings {
 		}
 	}
 
-	protected function _settings_get( $name ) {
-		if ( $this->scope == 'network' ) {
-			return get_site_option( $this->_name( $name ) );
+	protected function _settings_get( $name, $force_scope = '' ) {
+		$scope = $this->_group_scope( $name, $force_scope );
+		$_name = $this->_name( $name, $force_scope );
+
+		if ( $scope == 'network' ) {
+			return get_site_option( $_name );
 		} else {
-			return get_option( $this->_name( $name ) );
+			return get_option( $_name );
 		}
 	}
 
-	protected function _settings_delete( $name ) {
-		if ( $this->scope == 'network' ) {
-			delete_site_option( $this->_name( $name ) );
+	protected function _settings_delete( $name, $force_scope = '' ) {
+		$scope = $this->_group_scope( $name, $force_scope );
+		$_name = $this->_name( $name, $force_scope );
+
+		if ( $scope == 'network' ) {
+			delete_site_option( $_name );
 		} else {
-			delete_option( $this->_name( $name ) );
+			delete_option( $_name );
 		}
 	}
 
 	protected function _settings_update( $name, $data ) {
-		if ( $this->scope == 'network' ) {
-			update_site_option( $this->_name( $name ), $data );
+		$scope = $this->_group_scope( $name );
+		$_name = $this->_name( $name );
+
+		if ( $scope == 'network' ) {
+			update_site_option( $_name, $data );
 		} else {
-			update_option( $this->_name( $name ), $data );
+			update_option( $_name, $data, 'yes' );
 		}
 	}
 
 	protected function _settings_to_array( $list = array() ) : array {
 		if ( empty( $list ) ) {
 			$list = $this->_groups();
+			$list = array_diff( $list, $this->skip_export );
 		}
 
 		$data = array(
@@ -585,6 +604,16 @@ abstract class Settings {
 		}
 
 		return $data;
+	}
+
+	protected function _group_scope( $name, $force_scope = '' ) {
+		$scope = empty( $force_scope ) ? $this->scope : $force_scope;
+
+		if ( empty( $force_scope ) && $scope == 'blog' && in_array( $name, $this->network_groups ) ) {
+			$scope = 'network';
+		}
+
+		return $scope;
 	}
 
 	protected function _license_control() {

@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Core\Task\AJAX
- * Version: v4.7
+ * Name:    Dev4Press\v48\Core\Task\AJAX
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,9 +25,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\Core\Task;
+namespace Dev4Press\v48\Core\Task;
 
-use Dev4Press\v47\Core\Base\Background;
+use Dev4Press\v48\Core\Base\Background;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -46,12 +46,11 @@ abstract class AJAX extends Background {
 	}
 
 	protected function prepare() {
-		$ajax_nonce = isset( $_REQUEST['_ajax_nonce'] ) ? sanitize_key( $_REQUEST['_ajax_nonce'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		$nonce      = wp_verify_nonce( $ajax_nonce, $this->nonce );
-
-		if ( $nonce === false ) {
-			wp_die( - 1 );
+		if ( isset( $_REQUEST['_ajax_nonce'] ) && wp_verify_nonce( $_REQUEST['_ajax_nonce'], $this->nonce ) ) {
+			return;
 		}
+
+		wp_die( - 1 );
 	}
 
 	protected function spawn() {

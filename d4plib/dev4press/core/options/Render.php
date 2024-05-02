@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Core\Options\Render
- * Version: v4.7
+ * Name:    Dev4Press\v48\Core\Options\Render
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,12 +25,12 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\Core\Options;
+namespace Dev4Press\v48\Core\Options;
 
-use Dev4Press\v47\Core\Quick\Arr;
-use Dev4Press\v47\Core\Quick\KSES;
-use Dev4Press\v47\Core\Quick\Sanitize;
-use Dev4Press\v47\Core\UI\Elements;
+use Dev4Press\v48\Core\Quick\Arr;
+use Dev4Press\v48\Core\Quick\KSES;
+use Dev4Press\v48\Core\Quick\Sanitize;
+use Dev4Press\v48\Core\UI\Elements;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -261,11 +261,11 @@ class Render {
 		}
 
 		if ( $setting->input == 'hidden' ) {
-			do_action( 'd4p_settings_group_hidden_top', $setting, $group );
+			do_action( 'dev4press_settings_group_hidden_top', $setting, $group );
 
 			$this->call( $call_function, $setting, $name_base, $id_base );
 
-			do_action( 'd4p_settings_group_hidden_bottom', $setting, $group );
+			do_action( 'dev4press_settings_group_hidden_bottom', $setting, $group );
 		} else {
 			if ( isset( $setting->args['data'] ) && is_array( $setting->args['data'] ) && ! empty( $setting->args['data'] ) ) {
 				foreach ( $setting->args['data'] as $key => $value ) {
@@ -307,7 +307,7 @@ class Render {
 				echo '</th><td>';
 				echo '<div class="' . Sanitize::html_classes( $class ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
-				do_action( 'd4p_settings_group_top', $setting, $group );
+				do_action( 'dev4press_settings_group_top', $setting, $group );
 
 				$this->call( $call_function, $setting, $name_base, $id_base );
 
@@ -315,13 +315,17 @@ class Render {
 				$this->_render_more( $setting );
 				$this->_render_buttons( $setting );
 
-				do_action( 'd4p_settings_group_bottom', $setting, $group );
+				do_action( 'dev4press_settings_group_bottom', $setting, $group );
 
 				echo '</div>';
 				echo '</td>';
 				echo '</tr>';
 			}
 		}
+	}
+
+	protected function render_clear_button() {
+		echo '<button class="d4p-field-clear-button" type="button" aria-label="' . esc_html__( 'Clear Value', 'd4plib' ) . '"><i class="d4p-icon d4p-ui-clear"></i></button>';
 	}
 
 	protected function _render_description( Element $setting ) {
@@ -420,8 +424,8 @@ class Render {
 			esc_attr( $value ),
 			esc_attr( $class ),
 			esc_attr( $readonly ),
-			$min, // phpcs:ignore WordPress.Security.EscapeOutput
-			$max // phpcs:ignore WordPress.Security.EscapeOutput
+			$min, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			$max // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		);
 	}
 
@@ -454,6 +458,8 @@ class Render {
 		), array(), array(
 			'labelledby' => $id_base . '__label',
 		) );
+
+		$this->render_clear_button();
 	}
 
 	protected function draw_text( Element $element, $value, $name_base, $id_base, $type = 'text' ) {
@@ -471,6 +477,10 @@ class Render {
 		), array(), array(
 			'labelledby' => $id_base . '__label',
 		) );
+
+		if ( isset( $element->args['clear'] ) && $element->args['clear'] ) {
+			$this->render_clear_button();
+		}
 	}
 
 	protected function draw_html( Element $element, $value, $name_base, $id_base ) {
@@ -956,6 +966,10 @@ class Render {
 			esc_attr( $value ),
 			esc_attr( $autocomplete )
 		);
+
+		if ( isset( $element->args['clear'] ) && $element->args['clear'] ) {
+			$this->render_clear_button();
+		}
 	}
 
 	protected function draw_file( Element $element, $value, $name_base, $id_base ) {

@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Core\Plugins\AJAX
- * Version: v4.7
+ * Name:    Dev4Press\v48\Core\Plugins\AJAX
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,9 +25,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\Core\Plugins;
+namespace Dev4Press\v48\Core\Plugins;
 
-use Dev4Press\v47\Core\Quick\Sanitize;
+use Dev4Press\v48\Core\Quick\Sanitize;
 
 abstract class AJAX {
 	protected $prefix = 'd4plib';
@@ -87,7 +87,7 @@ abstract class AJAX {
 			$this->raise_malformed_error( null );
 		}
 
-		$request = (array) $_REQUEST[ $form_key ];  // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification
+		$request = Sanitize::deep( (array) $_REQUEST[ $form_key ], 'html' );  // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification
 
 		if ( empty( $request ) || ! isset( $request['action'], $request['nonce'] ) ) {
 			$this->raise_malformed_error( $request );
@@ -115,7 +115,7 @@ abstract class AJAX {
 
 					if ( $non ) {
 						if ( isset( $request[ $key ] ) ) {
-							$request[ $key ] = Sanitize::basic( $request[ $key ] );
+							$request[ $key ] = Sanitize::text( $request[ $key ] );
 							$nonce           = $this->prefix . '-' . $action . '-' . $request[ $key ];
 
 							if ( ! wp_verify_nonce( $request['nonce'], $nonce ) ) {

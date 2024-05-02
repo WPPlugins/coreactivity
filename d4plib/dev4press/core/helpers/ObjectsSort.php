@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Core\Helpers\ObjectsSort
- * Version: v4.7
+ * Name:    Dev4Press\v48\Core\Helpers\ObjectsSort
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\Core\Helpers;
+namespace Dev4Press\v48\Core\Helpers;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -72,8 +72,8 @@ class ObjectsSort {
 		}
 	}
 
-	public static function run( $objects_array, $properties = array(), $uasort = false ) {
-		$_sort = new ObjectsSort( $objects_array, $properties, $uasort );
+	public static function run( $objects_array, $properties = array(), $associative = false ) {
+		$_sort = new ObjectsSort( $objects_array, $properties, $associative );
 
 		return $_sort->sorted;
 	}

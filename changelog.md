@@ -2,6 +2,15 @@
 
 ## Changelog
 
+### Version: 2.3 / May 2, 2024
+
+* **edit** improvements to the Logs panel display for some events
+* **edit** IP2Location Library 9.7.3
+* **edit** Device Detector Library 6.3.1
+* **edit** Dev4Press Library 4.8
+* **fix** few minor issues with the component loading
+* **fix** several issues with PHP 8.1 and newer
+
 ### Version: 2.2 / March 20, 2024
 
 * **new** events panel links to the filtered cleanup tools panel

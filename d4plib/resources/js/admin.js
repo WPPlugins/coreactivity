@@ -433,6 +433,7 @@
                 wp.dev4press.admin.settings.check_uncheck.run();
                 wp.dev4press.admin.settings.switch.run();
                 wp.dev4press.admin.settings.code_editor.run();
+                wp.dev4press.admin.settings.clear.run();
             },
             more_toggle: {
                 run: function() {
@@ -597,27 +598,42 @@
             },
             switch: {
                 run: function() {
-                    $(".d4p-switch-control-option select").change(
+                    $(".d4p-switch-control-option input[type=checkbox]").change(
                         function() {
-                            var any, active, value = $(this).val(),
+                            var value = $(this).is(":checked") ? 'on' : 'off',
                                 option = $(this).closest("tr").data("switch"),
                                 type = $(this).closest("tr").data("switch-type");
 
-                            if (type === 'option') {
-                                any = ".d4p-switch-value-" + option;
-                                active = ".d4p-switch-option-value-" + value;
-
-                                $(any).addClass("d4p-switch-option-is-hidden");
-                                $(any + active).removeClass("d4p-switch-option-is-hidden");
-                            } else if (type === 'section') {
-                                any = ".d4p-switch-section-" + option;
-                                active = ".d4p-switch-section-value-" + value;
-
-                                $(any).addClass("d4p-switch-section-is-hidden");
-                                $(any + active).removeClass("d4p-switch-section-is-hidden");
-                            }
+                            wp.dev4press.admin.settings.switch.apply(value, option, type);
                         }
                     );
+
+                    $(".d4p-switch-control-option select").change(
+                        function() {
+                            var value = $(this).val(),
+                                option = $(this).closest("tr").data("switch"),
+                                type = $(this).closest("tr").data("switch-type");
+
+                            wp.dev4press.admin.settings.switch.apply(value, option, type);
+                        }
+                    );
+                },
+                apply: function(value, option, type) {
+                    var any, active;
+
+                    if (type === 'option') {
+                        any = ".d4p-switch-value-" + option;
+                        active = ".d4p-switch-option-value-" + value;
+
+                        $(any).addClass("d4p-switch-option-is-hidden");
+                        $(any + active).removeClass("d4p-switch-option-is-hidden");
+                    } else if (type === 'section') {
+                        any = ".d4p-switch-section-" + option;
+                        active = ".d4p-switch-section-value-" + value;
+
+                        $(any).addClass("d4p-switch-section-is-hidden");
+                        $(any + active).removeClass("d4p-switch-section-is-hidden");
+                    }
                 }
             },
             code_editor: {
@@ -634,6 +650,32 @@
                             });
 
                         wp.codeEditor.initialize($(this), editorSettings);
+                    });
+                }
+            },
+            clear: {
+                run: function() {
+                    $(".d4p-field-clear-button").each(function() {
+                        var clear = $(this),
+                            field = clear.prev();
+
+                        if (field.val().length > 0) {
+                            clear.addClass("__active");
+                        }
+
+                        field.on("keyup change", function() {
+                            if ($(this).val().length === 0) {
+                                clear.removeClass("__active");
+                            } else {
+                                clear.addClass("__active");
+                            }
+                        })
+                    });
+
+                    $(document).on("click", ".d4p-field-clear-button", function(e) {
+                        e.preventDefault();
+
+                        $(this).removeClass("__active").prev().val("");
                     });
                 }
             }

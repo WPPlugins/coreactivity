@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Core\Plugins\Wizard
- * Version: v4.7
+ * Name:    Dev4Press\v48\Core\Plugins\Wizard
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\Core\Plugins;
+namespace Dev4Press\v48\Core\Plugins;
 
-use Dev4Press\v47\Core\Quick\Sanitize;
-use Dev4Press\v47\Core\UI\Elements;
+use Dev4Press\v48\Core\Quick\Sanitize;
+use Dev4Press\v48\Core\UI\Elements;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -110,7 +110,7 @@ abstract class Wizard {
 	}
 
 	public function panel_postback() {
-		$post = $_POST[ $this->a()->plugin_prefix ]['wizard'] ?? array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$post = isset( $_POST[ $this->a()->plugin_prefix ]['wizard'] ) ? Sanitize::deep( $_POST[ $this->a()->plugin_prefix ]['wizard'], 'text' ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification
 		$goto = $this->a()->panel_url();
 
 		if ( ! empty( $post ) ) {
@@ -301,7 +301,7 @@ abstract class Wizard {
 
 	}
 
-	/** @return \Dev4Press\v47\Core\Admin\Plugin */
+	/** @return \Dev4Press\v48\Core\Admin\Plugin */
 	abstract public function a();
 
 	abstract protected function init_panels();

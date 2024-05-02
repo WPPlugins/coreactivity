@@ -3,7 +3,7 @@
 namespace Dev4Press\Plugin\CoreActivity\Components;
 
 use Dev4Press\Plugin\CoreActivity\Base\Component;
-use Dev4Press\v47\Core\Quick\Request;
+use Dev4Press\v48\Core\Quick\Request;
 use WP_Error;
 use WP_User;
 
@@ -217,6 +217,8 @@ class User extends Component {
 				'old_display_name',
 				'new_display_name',
 				'user_roles',
+				'user_login',
+				'user_email',
 			),
 			'role-changed' => array(
 				'role',

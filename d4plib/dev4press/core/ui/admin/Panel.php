@@ -1,8 +1,9 @@
 <?php
 
-namespace Dev4Press\v47\Core\UI\Admin;
+namespace Dev4Press\v48\Core\UI\Admin;
 
-use Dev4Press\v47\WordPress\Admin\Table;
+use Dev4Press\v48\Core\Quick\KSES;
+use Dev4Press\v48\WordPress\Admin\Table;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -11,10 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 abstract class Panel {
 	private static $_current_instance = null;
 
-	/** @var \Dev4Press\v47\Core\Admin\Plugin|\Dev4Press\v47\Core\Admin\Menu\Plugin|\Dev4Press\v47\Core\Admin\Submenu\Plugin */
+	/** @var \Dev4Press\v48\Core\Admin\Plugin|\Dev4Press\v48\Core\Admin\Menu\Plugin|\Dev4Press\v48\Core\Admin\Submenu\Plugin */
 	private $admin;
 
-	/** @var \Dev4Press\v47\Core\UI\Admin\Render */
+	/** @var \Dev4Press\v48\Core\UI\Admin\Render */
 	private $render;
 
 	protected $sidebar = true;
@@ -22,7 +23,7 @@ abstract class Panel {
 	protected $table = false;
 	protected $cards = false;
 	protected $subpanels = array();
-	protected $render_class = '\\Dev4Press\\v47\\Core\\UI\\Admin\\Render';
+	protected $render_class = '\\Dev4Press\\v48\\Core\\UI\\Admin\\Render';
 	protected $wrapper_class = '';
 	protected $default_subpanel = 'index';
 	protected $form_multiform = false;
@@ -33,12 +34,12 @@ abstract class Panel {
 	public $storage = array();
 
 	public function __construct( $admin ) {
-		$this->admin = $admin;
+		$render = $this->render_class;
 
-		$render       = $this->render_class;
+		$this->admin  = $admin;
 		$this->render = $render::instance();
 
-		$page_id = $this->a()->screen_id;
+		$page_id = $this->admin->screen_id;
 
 		if ( is_network_admin() && str_ends_with( $page_id, '-network' ) ) {
 			$page_id = substr( $page_id, 0, - 8 );
@@ -213,6 +214,10 @@ abstract class Panel {
 		return $this->a()->path . 'forms/';
 	}
 
+	public function include_header_fill() {
+		echo KSES::standard( $this->header_fill() ); // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+
 	public function include_messages() {
 		$this->load( 'message.php' );
 	}
@@ -275,23 +280,41 @@ abstract class Panel {
 	}
 
 	public function include_generic( $base, $name = '', $subname = '', $args = array() ) {
-		$name     = empty( $name ) ? $this->a()->panel : $name;
-		$subname  = empty( $subname ) ? ( empty( $this->a()->subpanel ) ? '' : $this->a()->subpanel ) : $subname;
-		$fallback = $base . '-' . $name;
-		$content  = $base . '-' . $name;
+		$name    = $this->get_panel_suffix( $name );
+		$subname = $this->get_subpanel_suffix( $subname );
 
-		if ( ! empty( $subname ) ) {
-			$content .= '-' . $subname;
-		}
-
-		$fallback .= '.php';
-		$content  .= '.php';
+		$fallback = $this->get_fallback_include( $base, $name, $subname );
+		$content  = $this->get_content_include( $base, $name, $subname );
 
 		$this->load( $content, $fallback, $base . '.php', $args );
 	}
 
 	public function get_table_object() {
 		return null;
+	}
+
+	protected function get_content_include( $base, $name, $subname = '' ) : string {
+		$content = $base . '-' . $name;
+
+		if ( ! empty( $subname ) ) {
+			$content .= '-' . $subname;
+		}
+
+		$content .= '.php';
+
+		return $content;
+	}
+
+	protected function get_fallback_include( $base, $name, $subname = '' ) : string {
+		return $base . '-' . $name . '.php';
+	}
+
+	protected function get_panel_suffix( $name = '' ) {
+		return empty( $name ) ? $this->a()->panel : $name;
+	}
+
+	protected function get_subpanel_suffix( $subname = '' ) {
+		return empty( $subname ) ? ( empty( $this->a()->subpanel ) ? '' : $this->a()->subpanel ) : $subname;
 	}
 
 	protected function interface_colors() {

@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Core\Quick\WP
- * Version: v4.7
+ * Name:    Dev4Press\v48\Core\Quick\WP
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,9 +25,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\Core\Quick;
+namespace Dev4Press\v48\Core\Quick;
 
-use Dev4Press\v47\Core\Helpers\Error;
+use Dev4Press\v48\Core\Helpers\Error;
 use WP_Error;
 use WP_Query;
 use WP_Term;
@@ -95,7 +95,7 @@ class WPR {
 
 		if ( $login_page ) {
 			if ( $action != '' ) {
-				$real_action = isset( $_REQUEST['action'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['action'] ) ) : 'login'; // phpcs:ignore WordPress.Security.NonceVerification
+				$real_action = isset( $_GET['action'] ) ? Sanitize::text( $_GET['action'] ) : 'login'; // phpcs:ignore WordPress.Security.NonceVerification
 
 				return $real_action == $action;
 			}
@@ -690,6 +690,17 @@ class WPR {
 		}
 
 		return '';
+	}
+
+	public static function get_blogs_count() : int {
+		if ( is_multisite() ) {
+			return absint( get_sites( array(
+				'count'  => true,
+				'number' => 0,
+			) ) );
+		}
+
+		return 1;
 	}
 
 	/*

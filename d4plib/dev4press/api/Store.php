@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\API\Store
- * Version: v4.7
+ * Name:    Dev4Press\v48\API\Store
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\API;
+namespace Dev4Press\v48\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -106,7 +106,7 @@ class Store {
 			'free'        => true,
 			'pro'         => false,
 		),
-		'forummod-for-bbpress'                     => array(
+		'forummod-for-bbpress'             => array(
 			'code'        => 'forummod-for-bbpress',
 			'name'        => 'forumMOD for bbPress',
 			'description' => 'Expand bbPress powered forums with dedicated moderation tools and features to make the forum moderation easier, supporting global and forum moderators.',

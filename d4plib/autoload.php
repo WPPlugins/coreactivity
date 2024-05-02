@@ -1,7 +1,7 @@
 <?php
 /**
  * Name:    Dev4Press Core Autoloader
- * Version: v4.7
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,29 +25,13 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-if ( ! function_exists( 'dev4press_core_library_autoloader_47' ) ) {
-	function dev4press_core_library_autoloader_47( $class ) {
-		$path = DEV4PRESS_V47_PATH;
-		$base = 'Dev4Press\\v47\\';
+if ( ! function_exists( 'dev4press_core_library_autoloader_v48' ) ) {
+	function dev4press_core_library_autoloader_v48( $class ) {
+		$path = DEV4PRESS_V48_PATH;
+		$base = 'Dev4Press\\v48\\';
 
-		if ( substr( $class, 0, strlen( $base ) ) == $base ) {
-			$clean = substr( $class, strlen( $base ) );
-
-			$parts = explode( '\\', $clean );
-
-			$class_name = $parts[ count( $parts ) - 1 ];
-			unset( $parts[ count( $parts ) - 1 ] );
-
-			$class_namespace = join( '/', $parts );
-			$class_namespace = strtolower( $class_namespace );
-
-			$path .= 'dev4press/' . $class_namespace . '/' . $class_name . '.php';
-
-			if ( file_exists( $path ) ) {
-				include $path;
-			}
-		}
+		dev4press_v48_autoload_for_plugin( $class, $base, $path, 'dev4press/' );
 	}
 
-	spl_autoload_register( 'dev4press_core_library_autoloader_47' );
+	spl_autoload_register( 'dev4press_core_library_autoloader_v48' );
 }

@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Core\Plugins\License
- * Version: v4.7
+ * Name:    Dev4Press\v48\Core\Plugins\License
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,9 +25,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\Core\Plugins;
+namespace Dev4Press\v48\Core\Plugins;
 
-use Dev4Press\v47\Core\Quick\URL;
+use Dev4Press\v48\Core\Quick\URL;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -62,6 +62,10 @@ abstract class License {
 		$url = 'https://api.dev4press.com/%s/%s/%s/%s/';
 
 		return sprintf( $url, $api, $version, $code, $this->site_url );
+	}
+
+	public function dashboard() {
+		$this->plugin()->dashboard_license_validation();
 	}
 
 	public function is_valid() : bool {
@@ -166,16 +170,23 @@ abstract class License {
 					$check = sha1( wp_json_encode( $json['obj'] ) . '.' . $json['uts'] );
 
 					if ( $check == $json['sig'] ) {
+						$error  = $json['obj']['error'] ?? '';
 						$result = array(
 							'status'  => $json['obj']['status'] ?? 'invalid',
 							'valid'   => $json['obj']['valid'] ?? 'no',
 							'api'     => $json['obj']['api'] ?? 'no',
 							'control' => $json['obj']['control'] ?? 'no',
-							'domain'  => $json['obj']['domain'] ?? '',
+							'domain'  => $json['obj']['website'] ?? '',
+							'entry'   => $json['obj']['entry'] ?? '',
+							'type'    => $json['obj']['type'] ?? '',
 						);
 
 						if ( $result['valid'] == 'no' ) {
 							$record = 'invalid';
+						}
+
+						if ( ! empty( $error ) ) {
+							$result['error'] = $error;
 						}
 					}
 				}
@@ -189,8 +200,7 @@ abstract class License {
 					);
 				}
 			} else {
-				$record = 'server-problem';
-
+				$record  = 'server-problem';
 				$error   = 'request-failed';
 				$message = $response->get_error_message();
 			}

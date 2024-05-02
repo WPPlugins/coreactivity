@@ -4,7 +4,7 @@ namespace Dev4Press\Plugin\CoreActivity\Components;
 
 use Dev4Press\Plugin\CoreActivity\Base\Component;
 use Dev4Press\Plugin\CoreActivity\Log\Core;
-use Dev4Press\v47\Core\Helpers\IP;
+use Dev4Press\v48\Core\Helpers\IP;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -69,7 +69,7 @@ class Error extends Component {
 			$query = wp_parse_url( $url, PHP_URL_QUERY );
 			$query = ! empty( $query ) ? trim( $query ) : '';
 			$path  = wp_parse_url( $url, PHP_URL_PATH );
-			$ext   = trim( strtolower( pathinfo( $path, PATHINFO_EXTENSION ) ) );
+			$ext   = ! empty( $path ) ? trim( strtolower( pathinfo( $path, PATHINFO_EXTENSION ) ) ) : '';
 
 			if ( ! empty( $ext ) ) {
 				if ( $this->check_for_exceptions( $url ) ) {

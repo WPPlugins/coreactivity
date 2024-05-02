@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Core\Plugins\InstallDB
- * Version: v4.7
+ * Name:    Dev4Press\v48\Core\Plugins\InstallDB
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\Core\Plugins;
+namespace Dev4Press\v48\Core\Plugins;
 
 use wpdb;
 
@@ -116,7 +116,7 @@ abstract class InstallDB {
 	private function delta( $query ) : array {
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
-		do_action( 'd4p_install_db_delta', $this->plugin, $this->prefix, $query );
+		do_action( 'dev4press_install_db_delta', $this->plugin, $this->prefix, $query );
 
 		return dbDelta( $query );
 	}

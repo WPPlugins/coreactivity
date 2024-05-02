@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Service\Media\Pixabay\Query
- * Version: v4.7
+ * Name:    Dev4Press\v48\Service\Media\Pixabay\Query
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\Service\Media\Pixabay;
+namespace Dev4Press\v48\Service\Media\Pixabay;
 
 use WP_Error;
 
@@ -78,7 +78,7 @@ class Query {
 			return $this->_format_image( $response->hits[0] );
 		}
 
-		return new WP_Error( 'not_found', __( 'Specified image ID not found.', 'd4plib' ) );
+		return new WP_Error( 'not_found', esc_html__( 'Specified image ID not found.', 'd4plib' ) );
 	}
 
 	public function images( $args = array() ) {

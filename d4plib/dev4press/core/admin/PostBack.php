@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\Core\Admin\PostBack
- * Version: v4.7
+ * Name:    Dev4Press\v48\Core\Admin\PostBack
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47\Core\Admin;
+namespace Dev4Press\v48\Core\Admin;
 
-use Dev4Press\v47\Core\Options\Process;
-use Dev4Press\v47\Core\Quick\Sanitize;
+use Dev4Press\v48\Core\Options\Process;
+use Dev4Press\v48\Core\Quick\Sanitize;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -48,7 +48,7 @@ abstract class PostBack {
 		}
 	}
 
-	/** @return \Dev4Press\v47\Core\Admin\Plugin|\Dev4Press\v47\Core\Admin\Menu\Plugin|\Dev4Press\v47\Core\Admin\Submenu\Plugin */
+	/** @return \Dev4Press\v48\Core\Admin\Plugin|\Dev4Press\v48\Core\Admin\Menu\Plugin|\Dev4Press\v48\Core\Admin\Submenu\Plugin */
 	public function a() {
 		return $this->admin;
 	}
@@ -65,23 +65,38 @@ abstract class PostBack {
 		check_admin_referer( $this->get_page_name( $name ) . '-options' );
 	}
 
+	protected function check_capability( $name ) : bool {
+		if ( ! current_user_can( $this->a()->get_panel_cap( $name ) ) ) {
+			wp_die( esc_html__( 'You are not authorized to submit data for processing for this panel.', 'd4plib' ), esc_html__( 'Unauthorized request.', 'd4plib' ) );
+		}
+
+		return true;
+	}
+
 	protected function process() {
 		if ( $this->p() == $this->get_page_name( 'tools' ) ) {
 			$this->check_referer( 'tools' );
+			$this->check_capability( 'tools' );
 
 			$this->tools();
 		}
 
 		if ( $this->p() == $this->get_page_name( 'settings' ) ) {
 			$this->check_referer( 'settings' );
+			$this->check_capability( 'settings' );
 
-			$this->settings();
+			$request = isset( $_REQUEST[ $this->a()->n() ] ) ? Sanitize::deep( $_REQUEST[ $this->a()->n() ], 'html' ) : array(); // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput
+
+			$this->settings( $request );
 		}
 
 		if ( $this->p() == $this->get_page_name( 'features' ) ) {
 			$this->check_referer( 'features' );
+			$this->check_capability( 'features' );
 
-			$this->features();
+			$request = isset( $_REQUEST[ $this->a()->n() ] ) ? Sanitize::deep( $_REQUEST[ $this->a()->n() ], 'html' ) : array(); // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput
+
+			$this->features( $request );
 		}
 	}
 
@@ -93,9 +108,9 @@ abstract class PostBack {
 		}
 	}
 
-	protected function settings() {
+	protected function settings( $request ) {
 		$base = $this->a()->settings_definitions()->settings( $this->a()->subpanel );
-		$this->_process_save_data( $base );
+		$this->_process_save_data( $base, $request );
 
 		$filter = $this->a()->h( 'settings_saved_for_' . $this->a()->subpanel );
 
@@ -105,9 +120,9 @@ abstract class PostBack {
 		exit;
 	}
 
-	protected function features() {
+	protected function features( $request ) {
 		$base = $this->a()->features_definitions( $this->a()->subpanel )->settings();
-		$this->_process_save_data( $base );
+		$this->_process_save_data( $base, $request );
 
 		$filter = $this->a()->h( 'settings_saved_for_feature_' . $this->a()->subpanel );
 
@@ -137,7 +152,8 @@ abstract class PostBack {
 				$data = json_decode( $raw, true );
 
 				if ( is_array( $data ) && ! empty( $data ) ) {
-					$result = $this->a()->settings()->import_from_secure_json( $data );
+					$groups = Sanitize::_get_switch_array( 'import_group' );
+					$result = $this->a()->settings()->import_from_secure_json( $data, $groups );
 
 					if ( $result === true ) {
 						$message = 'imported';
@@ -150,8 +166,9 @@ abstract class PostBack {
 		exit;
 	}
 
-	protected function _process_save_data( $base ) {
-		$data    = Process::instance( $this->a()->n(), $this->a()->plugin_prefix )->prepare( $base )->process();
+	protected function _process_save_data( $base, $request ) {
+		$data = Process::instance( $this->a()->n(), $this->a()->plugin_prefix )->prepare( $base )->process( $request );
+
 		$filter  = $this->a()->h( 'settings_save_settings_value' );
 		$primary = $this->a()->is_save_destination_primary();
 

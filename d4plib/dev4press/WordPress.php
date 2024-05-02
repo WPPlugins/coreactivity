@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v47\WordPress
- * Version: v4.7
+ * Name:    Dev4Press\v48\WordPress
+ * Version: v4.8
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,9 +25,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v47;
+namespace Dev4Press\v48;
 
-use Dev4Press\v47\Core\Quick\WPR;
+use Dev4Press\v48\Core\Quick\WPR;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -78,7 +78,7 @@ class WordPress {
 		if ( WPR::is_classicpress() ) {
 			$this->_switches['wordpress']    = false;
 			$this->_switches['classicpress'] = true;
-			$this->_versions['cp']           = function_exists( 'classicpress_version' ) ? classicpress_version() : '1.0';
+			$this->_versions['cp']           = function_exists( 'classicpress_version' ) ? classicpress_version() : '2.0';
 		}
 
 		$this->_versions['cms'] = $this->_versions['cp'] ?? $this->_versions['wp'];
