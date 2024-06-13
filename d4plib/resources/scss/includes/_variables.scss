@@ -1,9 +1,10 @@
 // Global //
-$library-code: 'v48';
+$library-name: 'dev4press';
+$library-code: 'v49';
 
 // Font //
 $font-name: "dev4press";
-$font-version: "4.8.0";
+$font-version: "4.9.0";
 $font-prefix: "d4p";
 $font-prefix-ctrl: "d4p-icon";
 $font-size: 14px;
@@ -50,3 +51,6 @@ $color-button-inactive-background: #A32A00 !default;
 $layout-main-border-radius: 5px !default;
 $layout-badge-border-radius: 2px !default;
 $layout-ctrl-tabs-border-radius: 5px !default;
+
+// Micromodal //
+$micromodal: #{$library-name}-#{$library-code}-modal;

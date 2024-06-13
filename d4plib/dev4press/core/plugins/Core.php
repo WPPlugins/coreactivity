@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v48\Core\Plugins\Core
- * Version: v4.8
+ * Name:    Dev4Press\v49\Core\Plugins\Core
+ * Version: v4.9
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2023 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2024 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,15 +25,15 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v48\Core\Plugins;
+namespace Dev4Press\v49\Core\Plugins;
 
-use Dev4Press\v48\API\Four;
-use Dev4Press\v48\Core\DateTime;
-use Dev4Press\v48\Core\Quick\BBP;
-use Dev4Press\v48\Core\Quick\KSES;
-use Dev4Press\v48\Core\Quick\WPR;
-use Dev4Press\v48\Library;
-use Dev4Press\v48\WordPress;
+use Dev4Press\v49\API\Four;
+use Dev4Press\v49\Core\DateTime;
+use Dev4Press\v49\Core\Quick\BBP;
+use Dev4Press\v49\Core\Quick\KSES;
+use Dev4Press\v49\Core\Quick\WPR;
+use Dev4Press\v49\Library;
+use Dev4Press\v49\WordPress;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -64,7 +64,6 @@ abstract class Core {
 
 		add_action( 'plugins_loaded', array( $this, 'plugins_loaded' ), $this->_plugins_loaded_priority );
 		add_action( 'after_setup_theme', array( $this, 'after_setup_theme' ), $this->_after_setup_theme_priority );
-		add_action( 'after_setup_theme', array( $this, 'cron_controls' ) );
 	}
 
 	/** @return static */
@@ -105,6 +104,7 @@ abstract class Core {
 			}
 		} else {
 			$this->init_capabilities();
+			$this->cron_controls();
 			$this->run();
 		}
 	}
@@ -261,15 +261,15 @@ abstract class Core {
 
 	abstract public function run();
 
-	/** @return NULL|\Dev4Press\v48\Core\Plugins\Settings */
+	/** @return NULL|\Dev4Press\v49\Core\Plugins\Settings */
 	abstract public function s();
 
-	/** @return NULL|\Dev4Press\v48\Core\Plugins\Settings */
+	/** @return NULL|\Dev4Press\v49\Core\Plugins\Settings */
 	abstract public function b();
 
-	/** @return NULL|\Dev4Press\v48\Core\Features\Load */
+	/** @return NULL|\Dev4Press\v49\Core\Features\Load */
 	abstract public function f();
 
-	/** @return NULL|\Dev4Press\v48\Core\Plugins\License */
+	/** @return NULL|\Dev4Press\v49\Core\Plugins\License */
 	abstract public function l();
 }

@@ -2,6 +2,21 @@
 
 ## Changelog
 
+### Version 4.9.1 - 2024.06.12
+
+* Edit: few tweaks and improvements to the license code validation
+* Fix: license code validation shows wrong information in some cases
+
+### Version 4.9 - 2024.06.03
+
+* New: default styling for the `Micromodal` JS modal library
+* New: added several more icons to the icon font
+* Edit: additional optional settings for some of the option types 
+* Removed: use of `EOT` font from the icon font stylesheets
+* Removed: all the previously included `MO` translation files
+* Fix: several issues when saving plugin boolean settings
+* Fix: an expandable pair option can skip new values on saving
+
 ### Version 4.8 - 2024.04.26
 
 * New: `Core` object has priority options for the loading actions

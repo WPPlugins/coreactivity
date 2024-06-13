@@ -1,7 +1,7 @@
 <?php
 /**
  * Name:    Dev4Press Core Loader
- * Version: v4.8
+ * Version: v4.9
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2023 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2024 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,8 +25,8 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-use Dev4Press\v48\Library;
-use Dev4Press\v48\WordPress;
+use Dev4Press\v49\Library;
+use Dev4Press\v49\WordPress;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -38,14 +38,14 @@ if ( ! defined( 'DEV4PRESS_TAB' ) ) {
 	define( 'DEV4PRESS_TAB', "\t" );
 }
 
-if ( ! defined( 'DEV4PRESS_V48_PATH' ) ) {
-	define( 'DEV4PRESS_V48_PATH', $_library_path );
+if ( ! defined( 'DEV4PRESS_V49_PATH' ) ) {
+	define( 'DEV4PRESS_V49_PATH', $_library_path );
 }
 
-require DEV4PRESS_V48_PATH . 'functions/Core.php';
-require DEV4PRESS_V48_PATH . 'functions/Bridge.php';
+require DEV4PRESS_V49_PATH . 'functions/Core.php';
+require DEV4PRESS_V49_PATH . 'functions/Bridge.php';
 
-require DEV4PRESS_V48_PATH . 'autoload.php';
+require DEV4PRESS_V49_PATH . 'autoload.php';
 
 WordPress::instance();
 Library::instance();

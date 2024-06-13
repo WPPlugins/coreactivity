@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v48\Core\Plugins\Settings
- * Version: v4.8
+ * Name:    Dev4Press\v49\Core\Plugins\Settings
+ * Version: v4.9
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2023 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2024 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,11 +25,11 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v48\Core\Plugins;
+namespace Dev4Press\v49\Core\Plugins;
 
-use Dev4Press\v48\Core\DateTime;
-use Dev4Press\v48\Core\Helpers\DB;
-use Dev4Press\v48\Core\Quick\WPR;
+use Dev4Press\v49\Core\DateTime;
+use Dev4Press\v49\Core\Helpers\DB;
+use Dev4Press\v49\Core\Quick\WPR;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -462,6 +462,10 @@ abstract class Settings {
 			}
 		}
 
+		if ( $this->info->is_pro() ) {
+			$this->_license_schedule();
+		}
+
 		if ( $this->has_db ) {
 			$this->_db();
 		}
@@ -621,16 +625,21 @@ abstract class Settings {
 			if ( empty( $this->changed['license']['code']['new'] ) ) {
 				$this->bulk( array(
 					'info'   => array(),
+					'last'   => array(),
 					'check'  => time(),
 					'record' => 'empty',
 				), 'license', true, true );
 			} else {
-				if ( ! WPR::is_scheduled_single( $this->plugin . '-license-validation' ) ) {
-					$this->set( 'record', 'in-progress', 'license', true, true );
-
-					wp_schedule_single_event( time() + 5, $this->plugin . '-license-validation' );
-				}
+				$this->_license_schedule();
 			}
+		}
+	}
+
+	protected function _license_schedule() {
+		if ( ! empty( $this->plugin ) && ! WPR::is_scheduled_single( $this->plugin . '-license-validation' ) ) {
+			$this->set( 'record', 'in-progress', 'license', true, true );
+
+			wp_schedule_single_event( time() + 5, $this->plugin . '-license-validation' );
 		}
 	}
 

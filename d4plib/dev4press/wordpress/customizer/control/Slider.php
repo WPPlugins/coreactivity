@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v48\WordPress\Customizer\Control\Slider
- * Version: v4.8
+ * Name:    Dev4Press\v49\WordPress\Customizer\Control\Slider
+ * Version: v4.9
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2023 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2024 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,9 +25,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v48\WordPress\Customizer\Control;
+namespace Dev4Press\v49\WordPress\Customizer\Control;
 
-use Dev4Press\v48\WordPress\Customizer\Control;
+use Dev4Press\v49\WordPress\Customizer\Control;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v48\Core\UI\Enqueue
- * Version: v4.8
+ * Name:    Dev4Press\v49\Core\UI\Enqueue
+ * Version: v4.9
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2023 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2024 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v48\Core\UI;
+namespace Dev4Press\v49\Core\UI;
 
-use Dev4Press\v48\Core\Shared\Resources;
-use Dev4Press\v48\Library;
+use Dev4Press\v49\Core\Shared\Resources;
+use Dev4Press\v49\Library;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -36,13 +36,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Enqueue {
 	private $_version;
-	private $_enqueue_prefix = 'd4plib-v48-';
+	private $_enqueue_prefix = 'd4plib-v49-';
 	private $_library = 'd4plib';
 	private $_debug;
 	private $_url;
 	private $_rtl = false;
 
-	/** @var \Dev4Press\v48\Core\Admin\Plugin|\Dev4Press\v48\Core\Admin\Menu\Plugin|\Dev4Press\v48\Core\Admin\Submenu\Plugin */
+	/** @var \Dev4Press\v49\Core\Admin\Plugin|\Dev4Press\v49\Core\Admin\Menu\Plugin|\Dev4Press\v49\Core\Admin\Submenu\Plugin */
 	private $_admin;
 
 	private $_loaded = array(
@@ -55,7 +55,7 @@ final class Enqueue {
 	);
 
 	/**
-	 * @param $admin \Dev4Press\v48\Core\Admin\Plugin|\Dev4Press\v48\Core\Admin\Menu\Plugin|\Dev4Press\v48\Core\Admin\Submenu\Plugin
+	 * @param $admin \Dev4Press\v49\Core\Admin\Plugin|\Dev4Press\v49\Core\Admin\Menu\Plugin|\Dev4Press\v49\Core\Admin\Submenu\Plugin
 	 */
 	public function __construct( $admin ) {
 		$this->_libraries['js']  = Resources::instance()->ui_js() + Resources::instance()->shared_js();
@@ -69,9 +69,9 @@ final class Enqueue {
 	}
 
 	/**
-	 * @param $admin \Dev4Press\v48\Core\Admin\Plugin|\Dev4Press\v48\Core\Admin\Menu\Plugin|\Dev4Press\v48\Core\Admin\Submenu\Plugin
+	 * @param $admin \Dev4Press\v49\Core\Admin\Plugin|\Dev4Press\v49\Core\Admin\Menu\Plugin|\Dev4Press\v49\Core\Admin\Submenu\Plugin
 	 *
-	 * @return \Dev4Press\v48\Core\UI\Enqueue
+	 * @return \Dev4Press\v49\Core\UI\Enqueue
 	 */
 	public static function instance( $admin ) : Enqueue {
 		static $_d4p_lib_loader = array();
