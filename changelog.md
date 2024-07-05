@@ -2,6 +2,12 @@
 
 ## Changelog
 
+### Version: 2.3.6 / July 5, 2024
+
+* **new** replaced `get_user_by()` with internal function
+* **edit** few minor tweaks to internal actions and filters
+* **edit** minor updates to the popup dialogs look and feel
+
 ### Version: 2.3.5 / June 30, 2024
 
 * **edit** minor changes to the `Logs` class
