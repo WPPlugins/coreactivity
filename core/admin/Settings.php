@@ -3,9 +3,9 @@
 namespace Dev4Press\Plugin\CoreActivity\Admin;
 
 use Dev4Press\Plugin\CoreActivity\Log\Activity;
-use Dev4Press\v49\Core\Options\Settings as BaseSettings;
-use Dev4Press\v49\Core\Options\Type;
-use Dev4Press\v49\Core\Quick\Sanitize;
+use Dev4Press\v50\Core\Options\Settings as BaseSettings;
+use Dev4Press\v50\Core\Options\Type;
+use Dev4Press\v50\Core\Quick\Sanitize;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -19,7 +19,7 @@ class Settings extends BaseSettings {
 
 	protected function value( $name, $group = 'settings', $default = null ) {
 		if ( $group == 'tools-cleanup' ) {
-			$event = $_GET['event'] ? Sanitize::absint( $_GET['event'] ) : 0;
+			$event = isset( $_GET['event'] ) ? Sanitize::absint( $_GET['event'] ) : 0;
 
 			if ( $event > 0 ) {
 				$this->_tools_cleanup['events'] = array( $event );
@@ -48,7 +48,7 @@ class Settings extends BaseSettings {
 			),
 		);
 
-		$component = $_GET['component'] ? Sanitize::text( $_GET['component'] ) : '';
+		$component = isset( $_GET['component'] ) ? Sanitize::text( $_GET['component'] ) : '';
 		$listing   = empty( $component ) ? Activity::instance()->get_select_events() : Activity::instance()->get_select_events( false, array( $component ) );
 
 		$settings['cleanup-events'] = array(
