@@ -2,14 +2,14 @@
 
 namespace Dev4Press\Plugin\CoreActivity\Basic;
 
-use Dev4Press\v50\Core\Cache\Core;
+use Dev4Press\v51\Core\Cache\Core;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class Cache extends Core {
-	public $store = 'coreactivity';
+	public string $store = 'coreactivity';
 
 	public function get_all_registered_events() {
 		if ( ! $this->in( 'events', 'registered' ) ) {

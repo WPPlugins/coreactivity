@@ -1,13 +1,13 @@
 <?php
 
-namespace Dev4Press\v50\Core\UI\Admin;
+namespace Dev4Press\v51\Core\UI\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 abstract class PanelFeatures extends Panel {
-	protected $form = true;
+	protected bool $form = true;
 
 	public $settings_class = '';
 

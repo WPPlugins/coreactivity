@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v50\Core\Features\Load
- * Version: v5.0
+ * Name:    Dev4Press\v51\Core\Features\Load
+ * Version: v5.1
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,9 +25,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v50\Core\Features;
+namespace Dev4Press\v51\Core\Features;
 
-use Dev4Press\v50\Core\Scope;
+use Dev4Press\v51\Core\Scope;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -119,7 +119,7 @@ abstract class Load {
 
 	public function load_admin() {
 		foreach ( $this->list() as $feature ) {
-			if ( class_exists( $this->_list[ $feature ]['admin'] ) ) {
+			if ( ! empty( $this->_list[ $feature ]['admin'] ) && class_exists( $this->_list[ $feature ]['admin'] ) ) {
 				$this->_list[ $feature ]['admin']::instance();
 			}
 		}
@@ -358,7 +358,7 @@ abstract class Load {
 	}
 
 	public function get_for_edit( string $feature, string $name, $default = null ) {
-		$real   = $feature . '__' . $name;
+		$real = $feature . '__' . $name;
 
 		if ( $this->network_mode() && ! is_network_admin() ) {
 			if ( $this->allow_blog_override( $feature ) ) {

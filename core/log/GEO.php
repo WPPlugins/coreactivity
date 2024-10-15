@@ -5,11 +5,11 @@ namespace Dev4Press\Plugin\CoreActivity\Log;
 use Dev4Press\Plugin\CoreActivity\Basic\Plugin;
 use Dev4Press\Plugin\CoreActivity\Location\GeoIP2;
 use Dev4Press\Plugin\CoreActivity\Location\IP2Location;
-use Dev4Press\v50\Core\Helpers\Data;
-use Dev4Press\v50\Core\Quick\File;
-use Dev4Press\v50\Core\Quick\Misc;
-use Dev4Press\v50\Service\GEOIP\GEOJSIO;
-use Dev4Press\v50\Service\GEOIP\Location;
+use Dev4Press\v51\Core\Helpers\Data;
+use Dev4Press\v51\Core\Quick\File;
+use Dev4Press\v51\Core\Quick\Misc;
+use Dev4Press\v51\Service\GEOIP\GEOJSIO;
+use Dev4Press\v51\Service\GEOIP\Location;
 use GeoIp2\Database\Reader;
 use IP2Location\Database;
 use WP_Filesystem_Direct;
@@ -1170,8 +1170,6 @@ class GEO {
 
 	public function geoip2() : ?Reader {
 		if ( ! ( $this->geoip2 instanceof Reader ) ) {
-			require_once COREACTIVITY_PATH . 'vendor/geoip2/autoload.php';
-
 			$path = coreactivity_settings()->get( 'geoip2_db', 'core' );
 
 			if ( ! empty( $path ) && file_exists( $path ) ) {
@@ -1239,8 +1237,6 @@ class GEO {
 
 	public function ip2location() : ?Database {
 		if ( ! ( $this->ip2download instanceof Database ) ) {
-			require_once COREACTIVITY_PATH . 'vendor/ip2location/autoload.php';
-
 			$path = coreactivity_settings()->get( 'ip2location_db', 'core' );
 
 			if ( ! empty( $path ) && file_exists( $path ) ) {

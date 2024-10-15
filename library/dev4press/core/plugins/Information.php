@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v50\Core\Plugins\Information
- * Version: v5.0
+ * Name:    Dev4Press\v51\Core\Plugins\Information
+ * Version: v5.1
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v50\Core\Plugins;
+namespace Dev4Press\v51\Core\Plugins;
 
-use Dev4Press\v50\API\Store;
-use Dev4Press\v50\Core\Quick\WPR;
+use Dev4Press\v51\API\Store;
+use Dev4Press\v51\Core\Quick\WPR;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -95,6 +95,14 @@ abstract class Information {
 
 	public function is_pro() : bool {
 		return $this->edition === 'pro';
+	}
+
+	public function get_edition( bool $only_pro = false, string $empty = '' ) : string {
+		if ( $only_pro && $this->edition !== 'pro' ) {
+			return $empty;
+		}
+
+		return ucfirst( $this->edition );
 	}
 
 	public function name() : string {

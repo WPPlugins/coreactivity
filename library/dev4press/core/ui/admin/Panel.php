@@ -1,9 +1,9 @@
 <?php
 
-namespace Dev4Press\v50\Core\UI\Admin;
+namespace Dev4Press\v51\Core\UI\Admin;
 
-use Dev4Press\v50\Core\Quick\KSES;
-use Dev4Press\v50\Library;
+use Dev4Press\v51\Core\Quick\KSES;
+use Dev4Press\v51\Library;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -12,26 +12,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 abstract class Panel {
 	private static $_current_instance = null;
 
-	/** @var \Dev4Press\v50\Core\Admin\Plugin|\Dev4Press\v50\Core\Admin\Menu\Plugin|\Dev4Press\v50\Core\Admin\Submenu\Plugin */
+	/** @var \Dev4Press\v51\Core\Admin\Plugin|\Dev4Press\v51\Core\Admin\Menu\Plugin|\Dev4Press\v51\Core\Admin\Submenu\Plugin */
 	private $admin;
 
-	/** @var \Dev4Press\v50\Core\UI\Admin\Render */
+	/** @var \Dev4Press\v51\Core\UI\Admin\Render */
 	private $render;
-
-	protected $sidebar = true;
-	protected $form = false;
-	protected $table = false;
-	protected $cards = false;
-	protected $subpanels = array();
-	protected $render_class = '\\Dev4Press\\v50\\Core\\UI\\Admin\\Render';
-	protected $wrapper_class = '';
-	protected $default_subpanel = 'index';
-	protected $form_multiform = false;
-	protected $form_autocomplete = 'off';
-	protected $form_method = 'post';
+	protected $render_class = '\\Dev4Press\\v51\\Core\\UI\\Admin\\Render';
 	protected $table_object = null;
 
-	public $storage = array();
+	protected array $subpanels = array();
+	protected bool $sidebar = true;
+	protected bool $form = false;
+	protected bool $table = false;
+	protected bool $cards = false;
+	protected bool $form_multiform = false;
+	protected string $form_autocomplete = 'off';
+	protected string $form_method = 'post';
+	protected string $wrapper_class = '';
+	protected string $default_subpanel = 'index';
+	protected string $directory = '';
 
 	public function __construct( $admin ) {
 		$render = $this->render_class;
@@ -120,31 +119,6 @@ abstract class Panel {
 		return $this->cards;
 	}
 
-	public function validate_subpanel( $name ) {
-		if ( empty( $this->subpanels ) ) {
-			return '';
-		}
-
-		if ( isset( $this->subpanels[ $name ] ) ) {
-			return $name;
-		}
-
-		$valid = array_keys( $this->subpanels );
-
-		return $valid[0];
-	}
-
-	public function enqueue_scripts_early() {
-
-	}
-
-	public function enqueue_scripts() {
-
-	}
-
-	public function screen_options_show() {
-	}
-
 	public function wrapper_class() : array {
 		$_classes = array(
 			'd4p-wrap',
@@ -179,6 +153,31 @@ abstract class Panel {
 		return $_classes;
 	}
 
+	public function validate_subpanel( $name ) {
+		if ( empty( $this->subpanels ) ) {
+			return '';
+		}
+
+		if ( isset( $this->subpanels[ $name ] ) ) {
+			return $name;
+		}
+
+		$valid = array_keys( $this->subpanels );
+
+		return $valid[0];
+	}
+
+	public function enqueue_scripts_early() {
+
+	}
+
+	public function enqueue_scripts() {
+
+	}
+
+	public function screen_options_show() {
+	}
+
 	public function prepare() {
 	}
 
@@ -206,12 +205,12 @@ abstract class Panel {
 		$this->include_footer();
 	}
 
-	public function forms_path_library() : string {
-		return $this->a()->path . Library::instance()->base_path() . '/forms/';
+	public function forms_path_library( $path = '' ) : string {
+		return $this->a()->path . Library::instance()->base_path() . '/forms/' . ( empty( $path ) ? '' : $path . '/' );
 	}
 
-	public function forms_path_plugin() : string {
-		return $this->a()->path . 'forms/';
+	public function forms_path_plugin( $path = '' ) : string {
+		return $this->a()->path . 'forms/' . ( empty( $path ) ? '' : $path . '/' );
 	}
 
 	public function include_header_fill() {
@@ -313,7 +312,7 @@ abstract class Panel {
 		return empty( $name ) ? $this->a()->panel : $name;
 	}
 
-	protected function get_subpanel_suffix( $subname = '' ) {
+	protected function get_subpanel_suffix( $subname = '' ) : string {
 		return empty( $subname ) ? ( empty( $this->a()->subpanel ) ? '' : $this->a()->subpanel ) : $subname;
 	}
 
@@ -334,16 +333,19 @@ abstract class Panel {
 
 	protected function load( $name, $fallback = '', $default = '', $args = array() ) {
 		$list = array(
+			$this->forms_path_plugin( $this->directory ) . $name,
 			$this->forms_path_plugin() . $name,
 			$this->forms_path_library() . $name,
 		);
 
 		if ( ! empty( $fallback ) ) {
+			$list[] = $this->forms_path_plugin( $this->directory ) . $fallback;
 			$list[] = $this->forms_path_plugin() . $fallback;
 			$list[] = $this->forms_path_library() . $fallback;
 		}
 
 		if ( ! empty( $default ) ) {
+			$list[] = $this->forms_path_plugin( $this->directory ) . $fallback;
 			$list[] = $this->forms_path_plugin() . $default;
 			$list[] = $this->forms_path_library() . $default;
 		}

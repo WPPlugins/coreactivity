@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v50\Core\Admin\Plugin
- * Version: v5.0
+ * Name:    Dev4Press\v51\Core\Admin\Plugin
+ * Version: v5.1
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,11 +25,11 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v50\Core\Admin;
+namespace Dev4Press\v51\Core\Admin;
 
-use Dev4Press\v50\Core\UI\Enqueue;
-use Dev4Press\v50\Library;
-use Dev4Press\v50\WordPress;
+use Dev4Press\v51\Core\UI\Enqueue;
+use Dev4Press\v51\Library;
+use Dev4Press\v51\WordPress;
 use WP_Screen;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -68,10 +68,10 @@ abstract class Plugin {
 	public $screen_id = '';
 	public $per_page_options = array();
 
-	/** @var \Dev4Press\v50\Core\UI\Admin\Panel */
+	/** @var \Dev4Press\v51\Core\UI\Admin\Panel */
 	public $object = null;
 
-	/** @var \Dev4Press\v50\Core\UI\Enqueue */
+	/** @var \Dev4Press\v51\Core\UI\Enqueue */
 	public $enqueue = null;
 
 	public $enqueue_packed = true;
@@ -161,6 +161,14 @@ abstract class Plugin {
 	}
 
 	public function admin_menu_items() {
+	}
+
+	protected function process_menu_items() {
+		foreach ( $this->menu_items as &$menu_item ) {
+			if ( isset( $menu_item['is_pro'] ) && $menu_item['is_pro'] ) {
+				$menu_item['title'] = ( $menu_item['short'] ?? $menu_item['title'] ) . '<strong class="dev4press-pro-badge" style="background: red; padding: 0 3px 1px; color: #fff; margin: 0 0 0 5px; font-size: 95%; border-radius: 3px;">PRO</strong>';
+			}
+		}
 	}
 
 	/**
@@ -267,7 +275,7 @@ abstract class Plugin {
 				'id'      => 'd4p-plugin-help-info',
 				'title'   => esc_html__( 'Help & Support', 'd4plib' ),
 				'content' => '<h2>' . esc_html__( 'Help & Support', 'd4plib' ) . '</h2><p>' . esc_html__( 'To get help with the plugin, you can start with Knowledge Base list of frequently asked questions, user guides, articles (tutorials) and reference guide (for developers).', 'd4plib' ) .
-				             '</p><p><a href="https://www.dev4press.com/plugins/' . esc_attr( $this->plugin ) . '/" class="button-primary" target="_blank" rel="noopener">' . esc_html( $this->title() ) . '</a> ' .
+				             '</p><p><a href="https://plugin.dev4press.com/' . esc_attr( $this->plugin ) . '/" class="button-primary" target="_blank" rel="noopener">' . esc_html( $this->title() ) . '</a> ' .
 				             '<a href="https://www.dev4press.com/kb/product/' . esc_attr( $this->plugin ) . '/" class="button-secondary" target="_blank" rel="noopener">' . esc_html__( 'Knowledge Base', 'd4plib' ) . '</a> ' .
 				             '<a href="https://support.dev4press.com/forums/forum/plugins/' . esc_attr( $this->plugin ) . '/" class="button-secondary" target="_blank">' . esc_html__( 'Support Forum', 'd4plib' ) . '</a></p>',
 			)
@@ -605,18 +613,18 @@ abstract class Plugin {
 
 	abstract public function run_postback();
 
-	/** @return \Dev4Press\v50\Core\Plugins\Wizard */
+	/** @return \Dev4Press\v51\Core\Plugins\Wizard */
 	abstract public function wizard();
 
-	/** @return \Dev4Press\v50\Core\Plugins\Core */
+	/** @return \Dev4Press\v51\Core\Plugins\Core */
 	abstract public function plugin();
 
-	/** @return \Dev4Press\v50\Core\Plugins\Settings */
+	/** @return \Dev4Press\v51\Core\Plugins\Settings */
 	abstract public function settings();
 
-	/** @return \Dev4Press\v50\Core\Options\Settings */
+	/** @return \Dev4Press\v51\Core\Options\Settings */
 	abstract public function settings_definitions();
 
-	/** @return \Dev4Press\v50\Core\Plugins\Settings */
+	/** @return \Dev4Press\v51\Core\Plugins\Settings */
 	abstract public function settings_blog();
 }

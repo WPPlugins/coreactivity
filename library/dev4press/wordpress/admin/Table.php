@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v50\Core\Admin\Table
- * Version: v5.0
+ * Name:    Dev4Press\v51\Core\Admin\Table
+ * Version: v5.1
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,13 +25,13 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v50\WordPress\Admin;
+namespace Dev4Press\v51\WordPress\Admin;
 
-use Dev4Press\v50\Core\Helpers\DB;
-use Dev4Press\v50\Core\Plugins\DBLite;
-use Dev4Press\v50\Core\Quick\Sanitize;
+use Dev4Press\v51\Core\Helpers\DB;
+use Dev4Press\v51\Core\Plugins\DBLite;
+use Dev4Press\v51\Core\Quick\Sanitize;
 use WP_List_Table;
-use function Dev4Press\v50\Functions\panel;
+use function Dev4Press\v51\Functions\panel;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -262,7 +262,7 @@ abstract class Table extends WP_List_Table {
 		);
 	}
 
-	protected function query_metas( string $table, string $index, string $column = null ) {
+	protected function query_metas( string $table, string $index, ?string $column = null ) {
 		$column = $column ?? $index;
 
 		$ids = $this->db()->clean_ids_list( wp_list_pluck( $this->items, $index ) );
@@ -368,7 +368,7 @@ abstract class Table extends WP_List_Table {
 		return $this->_admin()->current_url();
 	}
 
-	protected function _self( $args, $getback = false, $nonce = null ) : string {
+	protected function _self( string $args, bool $getback = false, ?string $nonce = null ) : string {
 		$url = $this->_url();
 		$url .= '&' . $args;
 

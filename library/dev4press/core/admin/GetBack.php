@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v50\Core\Admin\GetBack
- * Version: v5.0
+ * Name:    Dev4Press\v51\Core\Admin\GetBack
+ * Version: v5.1
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,9 +25,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v50\Core\Admin;
+namespace Dev4Press\v51\Core\Admin;
 
-use Dev4Press\v50\Core\Quick\WPR;
+use Dev4Press\v51\Core\Quick\WPR;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -45,7 +45,7 @@ abstract class GetBack {
 		$this->process();
 	}
 
-	/** @return \Dev4Press\v50\Core\Admin\Plugin|\Dev4Press\v50\Core\Admin\Menu\Plugin|\Dev4Press\v50\Core\Admin\Submenu\Plugin */
+	/** @return \Dev4Press\v51\Core\Admin\Plugin|\Dev4Press\v51\Core\Admin\Menu\Plugin|\Dev4Press\v51\Core\Admin\Submenu\Plugin */
 	public function a() {
 		return $this->admin;
 	}
@@ -54,7 +54,31 @@ abstract class GetBack {
 		return $this->page;
 	}
 
-	protected function check_nonce( $action, $nonce = '_wpnonce', $die = true ) {
+	public function is_single_action( $name, $key = 'single-action' ) : bool {
+		return $this->_get( $key ) == $name;
+	}
+
+	public function is_bulk_action() : bool {
+		return ( $this->_is() && $this->_get() != '-1' ) || ( $this->_is( 'action2' ) && $this->_get( 'action2' ) != '-1' );
+	}
+
+	public function get_single_action( $key = 'single-action' ) : string {
+		return $this->_get( $key );
+	}
+
+	public function get_bulk_action() : string {
+		$action = $this->_get();
+		$action = $action == '-1' ? '' : $action;
+
+		if ( $action == '' ) {
+			$action = $this->_get( 'action2' );
+			$action = $action == '-1' ? '' : $action;
+		}
+
+		return $action;
+	}
+
+	public function check_nonce( $action, $nonce = '_wpnonce', $die = true ) {
 		check_ajax_referer( $action, $nonce, $die );
 	}
 
@@ -164,30 +188,6 @@ abstract class GetBack {
 			wp_redirect( $this->a()->current_url( false ) );
 			exit;
 		}
-	}
-
-	protected function is_single_action( $name, $key = 'single-action' ) : bool {
-		return $this->_get( $key ) == $name;
-	}
-
-	protected function is_bulk_action() : bool {
-		return ( $this->_is() && $this->_get() != '-1' ) || ( $this->_is( 'action2' ) && $this->_get( 'action2' ) != '-1' );
-	}
-
-	protected function get_single_action( $key = 'single-action' ) : string {
-		return $this->_get( $key );
-	}
-
-	protected function get_bulk_action() : string {
-		$action = $this->_get();
-		$action = $action == '-1' ? '' : $action;
-
-		if ( $action == '' ) {
-			$action = $this->_get( 'action2' );
-			$action = $action == '-1' ? '' : $action;
-		}
-
-		return $action;
 	}
 
 	protected function _get( $key = 'action', $default = '' ) : string {

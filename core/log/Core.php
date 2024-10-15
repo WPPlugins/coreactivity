@@ -3,13 +3,13 @@
 namespace Dev4Press\Plugin\CoreActivity\Log;
 
 use Dev4Press\Plugin\CoreActivity\Basic\DB;
-use Dev4Press\v50\Core\DateTime;
-use Dev4Press\v50\Core\Helpers\IP;
-use Dev4Press\v50\Core\Quick\Sanitize;
-use Dev4Press\v50\Core\Quick\URL;
-use Dev4Press\v50\Core\Scope;
-use Dev4Press\v50\Service\GEOIP\Location;
-use Dev4Press\v50\WordPress;
+use Dev4Press\v51\Core\DateTime;
+use Dev4Press\v51\Core\Helpers\IP;
+use Dev4Press\v51\Core\Quick\Sanitize;
+use Dev4Press\v51\Core\Quick\URL;
+use Dev4Press\v51\Core\Scope;
+use Dev4Press\v51\Service\GEOIP\Location;
+use Dev4Press\v51\WordPress;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -60,7 +60,8 @@ class Core {
 			'local'       => false,
 		);
 
-		$this->cached_data['anon'] = in_array( $this->cached_data['context'], array( 'CLI', 'CRON' ) );
+		$this->cached_data['is_server'] = $this->cached_data['server_ip'] === $this->cached_data['ip'];
+		$this->cached_data['anon']      = in_array( $this->cached_data['context'], array( 'CLI', 'CRON' ) );
 
 		if ( coreactivity_settings()->get( 'log_country_code' ) ) {
 			$this->geo_code = true;

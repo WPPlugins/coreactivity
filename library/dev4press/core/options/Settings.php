@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v50\Core\Options\Settings
- * Version: v5.0
+ * Name:    Dev4Press\v51\Core\Options\Settings
+ * Version: v5.1
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v50\Core\Options;
+namespace Dev4Press\v51\Core\Options;
 
-use Dev4Press\v50\Core\DateTime;
-use Dev4Press\v50\Core\Quick\Str;
+use Dev4Press\v51\Core\DateTime;
+use Dev4Press\v51\Core\Quick\Str;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -159,14 +159,14 @@ abstract class Settings {
 			array(
 				'type'   => 'a',
 				'target' => '_blank',
-				'link'   => 'https://my.dev4press.com/license/?code=' . $code,
+				'link'   => 'https://www.dev4press.com/account/licenses/license/?code=' . $code,
 				'class'  => 'button-primary',
 				'title'  => __( 'Manage License Code', 'd4plib' ),
 			),
 			array(
 				'type'   => 'a',
 				'target' => '_blank',
-				'link'   => 'https://my.dev4press.com/products/',
+				'link'   => 'https://www.dev4press.com/account/licenses/',
 				'class'  => 'button-secondary',
 				'title'  => __( 'Dev4Press Dashboard Licenses', 'd4plib' ),
 			),
@@ -221,7 +221,18 @@ abstract class Settings {
 		return $settings;
 	}
 
+	protected function init_license() {
+		if ( ! is_null( $this->admin()->plugin()->l() ) && $this->admin()->plugin()->l()->is_freemius() === false ) {
+			$this->settings = array_merge( array(
+				'license' => $this->settings_license(),
+			), $this->settings );
+		}
+	}
+
 	abstract protected function init();
+
+	/** @return \Dev4Press\v51\Core\Admin\Plugin */
+	abstract protected function admin();
 
 	abstract protected function value( $name, $group = 'settings', $default = null );
 }

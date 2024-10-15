@@ -3,9 +3,9 @@
 namespace Dev4Press\Plugin\CoreActivity\Admin;
 
 use Dev4Press\Plugin\CoreActivity\Log\Activity;
-use Dev4Press\v50\Core\Options\Settings as BaseSettings;
-use Dev4Press\v50\Core\Options\Type;
-use Dev4Press\v50\Core\Quick\Sanitize;
+use Dev4Press\v51\Core\Options\Settings as BaseSettings;
+use Dev4Press\v51\Core\Options\Type;
+use Dev4Press\v51\Core\Quick\Sanitize;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -104,6 +104,19 @@ class Settings extends BaseSettings {
 									__( 'When FORWARDED and REMOTE_ADDR are different, plugin will log both IPs (this was implemented from plugin version 2.1).', 'coreactivity' ),
 									__( 'If your website is behind CloudFlare, plugin will be able to detect this, and will get real IP, and this option will not be used.', 'coreactivity' ),
 								) ),
+							),
+						),
+					),
+				),
+				'logging-extra'   => array(
+					'name'     => __( 'Additional Settings', 'coreactivity' ),
+					'sections' => array(
+						array(
+							'label'    => __( 'REST-API', 'coreactivity' ),
+							'name'     => '',
+							'class'    => '',
+							'settings' => array(
+								$this->i( 'settings', 'rest_api_skip_own_server_read', __( 'Skip read logging for server requests', 'coreactivity' ), __( 'If read requests for REST-API are coming from the website own server, the plugin will skip logging those requests.', 'coreactivity' ), Type::BOOLEAN ),
 							),
 						),
 					),
@@ -655,5 +668,9 @@ class Settings extends BaseSettings {
 				),
 			),
 		);
+	}
+
+	protected function admin() {
+		return coreactivity_admin();
 	}
 }

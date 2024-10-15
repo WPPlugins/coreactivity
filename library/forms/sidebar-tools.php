@@ -1,7 +1,7 @@
 <?php
 
-use Dev4Press\v50\Core\Quick\KSES;
-use function Dev4Press\v50\Functions\panel;
+use Dev4Press\v51\Core\Quick\KSES;
+use function Dev4Press\v51\Functions\panel;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -24,7 +24,7 @@ $_button_id = $_subpanels[ $_subpanel ]['button_id'] ?? panel()->a()->plugin_pre
             <div class="_icon">
 				<?php echo KSES::strong( panel()->r()->icon( $_panel->icon ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
             </div>
-            <h3><?php echo esc_html( $_panel->title ); ?></h3>
+            <h3><?php echo KSES::strong( $_panel->title ); ?></h3>
 			<?php
 
 			if ( $_subpanel != 'index' ) {

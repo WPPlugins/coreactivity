@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v50\Core\Cache\Core
- * Version: v5.0
+ * Name:    Dev4Press\v51\Core\Cache\Core
+ * Version: v5.1
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,14 +25,14 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v50\Core\Cache;
+namespace Dev4Press\v51\Core\Cache;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 abstract class Core {
-	public $store = 'd4plib';
+	public string $store = 'd4plib';
 
 	public function __construct() {
 		$this->clear();

@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v50\Core\Admin\PostBack
- * Version: v5.0
+ * Name:    Dev4Press\v51\Core\Admin\PostBack
+ * Version: v5.1
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v50\Core\Admin;
+namespace Dev4Press\v51\Core\Admin;
 
-use Dev4Press\v50\Core\Options\Process;
-use Dev4Press\v50\Core\Quick\Sanitize;
+use Dev4Press\v51\Core\Options\Process;
+use Dev4Press\v51\Core\Quick\Sanitize;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -48,7 +48,7 @@ abstract class PostBack {
 		}
 	}
 
-	/** @return \Dev4Press\v50\Core\Admin\Plugin|\Dev4Press\v50\Core\Admin\Menu\Plugin|\Dev4Press\v50\Core\Admin\Submenu\Plugin */
+	/** @return \Dev4Press\v51\Core\Admin\Plugin|\Dev4Press\v51\Core\Admin\Menu\Plugin|\Dev4Press\v51\Core\Admin\Submenu\Plugin */
 	public function a() {
 		return $this->admin;
 	}
@@ -57,15 +57,15 @@ abstract class PostBack {
 		return $this->page;
 	}
 
-	protected function get_page_name( $name ) : string {
+	public function get_page_name( $name ) : string {
 		return $this->a()->plugin . '-' . $name;
 	}
 
-	protected function check_referer( $name ) {
+	public function check_referer( $name ) {
 		check_admin_referer( $this->get_page_name( $name ) . '-options' );
 	}
 
-	protected function check_capability( $name ) : bool {
+	public function check_capability( $name ) : bool {
 		if ( ! current_user_can( $this->a()->get_panel_cap( $name ) ) ) {
 			wp_die( esc_html__( 'You are not authorized to submit data for processing for this panel.', 'd4plib' ), esc_html__( 'Unauthorized request.', 'd4plib' ) );
 		}

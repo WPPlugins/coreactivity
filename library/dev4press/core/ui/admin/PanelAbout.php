@@ -1,16 +1,16 @@
 <?php
 
-namespace Dev4Press\v50\Core\UI\Admin;
+namespace Dev4Press\v51\Core\UI\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 abstract class PanelAbout extends Panel {
-	protected $sidebar = false;
-	protected $history = false;
-	protected $default_subpanel = 'whatsnew';
-	protected $wrapper_class = 'd4p-page-about';
+	protected bool $sidebar = false;
+	protected bool $history = false;
+	protected string $default_subpanel = 'whatsnew';
+	protected string $wrapper_class = 'd4p-page-about';
 
 	public function __construct( $admin ) {
 		parent::__construct( $admin );

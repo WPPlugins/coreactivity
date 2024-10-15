@@ -1,13 +1,13 @@
 <?php
 
-namespace Dev4Press\v50\Core\UI\Admin;
+namespace Dev4Press\v51\Core\UI\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 abstract class PanelDashboard extends Panel {
-	protected $cards = true;
+	protected bool $cards = true;
 	public $sidebar_links = array(
 		'plugin' => array(),
 		'basic'  => array(),

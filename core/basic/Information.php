@@ -2,7 +2,7 @@
 
 namespace Dev4Press\Plugin\CoreActivity\Basic;
 
-use Dev4Press\v50\Core\Plugins\Information as BaseInformation;
+use Dev4Press\v51\Core\Plugins\Information as BaseInformation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -11,11 +11,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Information extends BaseInformation {
 	public $code = 'coreactivity';
 
-	public $version = '2.4.1';
-	public $build = 2410;
+	public $version = '2.5';
+	public $build = 2500;
 	public $edition = 'free';
 	public $status = 'stable';
-	public $updated = '2024.08.19';
+	public $updated = '2024.10.15';
 	public $released = '2023.09.06';
 
 	public $github_url = 'https://github.com/dev4press/coreactivity';

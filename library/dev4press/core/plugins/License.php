@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v50\Core\Plugins\License
- * Version: v5.0
+ * Name:    Dev4Press\v51\Core\Plugins\License
+ * Version: v5.1
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,15 +25,16 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v50\Core\Plugins;
+namespace Dev4Press\v51\Core\Plugins;
 
-use Dev4Press\v50\Core\Quick\URL;
+use Dev4Press\v51\Core\Quick\URL;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 abstract class License {
+	protected string $freemius = '';
 	protected string $plugin = '';
 	private string $site_url = '';
 
@@ -53,10 +54,30 @@ abstract class License {
 	}
 
 	public function dashboard() {
+		if ( $this->is_freemius() ) {
+			return;
+		}
+
 		$this->plugin()->dashboard_license_validation();
 	}
 
+	public function get_upgrade_url() : string {
+		return URL::add_campaign_tracking( 'https://www.dev4press.com/plugins/' . $this->plugin . '/pricing/', 'license-upgrade' );
+	}
+
+	public function is_freemius() : bool {
+		return ! empty( $this->freemius ) && function_exists( $this->freemius );
+	}
+
+	public function can_use_premium_code__premium_only() : bool {
+		return $this->is_valid();
+	}
+
 	public function is_valid() : bool {
+		if ( $this->is_freemius() ) {
+			return true;
+		}
+
 		$code   = $this->get_license_code();
 		$info   = $this->plugin()->s()->raw_get( 'info', 'license' );
 		$record = $this->plugin()->s()->raw_get( 'record', 'license' );
@@ -119,6 +140,10 @@ abstract class License {
 	}
 
 	public function validate() {
+		if ( $this->is_freemius() ) {
+			return;
+		}
+
 		$code_raw = $this->get_raw_license_code();
 		$code     = $this->get_license_code();
 		$record   = 'valid';

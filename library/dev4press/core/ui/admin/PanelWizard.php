@@ -1,13 +1,13 @@
 <?php
 
-namespace Dev4Press\v50\Core\UI\Admin;
+namespace Dev4Press\v51\Core\UI\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 abstract class PanelWizard extends Panel {
-	protected $sidebar = false;
+	protected bool $sidebar = false;
 
 	public function __construct( $admin ) {
 		parent::__construct( $admin );
