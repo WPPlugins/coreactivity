@@ -8,6 +8,7 @@ class ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f
 {
     public static $files = array (
         '04c6c5c2f7095ccf6c481d3e53e1776f' => __DIR__ . '/..' . '/mustangostang/spyc/Spyc.php',
+        '80c58943c807aba02b2f92199baec979' => __DIR__ . '/..' . '/dev4press/library/core.php',
     );
 
     public static $prefixLengthsPsr4 = array (
@@ -66,6 +67,20 @@ class ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f
         ),
     );
 
+    public static $prefixesPsr0 = array (
+        'P' => 
+        array (
+            'ParsedownExtra' => 
+            array (
+                0 => __DIR__ . '/..' . '/erusev/parsedown-extra',
+            ),
+            'Parsedown' => 
+            array (
+                0 => __DIR__ . '/..' . '/erusev/parsedown',
+            ),
+        ),
+    );
+
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
     );
@@ -75,6 +90,7 @@ class ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f::$prefixDirsPsr4;
+            $loader->prefixesPsr0 = ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f::$prefixesPsr0;
             $loader->classMap = ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f::$classMap;
 
         }, null, ClassLoader::class);

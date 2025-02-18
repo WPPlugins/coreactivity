@@ -3,8 +3,8 @@
 namespace Dev4Press\Plugin\CoreActivity\Admin\Panel;
 
 use Dev4Press\Plugin\CoreActivity\Basic\Render;
-use Dev4Press\v51\Core\UI\Admin\PanelDashboard;
-use Dev4Press\v51\Core\Scope;
+use Dev4Press\v53\Core\Scope;
+use Dev4Press\v53\Core\UI\Admin\PanelDashboard;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

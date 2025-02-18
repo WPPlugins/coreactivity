@@ -7,4 +7,5 @@ $baseDir = dirname($vendorDir);
 
 return array(
     '04c6c5c2f7095ccf6c481d3e53e1776f' => $vendorDir . '/mustangostang/spyc/Spyc.php',
+    '80c58943c807aba02b2f92199baec979' => $vendorDir . '/dev4press/library/core.php',
 );
