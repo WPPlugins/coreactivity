@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v53\Core\UI\Grid
- * Version: v5.3
+ * Name:    Dev4Press\v54\Core\UI\Grid
+ * Version: v5.4
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,12 +25,12 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v53\Core\UI;
+namespace Dev4Press\v54\Core\UI;
 
-use Dev4Press\v53\Core\Plugins\DBLite;
-use Dev4Press\v53\Core\Quick\Sanitize;
-use Dev4Press\v53\Core\Quick\URL;
-use Dev4Press\v53\Library;
+use Dev4Press\v54\Core\Plugins\DBLite;
+use Dev4Press\v54\Core\Quick\Sanitize;
+use Dev4Press\v54\Core\Quick\URL;
+use Dev4Press\v54\Library;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -134,7 +134,7 @@ abstract class Grid {
 
 	protected function query_items( array $sql, bool $do_order = true, bool $do_limit = true, string $index_field = '' ) {
 		if ( $do_order ) {
-			$sql['order'] = ( $this->sortable_columns[$this->filters['orderby']] ?? $this->default_orderby ) . ' ' . $this->filters['order'];
+			$sql['order'] = ( $this->sortable_columns[ $this->filters['orderby'] ] ?? $this->default_orderby ) . ' ' . $this->filters['order'];
 		}
 
 		if ( $do_limit ) {
@@ -164,7 +164,7 @@ abstract class Grid {
 	protected function timestamp_to_date( $value, string $split = '<br/>' ) : string {
 		$timestamp = Library::instance()->datetime()->timestamp_gmt_to_local( $value );
 
-		return gmdate( 'Y.m.d', $timestamp ) . $split. '@ ' . gmdate( 'H:i:s', $timestamp );
+		return gmdate( 'Y.m.d', $timestamp ) . $split . '@ ' . gmdate( 'H:i:s', $timestamp );
 	}
 
 	protected function no_items() {

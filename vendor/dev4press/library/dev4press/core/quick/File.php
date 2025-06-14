@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v53\Core\Quick\File
- * Version: v5.3
+ * Name:    Dev4Press\v54\Core\Quick\File
+ * Version: v5.4
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v53\Core\Quick;
+namespace Dev4Press\v54\Core\Quick;
 
 use Exception;
 use PharData;
@@ -115,7 +115,7 @@ class File {
 						if (
 							( is_dir( $path . $file ) && ( in_array( $filter, array( 'folders', 'all' ) ) ) ) ||
 							( is_file( $path . $file ) && ( in_array( $filter, array( 'files', 'all' ) ) ) ) ||
-							( ( is_file( $path . $file ) || is_dir( $path . $file ) ) && ( in_array( $filter, array( 'all' ) ) ) ) ) {
+							( ( is_file( $path . $file ) || is_dir( $path . $file ) ) && ( $filter == 'all' ) ) ) {
 							$add = $full_path ? $path : '';
 
 							if ( $reg_expr == '' ) {

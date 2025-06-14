@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v53\Services\GEOIP\Locator
- * Version: v5.3
+ * Name:    Dev4Press\v54\Services\GEOIP\Locator
+ * Version: v5.4
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,9 +25,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v53\Service\GEOIP;
+namespace Dev4Press\v54\Service\GEOIP;
 
-use Dev4Press\v53\Core\Helpers\IP;
+use Dev4Press\v54\Core\Helpers\IP;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -37,7 +37,7 @@ abstract class Locator {
 	protected $_multi_ip_call = false;
 	protected $_url = '';
 	protected $_expire = 14;
-	protected $_user_agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36';
+	protected $_user_agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36';
 	/** @var Location[] */
 	protected $_data = array();
 

@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v53\Core\Plugins\Core
- * Version: v5.3
+ * Name:    Dev4Press\v54\Core\Plugins\Core
+ * Version: v5.4
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,15 +25,14 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v53\Core\Plugins;
+namespace Dev4Press\v54\Core\Plugins;
 
-use Dev4Press\v53\API\Four;
-use Dev4Press\v53\Core\DateTime;
-use Dev4Press\v53\Core\Quick\BBP;
-use Dev4Press\v53\Core\Quick\KSES;
-use Dev4Press\v53\Core\Quick\WPR;
-use Dev4Press\v53\Library;
-use Dev4Press\v53\WordPress;
+use Dev4Press\v54\API\Four;
+use Dev4Press\v54\Core\DateTime;
+use Dev4Press\v54\Core\Quick\BBP;
+use Dev4Press\v54\Core\Quick\KSES;
+use Dev4Press\v54\Library;
+use Dev4Press\v54\WordPress;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -163,12 +162,22 @@ abstract class Core {
 		}
 	}
 
+	public function show_license_notice() : bool {
+		if ( $this->license ) {
+			if ( ! $this->l()->has_free_version() && ! $this->l()->is_freemius() && ! $this->l()->is_valid() ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	public function license_control() {
 		if ( ! $this->l()->is_freemius() ) {
-			add_action( $this->plugin . '-license-validation', array( $this, 'cron_license_validation' ) );
+			add_action( $this->get_license_action(), array( $this, 'cron_license_validation' ) );
 
-			if ( ! wp_next_scheduled( $this->plugin . '-license-validation' ) ) {
-				wp_schedule_event( time() + HOUR_IN_SECONDS, 'weekly', $this->plugin . '-license-validation' );
+			if ( ! wp_next_scheduled( $this->get_license_action() ) ) {
+				wp_schedule_event( time() + HOUR_IN_SECONDS, 'weekly', $this->get_license_action() );
 			}
 		}
 	}
@@ -211,6 +220,16 @@ abstract class Core {
 		return $this->_widget_instance;
 	}
 
+	public function maybe_license_validation() {
+		if ( $this->license && ! $this->l()->is_freemius() ) {
+			$timestamp = $this->l()->last_validation_timestamp();
+
+			if ( $timestamp + WEEK_IN_SECONDS < time() ) {
+				$this->l()->validate();
+			}
+		}
+	}
+
 	public function cron_license_validation() {
 		if ( $this->license ) {
 			$this->l()->validate();
@@ -221,11 +240,8 @@ abstract class Core {
 		$dashboard = $this->s()->get( 'dashboard', 'license' );
 
 		if ( $dashboard + DAY_IN_SECONDS < time() ) {
-			if ( ! WPR::is_scheduled_single( $this->plugin . '-license-validation' ) ) {
-				$this->s()->set( 'dashboard', time(), 'license', true, true );
-
-				wp_schedule_single_event( time() + 5, $this->plugin . '-license-validation' );
-			}
+			$this->s()->set( 'dashboard', time(), 'license', true, true );
+			$this->l()->validate( true );
 		}
 	}
 
@@ -273,21 +289,25 @@ abstract class Core {
 		return $list;
 	}
 
+	protected function get_license_action() : string {
+		return $this->plugin . '-license-validation';
+	}
+
 	public function fs() {
 		return null;
 	}
 
 	abstract public function run();
 
-	/** @return NULL|\Dev4Press\v53\Core\Plugins\Settings */
+	/** @return NULL|\Dev4Press\v54\Core\Plugins\Settings */
 	abstract public function s();
 
-	/** @return NULL|\Dev4Press\v53\Core\Plugins\Settings */
+	/** @return NULL|\Dev4Press\v54\Core\Plugins\Settings */
 	abstract public function b();
 
-	/** @return NULL|\Dev4Press\v53\Core\Features\Load */
+	/** @return NULL|\Dev4Press\v54\Core\Features\Load */
 	abstract public function f();
 
-	/** @return NULL|\Dev4Press\v53\Core\Plugins\License */
+	/** @return NULL|\Dev4Press\v54\Core\Plugins\License */
 	abstract public function l();
 }
