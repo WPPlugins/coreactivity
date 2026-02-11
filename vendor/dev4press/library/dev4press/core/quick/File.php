@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\Quick\File
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\Quick\File
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\Core\Quick;
+namespace Dev4Press\v55\Core\Quick;
 
 use Exception;
 use PharData;
@@ -111,7 +111,7 @@ class File {
 				$ext = pathinfo( $file, PATHINFO_EXTENSION );
 
 				if ( empty( $extensions ) || in_array( $ext, $extensions ) ) {
-					if ( substr( $file, 0, 1 ) != '.' ) {
+					if ( ! str_starts_with( $file, '.' ) ) {
 						if (
 							( is_dir( $path . $file ) && ( in_array( $filter, array( 'folders', 'all' ) ) ) ) ||
 							( is_file( $path . $file ) && ( in_array( $filter, array( 'files', 'all' ) ) ) ) ||

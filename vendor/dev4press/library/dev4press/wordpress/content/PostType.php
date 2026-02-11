@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\WordPress\Content\PostType
- * Version: v5.4
+ * Name:    Dev4Press\v55\WordPress\Content\PostType
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -27,7 +27,7 @@
 
 // phpcs:ignoreFile WordPress.WP.I18n.MissingTranslatorsComment
 
-namespace Dev4Press\v54\WordPress\Content;
+namespace Dev4Press\v55\WordPress\Content;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

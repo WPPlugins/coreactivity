@@ -1,8 +1,8 @@
 <?php
 
-namespace Dev4Press\v54\Core\UI\Admin;
+namespace Dev4Press\v55\Core\UI\Admin;
 
-use Dev4Press\v54\Core\Quick\KSES;
+use Dev4Press\v55\Core\Quick\KSES;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -26,7 +26,7 @@ class Render {
 	public function icon_class( $name, $modifiers = array(), $extra_class = '' ) : string {
 		$dashicons = false;
 
-		if ( substr( $name, 0, 9 ) == 'dashicons' ) {
+		if ( str_starts_with( $name, 'dashicons' ) ) {
 			$dashicons = true;
 			$class     = 'dashicons ' . $name;
 		} else {

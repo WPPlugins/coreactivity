@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\Plugins\AJAX
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\Plugins\AJAX
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,9 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\Core\Plugins;
+namespace Dev4Press\v55\Core\Plugins;
 
-use Dev4Press\v54\Core\Quick\Sanitize;
+use Dev4Press\v55\Core\Quick\Sanitize;
+use JetBrains\PhpStorm\NoReturn;
 
 abstract class AJAX {
 	protected string $prefix = 'd4plib';
@@ -36,12 +37,16 @@ abstract class AJAX {
 	protected bool $no_cache_headers = true;
 	protected array $validation = array();
 
-	public function __construct() {
+	protected function __construct() {
 		add_action( $this->prefix . '_ajax_request_error', array( $this, 'process_error' ), 10, 5 );
 	}
 
-	/** @return static */
-	public static function instance() {
+	/** @deprecated 5.5.0 Use self::i() instead. */
+	public static function instance() : static {
+		return static::i();
+	}
+
+	public static function i() : static {
 		static $instance = array();
 
 		if ( ! isset( $instance[ static::class ] ) ) {
@@ -51,7 +56,7 @@ abstract class AJAX {
 		return $instance[ static::class ];
 	}
 
-	public function process_error( string $error, $request = null, string $message = '', int $code = 400, $data = null ) {
+	public function process_error( string $error, $request = null, string $message = '', int $code = 400, $data = null ) : void {
 		if ( empty( $message ) ) {
 			$message = 'Unspecified Problem.';
 		}
@@ -147,23 +152,25 @@ abstract class AJAX {
 		return array();
 	}
 
-	protected function raise_error( string $error, $request = null, string $message = '', int $code = 400, $data = null ) {
+	protected function raise_error( string $error, $request = null, string $message = '', int $code = 400, $data = null ) : void {
 		do_action( $this->prefix . '_ajax_request_error', $error, $request, $message, $code, $data );
 	}
 
-	protected function raise_malformed_error( $request ) {
+	protected function raise_malformed_error( $request ) : void {
 		$this->raise_error( 'request_malformed', $request, __( 'Malformed Request.', 'd4plib' ) );
 	}
 
-	protected function raise_unauthorized_error( $request ) {
+	protected function raise_unauthorized_error( $request ) : void {
 		$this->raise_error( 'request_unauthorized', $request, __( 'Unauthorized Request.', 'd4plib' ), 401 );
 	}
 
-	protected function return_error_html( string $message = '', int $code = 400 ) {
+	#[NoReturn]
+	protected function return_error_html( string $message = '', int $code = 400 ) : void {
 		$this->respond( $message, false, $code );
 	}
 
-	protected function return_error( string $message = '', int $code = 400, array $args = array() ) {
+	#[NoReturn]
+	protected function return_error( string $message = '', int $code = 400, array $args = array() ) : void {
 		$result = array(
 			'status'  => 'error',
 			'message' => empty( $message ) ? __( 'Invalid Request', 'd4plib' ) : $message,
@@ -176,7 +183,8 @@ abstract class AJAX {
 		$this->respond( $result, true, $code );
 	}
 
-	protected function respond( $response, bool $json = false, int $code = 200 ) {
+	#[NoReturn]
+	protected function respond( $response, bool $json = false, int $code = 200 ) : void {
 		status_header( $code );
 
 		if ( $this->no_cache_headers ) {

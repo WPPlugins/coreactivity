@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\Shared\Enqueue
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\Shared\Enqueue
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\Core\Shared;
+namespace Dev4Press\v55\Core\Shared;
 
-use Dev4Press\v54\Library;
-use Dev4Press\v54\WordPress;
+use Dev4Press\v55\Library;
+use Dev4Press\v55\WordPress;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -37,7 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Enqueue {
 	private static $_current_instance = null;
 
-	private string $_enqueue_prefix = 'd4plib-v54-';
+	private string $_enqueue_prefix = 'd4plib-v55-';
 	private string $_url;
 	private bool $_rtl = false;
 	private bool $_debug = false;
@@ -58,8 +58,8 @@ class Enqueue {
 		'css' => array(),
 	);
 
-	public function __construct() {
-		$this->_url = Library::instance()->url();
+	protected function __construct() {
+		$this->_url = Library::i()->url();
 
 		$this->_libraries['js']  = Resources::instance()->shared_js();
 		$this->_libraries['css'] = Resources::instance()->shared_css();
@@ -68,7 +68,7 @@ class Enqueue {
 	}
 
 	/** @return Enqueue */
-	public static function init() {
+	public static function init() : static {
 		if ( is_null( self::$_current_instance ) ) {
 			self::$_current_instance = new Enqueue();
 		}
@@ -77,7 +77,7 @@ class Enqueue {
 	}
 
 	/** @return Enqueue */
-	public static function i() {
+	public static function i() : static {
 		return self::init();
 	}
 
@@ -109,8 +109,12 @@ class Enqueue {
 
 	public function start() {
 		$this->_rtl   = is_rtl();
-		$this->_debug = WordPress::instance()->is_script_debug();
+		$this->_debug = WordPress::i()->is_script_debug();
 
+		/** HOOK: `dev4press_v55_shared_enqueue_start` */
+		do_action( Library::i()->hook( 'shared_enqueue_start' ) );
+
+		/** @deprecated 5.5.0 */
 		do_action( 'd4plib_shared_enqueue_prepare' );
 
 		$this->register_styles();
@@ -145,7 +149,7 @@ class Enqueue {
 		foreach ( $this->_libraries['css'] as $name => $args ) {
 			$code = $args['lib'] ? $this->_enqueue_prefix . $name : $name;
 			$req  = $args['req'] ?? array();
-			$ver  = $args['ver'] ?? Library::instance()->version();
+			$ver  = $args['ver'] ?? Library::i()->version();
 
 			if ( ! empty( $args['int'] ) ) {
 				foreach ( $args['int'] as $lib ) {

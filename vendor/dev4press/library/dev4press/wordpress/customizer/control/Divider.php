@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\WordPress\Customizer\Control\Divider
- * Version: v5.4
+ * Name:    Dev4Press\v55\WordPress\Customizer\Control\Divider
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\WordPress\Customizer\Control;
+namespace Dev4Press\v55\WordPress\Customizer\Control;
 
-use Dev4Press\v54\Core\Quick\KSES;
-use Dev4Press\v54\WordPress\Customizer\Control;
+use Dev4Press\v55\Core\Quick\KSES;
+use Dev4Press\v55\WordPress\Customizer\Control;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -37,7 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Divider extends Control {
 	public $type = 'd4p-ctrl-divider';
 
-	protected function render_content() {
+	protected function render_content() : void {
 		$show_hr = true;
 
 		if ( isset( $this->input_attrs['hide_line'] ) && $this->input_attrs['hide_line'] === true ) {

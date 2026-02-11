@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\Cache\Store
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\Cache\Store
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\Core\Cache;
+namespace Dev4Press\v55\Core\Cache;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -41,16 +41,21 @@ class Store {
 	public int $cache_hits = 0;
 	public int $cache_misses = 0;
 
-	public function __construct() {
+	protected function __construct() {
 		$this->multisite   = is_multisite();
 		$this->blog_prefix = $this->multisite ? get_current_blog_id() . ':' : '';
 	}
 
-	public static function instance() : Store {
+	/** @deprecated 5.5.0 Use self::i() instead. */
+	public static function instance() : static {
+		return static::i();
+	}
+
+	public static function i() : static {
 		static $instance = false;
 
 		if ( $instance === false ) {
-			$instance = new Store();
+			$instance = new static();
 		}
 
 		return $instance;
@@ -76,7 +81,7 @@ class Store {
 		return $key;
 	}
 
-	public function add_global_groups( $groups ) {
+	public function add_global_groups( $groups ) : void {
 		$groups = (array) $groups;
 
 		$groups              = array_fill_keys( $groups, true );
@@ -180,7 +185,7 @@ class Store {
 		return array();
 	}
 
-	public function stats() {
+	public function stats() : void {
 		echo '<p>';
 		echo '<strong>Cache Hits:</strong> ' . esc_html( $this->cache_hits ) . '<br />';
 		echo '<strong>Cache Misses:</strong> ' . esc_html( $this->cache_misses ) . '<br />';
@@ -192,7 +197,7 @@ class Store {
 		echo '</ul>';
 	}
 
-	public function switch_to_blog( $blog_id ) {
+	public function switch_to_blog( $blog_id ) : void {
 		$blog_id           = (int) $blog_id;
 		$this->blog_prefix = $this->multisite ? $blog_id . ':' : '';
 	}

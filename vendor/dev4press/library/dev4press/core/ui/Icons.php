@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\UI\Icons
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\UI\Icons
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,13 +25,13 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\Core\UI;
+namespace Dev4Press\v55\Core\UI;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Icons {
+final class Icons {
 	protected string $base = 'd4p-icon';
 	protected string $prefix = 'd4p-';
 	protected string $prefix_control = 'd4p-icon-';
@@ -397,11 +397,15 @@ class Icons {
 		'rotate' => array( '45', '90', '270' ),
 	);
 
-	public function __construct() {
-
+	protected function __construct() {
 	}
 
+	/** @deprecated 5.5.0 Use self::i() instead. */
 	public static function instance() : Icons {
+		return Icons::i();
+	}
+
+	public static function i() : Icons {
 		static $instance = false;
 
 		if ( $instance === false ) {

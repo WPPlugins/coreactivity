@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\Cache\Transient
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\Cache\Transient
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\Core\Cache;
+namespace Dev4Press\v55\Core\Cache;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -37,8 +37,17 @@ abstract class Transient {
 	protected $expiration = DAY_IN_SECONDS;
 	protected array $elements = array();
 
-	public function __construct() {
+	protected function __construct() {
+	}
 
+	public static function i() : static {
+		static $instance = array();
+
+		if ( ! isset( $instance[ static::class ] ) ) {
+			$instance[ static::class ] = new static();
+		}
+
+		return $instance[ static::class ];
 	}
 
 	protected function _key( $name, $args = array() ) : string {

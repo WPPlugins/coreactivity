@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\Task\AJAX
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\Task\AJAX
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,9 +25,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\Core\Task;
+namespace Dev4Press\v55\Core\Task;
 
-use Dev4Press\v54\Core\Base\Background;
+use Dev4Press\v55\Core\Base\Background;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -38,14 +38,14 @@ abstract class AJAX extends Background {
 	protected string $nonce = '';
 	protected string $action = '';
 
-	public function __construct() {
+	protected function __construct() {
 		parent::__construct();
 
 		add_action( 'wp_ajax_' . $this->action, array( $this, 'handler' ) );
 		add_action( 'wp_ajax_nopriv_' . $this->action, array( $this, 'handler' ) );
 	}
 
-	protected function prepare() {
+	protected function prepare() : void {
 		if ( isset( $_REQUEST['_ajax_nonce'] ) && wp_verify_nonce( $_REQUEST['_ajax_nonce'], $this->nonce ) ) {
 			return;
 		}
@@ -53,7 +53,7 @@ abstract class AJAX extends Background {
 		wp_die( - 1 );
 	}
 
-	protected function spawn() {
+	protected function spawn() : void {
 		$url = admin_url( 'admin-ajax.php' );
 		$url = add_query_arg( array(
 			'action'      => $this->action,

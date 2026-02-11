@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\Quick\WP
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\Quick\WP
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,9 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\Core\Quick;
+namespace Dev4Press\v55\Core\Quick;
 
-use Dev4Press\v54\Core\Helpers\Error;
+use Dev4Press\v55\Core\Helpers\Error;
+use JetBrains\PhpStorm\NoReturn;
 use WP_Error;
 use WP_Query;
 use WP_Term;
@@ -312,7 +313,7 @@ class WPR {
 	public static function remove_site_url( string $url ) {
 		$site_url = untrailingslashit( site_url() );
 
-		if ( substr( $url, 0, strlen( $site_url ) ) == $site_url ) {
+		if ( str_starts_with( $url, $site_url ) ) {
 			$url = str_replace( $site_url, '', $url );
 		}
 
@@ -338,162 +339,6 @@ class WPR {
 		switch_theme( WP_DEFAULT_THEME, WP_DEFAULT_THEME );
 	}
 
-	public static function kses_expanded_list_of_tags() : array {
-		return array(
-			'a'          => array(
-				'class'    => true,
-				'href'     => true,
-				'title'    => true,
-				'rel'      => true,
-				'style'    => true,
-				'download' => true,
-				'target'   => true,
-			),
-			'abbr'       => array(),
-			'blockquote' => array(
-				'class' => true,
-				'style' => true,
-				'cite'  => true,
-			),
-			'div'        => array(
-				'class' => true,
-				'style' => true,
-			),
-			'span'       => array(
-				'class' => true,
-				'style' => true,
-			),
-			'code'       => array(
-				'class' => true,
-				'style' => true,
-			),
-			'p'          => array(
-				'class' => true,
-				'style' => true,
-			),
-			'pre'        => array(
-				'class' => true,
-				'style' => true,
-			),
-			'em'         => array(
-				'class' => true,
-				'style' => true,
-			),
-			'i'          => array(
-				'class' => true,
-				'style' => true,
-			),
-			'b'          => array(
-				'class' => true,
-				'style' => true,
-			),
-			'strong'     => array(
-				'class' => true,
-				'style' => true,
-			),
-			'del'        => array(
-				'datetime' => true,
-				'class'    => true,
-				'style'    => true,
-			),
-			'h1'         => array(
-				'align' => true,
-				'class' => true,
-				'style' => true,
-			),
-			'h2'         => array(
-				'align' => true,
-				'class' => true,
-				'style' => true,
-			),
-			'h3'         => array(
-				'align' => true,
-				'class' => true,
-				'style' => true,
-			),
-			'h4'         => array(
-				'align' => true,
-				'class' => true,
-				'style' => true,
-			),
-			'h5'         => array(
-				'align' => true,
-				'class' => true,
-				'style' => true,
-			),
-			'h6'         => array(
-				'align' => true,
-				'class' => true,
-				'style' => true,
-			),
-			'ul'         => array(
-				'class' => true,
-				'style' => true,
-			),
-			'ol'         => array(
-				'class' => true,
-				'style' => true,
-				'start' => true,
-			),
-			'li'         => array(
-				'class' => true,
-				'style' => true,
-			),
-			'img'        => array(
-				'class'  => true,
-				'style'  => true,
-				'src'    => true,
-				'border' => true,
-				'alt'    => true,
-				'height' => true,
-				'width'  => true,
-			),
-			'table'      => array(
-				'align'   => true,
-				'bgcolor' => true,
-				'border'  => true,
-				'class'   => true,
-				'style'   => true,
-			),
-			'tbody'      => array(
-				'align'  => true,
-				'valign' => true,
-				'class'  => true,
-				'style'  => true,
-			),
-			'td'         => array(
-				'align'  => true,
-				'valign' => true,
-				'class'  => true,
-				'style'  => true,
-			),
-			'tfoot'      => array(
-				'align'  => true,
-				'valign' => true,
-				'class'  => true,
-				'style'  => true,
-			),
-			'th'         => array(
-				'align'  => true,
-				'valign' => true,
-				'class'  => true,
-				'style'  => true,
-			),
-			'thead'      => array(
-				'align'  => true,
-				'valign' => true,
-				'class'  => true,
-				'style'  => true,
-			),
-			'tr'         => array(
-				'align'  => true,
-				'valign' => true,
-				'class'  => true,
-				'style'  => true,
-			),
-		);
-	}
-
 	public static function list_post_types( $args = array() ) : array {
 		$list       = array();
 		$post_types = get_post_types( $args, 'objects' );
@@ -517,6 +362,7 @@ class WPR {
 	}
 
 	public static function list_user_roles() : array {
+		$roles = array();
 
 		foreach ( wp_roles()->roles as $role => $details ) {
 			$roles[ $role ] = translate_user_role( $details['name'] );
@@ -555,7 +401,8 @@ class WPR {
 		}
 	}
 
-	public static function json_die( $data, $response = null ) {
+	#[NoReturn]
+	public static function json_die( $data, $response = null ) : void {
 		if ( ! headers_sent() ) {
 			header( 'Content-Type: application/json; charset=utf-8' );
 
@@ -711,7 +558,7 @@ class WPR {
 
 		$dir = wp_upload_dir();
 
-		if ( false !== strpos( $url, $dir['baseurl'] . '/' ) ) {
+		if ( str_contains( $url, $dir['baseurl'] . '/' ) ) {
 			$file       = basename( $url );
 			$query_args = array(
 				'post_type'   => 'attachment',
@@ -744,5 +591,12 @@ class WPR {
 		}
 
 		return $attachment_id;
+	}
+
+	/**
+	 * @deprecated since 5.5 use `KSES::allowed_html_expanded()` instead. To be removed in 6.0.
+	 */
+	public static function kses_expanded_list_of_tags() : array {
+		return KSES::allowed_html_expanded();
 	}
 }

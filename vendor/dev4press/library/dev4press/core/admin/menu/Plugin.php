@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\Admin\Menu\Plugin
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\Admin\Menu\Plugin
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\Core\Admin\Menu;
+namespace Dev4Press\v55\Core\Admin\Menu;
 
-use Dev4Press\v54\Core\Admin\Plugin as BasePlugin;
-use Dev4Press\v54\Core\Quick\Sanitize;
+use Dev4Press\v55\Core\Admin\Plugin as BasePlugin;
+use Dev4Press\v55\Core\Quick\Sanitize;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -88,7 +88,7 @@ abstract class Plugin extends BasePlugin {
 		}
 	}
 
-	public function admin_menu() {
+	public function admin_menu() : void {
 		if ( $this->is_multisite && ! is_network_admin() ) {
 			if ( apply_filters( $this->h( 'hide_blog_admin' ), false, get_current_blog_id() ) ) {
 				return;
@@ -130,11 +130,11 @@ abstract class Plugin extends BasePlugin {
 		$this->admin_load_hooks();
 	}
 
-	public function current_screen( $screen ) {
+	public function current_screen( $screen ) : void {
 		$this->screen_id = $screen->id;
 
 		$parts = explode( '_page_', $this->screen_id, 2 );
-		$panel = isset( $parts[1] ) && substr( $parts[1], 0, strlen( $this->plugin ) ) == $this->plugin ? substr( $parts[1], strlen( $this->plugin ) + 1 ) : '';
+		$panel = isset( $parts[1] ) && str_starts_with( $parts[1], $this->plugin ) ? substr( $parts[1], strlen( $this->plugin ) + 1 ) : '';
 
 		if ( ! empty( $panel ) ) {
 			if ( isset( $this->menu_items[ $panel ] ) ) {

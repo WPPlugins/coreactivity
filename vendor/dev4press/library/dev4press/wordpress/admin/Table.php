@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\Admin\Table
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\Admin\Table
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,14 +25,14 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\WordPress\Admin;
+namespace Dev4Press\v55\WordPress\Admin;
 
-use Dev4Press\v54\Core\Helpers\DB;
-use Dev4Press\v54\Core\Plugins\DBLite;
-use Dev4Press\v54\Core\Quick\Sanitize;
-use Dev4Press\v54\Library;
+use Dev4Press\v55\Core\Helpers\DB;
+use Dev4Press\v55\Core\Plugins\DBLite;
+use Dev4Press\v55\Core\Quick\Sanitize;
+use Dev4Press\v55\Library;
 use WP_List_Table;
-use function Dev4Press\v54\Functions\panel;
+use function Dev4Press\v55\Functions\panel;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -148,7 +148,7 @@ abstract class Table extends WP_List_Table {
 	}
 
 	protected function timestamp_to_date( $value ) : string {
-		$timestamp = Library::instance()->datetime()->timestamp_gmt_to_local( $value );
+		$timestamp = Library::i()->datetime()->timestamp_gmt_to_local( $value );
 
 		return gmdate( 'Y.m.d', $timestamp ) . '<br/>@ ' . gmdate( 'H:i:s', $timestamp );
 	}
@@ -326,7 +326,7 @@ abstract class Table extends WP_List_Table {
 	}
 
 	protected function _get_period_where( string $period, string $column ) : string {
-		if ( substr( $period, 0, 5 ) == 'last-' ) {
+		if ( str_starts_with( $period, 'last-' ) ) {
 			$periods = array(
 				'hour'     => '1 HOUR',
 				'half-day' => '12 HOUR',
@@ -357,11 +357,11 @@ abstract class Table extends WP_List_Table {
 	}
 
 	protected function _get_search_where( array $fields, string $s ) : string {
-		$search = '%' . DB::instance()->wpdb()->esc_like( $s ) . '%';
+		$search = '%' . DB::i()->wpdb()->esc_like( $s ) . '%';
 		$where  = array();
 
 		foreach ( $fields as $field ) {
-			$where[] = DB::instance()->prepare( "$field LIKE %s", $search );
+			$where[] = DB::i()->prepare( "$field LIKE %s", $search );
 		}
 
 		return '(' . join( ' OR ', $where ) . ')';

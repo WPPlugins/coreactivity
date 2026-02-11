@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\Shared\Enqueue
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\Shared\Enqueue
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\Core\Shared;
+namespace Dev4Press\v55\Core\Shared;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -188,7 +188,7 @@ class Resources {
 				'lib'  => true,
 				'path' => '',
 				'file' => 'micromodal.min',
-				'ver'  => '0.4.10',
+				'ver'  => '0.6.1',
 				'ext'  => 'js',
 				'min'  => false,
 			),
@@ -334,7 +334,7 @@ class Resources {
 				'lib'  => false,
 				'path' => 'css',
 				'file' => 'micromodal',
-				'ver'  => '0.4.10',
+				'ver'  => '0.6.1',
 				'ext'  => 'css',
 				'min'  => true,
 			),
@@ -382,11 +382,15 @@ class Resources {
 		),
 	);
 
-	public function __construct() {
-
+	protected function __construct() {
 	}
 
-	public static function instance() : Resources {
+	/** @deprecated 5.5.0 Use self::i() instead. */
+	public static function instance() : static {
+		return static::i();
+	}
+
+	public static function i() : static {
 		static $instance = null;
 
 		if ( ! isset( $instance ) ) {

@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v54\Core\Admin\Network\Plugin
- * Version: v5.4
+ * Name:    Dev4Press\v55\Core\Admin\Network\Plugin
+ * Version: v5.5
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -9,7 +9,7 @@
  * @package Dev4PressLibrary
  *
  * == Copyright ==
- * Copyright 2008 - 2025 Milan Petrovic (email: support@dev4press.com)
+ * Copyright 2008 - 2026 Milan Petrovic (email: support@dev4press.com)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,10 +25,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v54\Core\Admin\Network;
+namespace Dev4Press\v55\Core\Admin\Network;
 
-use Dev4Press\v54\Core\Admin\Menu\Plugin as BasePlugin;
-use Dev4Press\v54\Core\Quick\Sanitize;
+use Dev4Press\v55\Core\Admin\Menu\Plugin as BasePlugin;
+use Dev4Press\v55\Core\Quick\Sanitize;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -37,7 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 abstract class Plugin extends BasePlugin {
 	public bool $plugin_network = true;
 
-	public function plugins_preparation() {
+	public function plugins_preparation() : void {
 		$blog_menus = true;
 
 		if ( $this->is_multisite ) {
@@ -58,7 +58,7 @@ abstract class Plugin extends BasePlugin {
 		}
 	}
 
-	public function global_admin_notices() {
+	public function global_admin_notices() : void {
 		$blog_notices = true;
 
 		if ( $this->is_multisite ) {
@@ -80,14 +80,14 @@ abstract class Plugin extends BasePlugin {
 		}
 	}
 
-	public function current_screen( $screen ) {
+	public function current_screen( $screen ) : void {
 		if ( $this->is_multisite && is_network_admin() ) {
 			$this->screen_id = $screen->id;
 
 			$parts = explode( '_page_', $this->screen_id, 2 );
 			if ( isset( $parts[1] ) ) {
 				$parts[1] = substr( $parts[1], 0, strlen( $parts[1] ) - 8 );
-				$panel    = substr( $parts[1], 0, strlen( $this->plugin ) ) == $this->plugin ? substr( $parts[1], strlen( $this->plugin ) + 1 ) : '';
+				$panel    = str_starts_with( $parts[1], $this->plugin ) ? substr( $parts[1], strlen( $this->plugin ) + 1 ) : '';
 
 				if ( ! empty( $panel ) ) {
 					if ( isset( $this->menu_items[ $panel ] ) ) {

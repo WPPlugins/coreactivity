@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f
+class ComposerStaticInite86c7631a21f8044ef95968e549d3a68
 {
     public static $files = array (
         '04c6c5c2f7095ccf6c481d3e53e1776f' => __DIR__ . '/..' . '/mustangostang/spyc/Spyc.php',
@@ -88,10 +88,10 @@ class ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f::$prefixesPsr0;
-            $loader->classMap = ComposerStaticInit57e8fce5369ff0293f0f0d2a21b62c9f::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInite86c7631a21f8044ef95968e549d3a68::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInite86c7631a21f8044ef95968e549d3a68::$prefixDirsPsr4;
+            $loader->prefixesPsr0 = ComposerStaticInite86c7631a21f8044ef95968e549d3a68::$prefixesPsr0;
+            $loader->classMap = ComposerStaticInite86c7631a21f8044ef95968e549d3a68::$classMap;
 
         }, null, ClassLoader::class);
     }
