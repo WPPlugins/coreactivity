@@ -1,7 +1,7 @@
 <?php
 /**
- * Name:    Dev4Press\v55\Core\Options\Render
- * Version: v5.5
+ * Name:    Dev4Press\v56\Core\Options\Render
+ * Version: v5.6
  * Author:  Milan Petrovic
  * Email:   support@dev4press.com
  * Website: https://www.dev4press.com/
@@ -25,12 +25,12 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-namespace Dev4Press\v55\Core\Options;
+namespace Dev4Press\v56\Core\Options;
 
-use Dev4Press\v55\Core\Quick\Arr;
-use Dev4Press\v55\Core\Quick\KSES;
-use Dev4Press\v55\Core\Quick\Sanitize;
-use Dev4Press\v55\Core\UI\Elements;
+use Dev4Press\v56\Core\Quick\Arr;
+use Dev4Press\v56\Core\Quick\KSES;
+use Dev4Press\v56\Core\Quick\Sanitize;
+use Dev4Press\v56\Core\UI\Elements;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -49,7 +49,7 @@ class Render {
 		$this->prefix = $prefix;
 	}
 
-	/** @deprecated 5.5.0 Use self::i() instead. */
+	/** @deprecated 5.5.0 Use self::i() instead. To be removed in 5.7.0. */
 	public static function instance( string $base = 'd4pvalue', string $prefix = 'd4p' ) : static {
 		return static::i( $base, $prefix );
 	}
@@ -186,7 +186,7 @@ class Render {
 					}
 
 					echo '<div class="' . Sanitize::html_classes( $classes ) . '">';
-					echo $obj['footer']['content'];
+					echo KSES::standard( $obj['footer']['content'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					echo '</div>';
 				}
 
@@ -394,7 +394,7 @@ class Render {
 				echo '<table><tbody>';
 
 				foreach ( $setting->more as $row ) {
-					echo '<tr><td>' . join( '</td><td>', $row ) . '</td></tr>';
+					echo '<tr><td>' . join( '</td><td>', array_map( array( KSES::class, 'standard' ), $row ) ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}
 
 				echo '</tbody></table>';
@@ -454,12 +454,10 @@ class Render {
 	}
 
 	protected function _datetime_element( Element $element, $value, $name_base, $id_base, $type = 'text', $class = '' ) : void {
-		$readonly  = isset( $element->args['readonly'] ) && $element->args['readonly'] ? ' readonly' : '';
-		$min       = isset( $element->args['min'] ) ? ' min="' . esc_attr( $element->args['min'] ) . '"' : '';
-		$max       = isset( $element->args['max'] ) ? ' max="' . esc_attr( $element->args['max'] ) . '"' : '';
-		$flatpickr = isset( $element->args['flatpickr'] ) && $element->args['flatpickr'];
-		$type      = $flatpickr ? 'text' : $type;
-		$class     = 'widefat' . ( $flatpickr ? ' ' . $class : '' );
+		$readonly = isset( $element->args['readonly'] ) && $element->args['readonly'] ? ' readonly' : '';
+		$min      = isset( $element->args['min'] ) ? ' min="' . esc_attr( $element->args['min'] ) . '"' : '';
+		$max      = isset( $element->args['max'] ) ? ' max="' . esc_attr( $element->args['max'] ) . '"' : '';
+		$class    = 'widefat ' . $class;
 
 		echo sprintf(
 			'<input aria-labelledby="%s__label" type="%s" name="%s" id="%s" value="%s" class="%s"%s%s%s />',
@@ -1149,7 +1147,7 @@ class Render {
 		$pairs = array();
 
 		foreach ( array_keys( $sizes ) as $unit ) {
-			if ( str_ends_with( $value, $unit ) ) {
+			if ( str_ends_with( $value, $unit ) && ( empty( $pairs ) || strlen( $unit ) > strlen( $pairs[1] ) ) ) {
 				$pairs[0] = substr( $value, 0, strlen( $value ) - strlen( $unit ) );
 				$pairs[1] = $unit;
 			}
